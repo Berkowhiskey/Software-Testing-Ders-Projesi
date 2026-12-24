@@ -2,7 +2,7 @@
 
 Usage (from the repository root):
     python tools/mutation/run_mutants.py --list
-    python tools/mutation/run_mutants.py --out evidence/mutation/iteration1 [--timeout 60] [--force]
+    python tools/mutation/run_mutants.py --out evidence/mutation/iteration1 [--batch N] [--timeout 60] [--force]
 
 Procedure
 1. Pre-checks: `bookstore/` has no changes against HEAD, and both suites pass on the
@@ -147,14 +147,14 @@ def run_suite(suite, out_dir, tag, timeout):
     return "invalid", [], seconds, code
 
 
-def list_mutants():
-    for m in MUTANTS:
+def list_mutants(mutants):
+    for m in mutants:
         source = (ROOT / m["file"]).read_text(encoding="utf-8")
         _, before, after = mutate_source(source, m)
-        print(f"{m['id']}  {m['file']}:{m['line']}  {m['operator']}")
+        print(f"{m['id']}  {m['file']}:{m['line']}  {m['operator']}  (batch {m['batch']})")
         print(f"   - {before.strip()}")
         print(f"   + {after.strip()}")
-    print(f"{len(MUTANTS)} mutants; no file was modified.")
+    print(f"{len(mutants)} mutants; no file was modified.")
 
 
 def score_lines(rows, suite):
@@ -167,8 +167,23 @@ def score_lines(rows, suite):
             f"  mutation score = {score}"]
 
 
-def run_experiment(out_dir, timeout):
+def provenance(mutants, batch):
+    head = git("rev-parse", "--short", "HEAD").stdout.strip()
+    describe = git("describe", "--tags", "--always", "--dirty").stdout.strip()
+    changes = git("status", "--porcelain", "--untracked-files=no").stdout.strip()
+    ids = f"{mutants[0]['id']}..{mutants[-1]['id']}" if mutants else "none"
+    return [f"date        : {time.strftime('%Y-%m-%dT%H:%M:%S%z')}",
+            f"git HEAD    : {head}",
+            f"git describe: {describe}",
+            f"tracked changes vs HEAD: {changes or 'none'}",
+            f"python      : {sys.version.split()[0]}",
+            f"batch       : {batch if batch else 'all'} ({len(mutants)} mutants: {ids})",
+            f"suites      : " + "; ".join(f"{k} = {' '.join(v)}" for k, v in SUITES.items())]
+
+
+def run_experiment(out_dir, timeout, mutants, batch):
     assert_bookstore_clean("before the experiment")
+    header = provenance(mutants, batch)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "raw").mkdir(exist_ok=True)
     raw = out_dir / "raw"
@@ -182,12 +197,12 @@ def run_experiment(out_dir, timeout):
                                   "a mutation experiment needs a passing baseline")
 
     rows = []
-    for m in MUTANTS:
+    for m in mutants:
         path = ROOT / m["file"]
         original_bytes = path.read_bytes()
         original_hash = sha256(original_bytes)
         mutated, before, after = mutate_source(original_bytes.decode("utf-8"), m)
-        row = dict(id=m["id"], location=f"{m['file']}:{m['line']}", operator=m["operator"],
+        row = dict(id=m["id"], batch=m["batch"], location=f"{m['file']}:{m['line']}", operator=m["operator"],
                    original=m["original"], mutated=m["mutated"],
                    line_before=before.strip(), line_after=after.strip(), intent=m["intent"])
         try:
@@ -227,7 +242,7 @@ def run_experiment(out_dir, timeout):
               f"expanded: {row['expanded_classification']:<8} "
               f"({row['expanded_killing_count']} killing tests)   restored, clean")
 
-    fields = ["id", "location", "operator", "original", "mutated", "line_before", "line_after",
+    fields = ["id", "batch", "location", "operator", "original", "mutated", "line_before", "line_after",
               "starter_exit", "starter_classification", "starter_killing_count",
               "starter_killing_tests", "starter_seconds",
               "expanded_exit", "expanded_classification", "expanded_killing_count",
@@ -237,7 +252,7 @@ def run_experiment(out_dir, timeout):
         writer.writeheader()
         writer.writerows(rows)
 
-    summary = [f"mutants: {len(rows)}", ""]
+    summary = header + ["", f"mutants: {len(rows)}", ""]
     for suite in SUITES:
         summary += score_lines(rows, suite) + [""]
     summary.append("bookstore/ verified clean after every mutant (SHA-256 + git diff).")
@@ -251,11 +266,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--list", action="store_true", help="show every mutant's line change and exit")
     ap.add_argument("--out", help="output directory, e.g. evidence/mutation/iteration1")
+    ap.add_argument("--batch", type=int, choices=sorted({m["batch"] for m in MUTANTS}),
+                    help="run only the mutants of this batch (default: all)")
     ap.add_argument("--timeout", type=float, default=60.0, help="seconds per suite run")
     ap.add_argument("--force", action="store_true", help="allow an existing output directory")
     args = ap.parse_args()
+    mutants = [m for m in MUTANTS if args.batch is None or m["batch"] == args.batch]
     if args.list:
-        list_mutants()
+        list_mutants(mutants)
         return 0
     if not args.out:
         ap.error("--out is required unless --list is given")
@@ -263,7 +281,7 @@ def main():
     if out_dir.exists() and any(out_dir.iterdir()) and not args.force:
         ap.error(f"{args.out} already exists and is not empty; use --force to overwrite")
     try:
-        run_experiment(out_dir, args.timeout)
+        run_experiment(out_dir, args.timeout, mutants, args.batch)
     except AbortExperiment as exc:
         print(f"\n*** EXPERIMENT ABORTED ***\n{exc}", file=sys.stderr)
         return 2

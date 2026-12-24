@@ -78,4 +78,87 @@ MUTANTS = [
 ]
 
 for _m in MUTANTS:
+    _m["batch"] = 1
+
+# Batch 2 (added after iteration 1, agreed before it was run): one single change at
+# every site batch 1 did not mutate -- every remaining decision and sub-condition,
+# every remaining return and threshold constant, every remaining arithmetic operator.
+# Deliberately not mutated:
+#   orders.py:20 `return total` -- the return value of place() is not specified by
+#       the requirements (assumption A-06), so a surviving mutant there would show an
+#       unspecified behaviour, not a weakness of the tests;
+#   orders.py:5 `dict(stock)` -- no relational, arithmetic, Boolean or constant
+#       replacement applies to this statement.
+BATCH2 = [
+    # ---- remaining decisions and sub-conditions ------------------------------
+    dict(id="M18", file="bookstore/pricing.py", line=6, operator="BOOL",
+         original="if premium:", mutated="if not premium:",
+         intent="REQ-P2: premium below 10,000 gets 10%"),
+    dict(id="M19", file="bookstore/pricing.py", line=8, operator="BOOL",
+         original="if coupon:", mutated="if not coupon:",
+         intent="REQ-P3: non-premium gets 5% only with a coupon"),
+    dict(id="M20", file="bookstore/pricing.py", line=18, operator="BOOL",
+         original="if premium:", mutated="if not premium:",
+         intent="REQ-P5: premium shipping below 15,000 is 500"),
+    dict(id="M21", file="bookstore/pricing.py", line=14, operator="ROR",
+         original="subtotal < 0", mutated="subtotal <= 0",
+         intent="REQ-P1: zero is a valid subtotal for shipping"),
+    dict(id="M22", file="bookstore/orders.py", line=10, operator="BOOL",
+         original="order_id in self.orders", mutated="False",
+         intent="REQ-O1: the order ID must be unique (duplicate guard removed)"),
+    dict(id="M23", file="bookstore/orders.py", line=12, operator="BOOL",
+         original="sku not in self.stock", mutated="False",
+         intent="REQ-O1/O3: an unknown SKU raises ValueError (sub-condition removed)"),
+    dict(id="M24", file="bookstore/orders.py", line=24, operator="BOOL",
+         original="order['status'] != 'PLACED'", mutated="False",
+         intent="REQ-L1/L4: only PLACED orders can be shipped (ship guard removed)"),
+
+    # ---- remaining constants -------------------------------------------------
+    dict(id="M25", file="bookstore/pricing.py", line=4, operator="CRP",
+         original="10000", mutated="10001",
+         intent="REQ-P2: discount threshold constant"),
+    dict(id="M26", file="bookstore/pricing.py", line=5, operator="CRP",
+         original="return 15", mutated="return 10",
+         intent="REQ-P2: premium rate at or above 10,000 is 15%"),
+    dict(id="M27", file="bookstore/pricing.py", line=7, operator="CRP",
+         original="return 10", mutated="return 5",
+         intent="REQ-P2: premium rate below 10,000 is 10%"),
+    dict(id="M28", file="bookstore/pricing.py", line=9, operator="CRP",
+         original="return 5", mutated="return 0",
+         intent="REQ-P3: coupon rate is 5%"),
+    dict(id="M29", file="bookstore/pricing.py", line=10, operator="CRP",
+         original="return 0", mutated="return 5",
+         intent="REQ-P3: no discount without premium or coupon"),
+    dict(id="M30", file="bookstore/pricing.py", line=17, operator="CRP",
+         original="return 0", mutated="return 500",
+         intent="REQ-P5: shipping is free at or above 15,000"),
+    dict(id="M31", file="bookstore/pricing.py", line=21, operator="CRP",
+         original="return 1500", mutated="return 1000",
+         intent="REQ-P5: non-premium express shipping is 1,500"),
+    dict(id="M32", file="bookstore/pricing.py", line=22, operator="CRP",
+         original="return 1000", mutated="return 1500",
+         intent="REQ-P5: standard shipping is 1,000"),
+    dict(id="M33", file="bookstore/pricing.py", line=26, operator="CRP",
+         original="// 100", mutated="// 10",
+         intent="REQ-P6/P7: the rate is a percentage of the subtotal"),
+    dict(id="M34", file="bookstore/orders.py", line=26, operator="CRP",
+         original="'SHIPPED'", mutated="'CANCELLED'",
+         intent="REQ-L2: shipping sets status SHIPPED"),
+    dict(id="M35", file="bookstore/orders.py", line=33, operator="CRP",
+         original="'CANCELLED'", mutated="'SHIPPED'",
+         intent="REQ-L3: cancelling sets status CANCELLED"),
+
+    # ---- remaining arithmetic operators --------------------------------------
+    dict(id="M36", file="bookstore/pricing.py", line=26, operator="AOR",
+         original="subtotal * discount_rate", mutated="subtotal + discount_rate",
+         intent="REQ-P6: discount = subtotal x rate / 100"),
+    dict(id="M37", file="bookstore/pricing.py", line=27, operator="AOR",
+         original="+ shipping_fee", mutated="- shipping_fee",
+         intent="REQ-P6: shipping is added to the total"),
+]
+for _m in BATCH2:
+    _m["batch"] = 2
+MUTANTS += BATCH2
+
+for _m in MUTANTS:
     _m.setdefault("equivalence_argument", None)
