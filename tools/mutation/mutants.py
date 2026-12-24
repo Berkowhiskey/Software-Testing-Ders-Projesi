@@ -160,5 +160,31 @@ for _m in BATCH2:
     _m["batch"] = 2
 MUTANTS += BATCH2
 
+# Batch 3 (added after the analysis of batches 1 and 2, agreed before it was run).
+# The analysis showed 18 designed tests that killed no mutant. Each of them guards a
+# behaviour that no earlier mutant violated: earlier mutants changed the negative-
+# subtotal and stock guards only in the stricter direction (M03, M21, M04), so a
+# negative subtotal or an over-sized order was never accepted. Each batch-3 mutant
+# removes one such guard completely (condition -> False), i.e. tests the opposite
+# direction. The KeyError for unknown IDs (ST-02, ST-03) comes from a dictionary
+# lookup to which none of the four operator classes applies, so it gets no mutant.
+BATCH3 = [
+    dict(id="M38", file="bookstore/pricing.py", line=2, operator="BOOL",
+         original="subtotal < 0", mutated="False",
+         intent="REQ-P1: discount_rate must reject a negative subtotal (guard removed)"),
+    dict(id="M39", file="bookstore/pricing.py", line=14, operator="BOOL",
+         original="subtotal < 0", mutated="False",
+         intent="REQ-P1: shipping_fee must reject a negative subtotal (guard removed)"),
+    dict(id="M40", file="bookstore/orders.py", line=14, operator="BOOL",
+         original="quantity > self.stock[sku]", mutated="False",
+         intent="REQ-O1/O3: an order larger than the stock must be rejected (guard removed)"),
+    dict(id="M41", file="bookstore/orders.py", line=12, operator="BOOL",
+         original="quantity <= 0", mutated="False",
+         intent="REQ-O1/O3: a non-positive quantity must be rejected (sub-condition removed)"),
+]
+for _m in BATCH3:
+    _m["batch"] = 3
+MUTANTS += BATCH3
+
 for _m in MUTANTS:
     _m.setdefault("equivalence_argument", None)
