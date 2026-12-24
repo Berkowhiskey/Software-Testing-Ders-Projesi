@@ -1,0 +1,45 @@
+# ============================================================================
+# command     : python tools/mutation/run_mutants.py --batch 3 --out evidence/mutation/iteration1_batch3
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T02:30:31+03:00
+# finished    : 2026-12-25T02:30:41+03:00  (10.51 s)
+# git HEAD    : eb42df9
+# git describe: fixed-7-geb42df9
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+Baseline (no mutant):
+  starter  exit 0 (1.42 s) -> passing
+  expanded exit 0 (1.04 s) -> passing
+M38  bookstore/pricing.py:2   BOOL  starter: survived expanded: killed   (5 killing tests)   restored, clean
+M39  bookstore/pricing.py:14  BOOL  starter: survived expanded: killed   (5 killing tests)   restored, clean
+M40  bookstore/orders.py:14   BOOL  starter: survived expanded: killed   (3 killing tests)   restored, clean
+M41  bookstore/orders.py:12   BOOL  starter: survived expanded: killed   (1 killing tests)   restored, clean
+
+date        : 2026-12-25T02:30:31+0300
+git HEAD    : eb42df9
+git describe: fixed-7-geb42df9
+tracked changes vs HEAD: none
+python      : 3.12.14
+batch       : 3 (4 mutants: M38..M41)
+suites      : starter = tests/test_starter.py; expanded = tests
+
+mutants: 4
+
+starter suite:
+  killed 0, survived (non-equivalent) 4, equivalent 0, invalid 0, timeout 0
+  mutation score = 0 / (0 + 4) x 100 = 0.00%
+
+expanded suite:
+  killed 4, survived (non-equivalent) 0, equivalent 0, invalid 0, timeout 0
+  mutation score = 4 / (4 + 0) x 100 = 100.00%
+
+bookstore/ verified clean after every mutant (SHA-256 + git diff).
+
+results: C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch3/results.csv
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

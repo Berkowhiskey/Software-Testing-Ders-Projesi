@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="99" time="0.225" timestamp="2026-12-25T02:30:39.749811+03:00" hostname="Berko"><testcase classname="tests.test_lifecycle" name="test_place_moves_unknown_id_to_placed" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_ship_moves_placed_to_shipped_without_changing_stock" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_cancel_moves_placed_to_cancelled_and_restores_stock" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-04_placed_place_same_id]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_empty_shop_raises_key_error[ST-02_none_ship]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_empty_shop_raises_key_error[ST-03_none_cancel]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_ship_unknown]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_cancel_unknown]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_cancel_twice_restores_stock_exactly_once" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_cancel_restores_only_its_own_quantity" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_shipped_order_cannot_be_cancelled" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_restored_stock_can_be_ordered_again" time="0.001" /><testcase classname="tests.test_orders" name="test_place_valid_order_updates_stock_and_stores_order" time="0.000" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-02_qty_1]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-03_qty_stock_minus_1]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-04_qty_equals_stock]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-07_price_1]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_stores_calculated_total[OI-02_premium_at_10000]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_stores_calculated_total[OI-03_coupon_express_15000]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_stores_calculated_total[OI-04_coupon_express_round_down]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[EP-O-04_qty_negative]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-05_EP-O-05_qty_stock_plus_1]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">shop = &lt;bookstore.orders.Bookstore object at 0x000001E9FD95C140&gt;
+raises_without_change = &lt;function _raises_without_change at 0x000001E9FC026C00&gt;
+sku = 'A', quantity = 6, unit_price = 1000
+
+    @pytest.mark.parametrize("sku, quantity, unit_price", [
+        pytest.param('X', 1, 1000, id="EP-O-03_unknown_sku"),
+        pytest.param('A', -1, 1000, id="EP-O-04_qty_negative"),
+        pytest.param('A', 0, 1000, id="BV-O-01_EP-O-04_qty_0"),
+        pytest.param('A', 6, 1000, id="BV-O-05_EP-O-05_qty_stock_plus_1"),
+        pytest.param('A', 1, -1, id="EP-O-06_price_negative"),
+        pytest.param('A', 1, 0, id="BV-O-06_EP-O-06_price_0"),
+        pytest.param('Z', 1, 1000, id="BV-O-08_EP-O-07_sku_with_zero_stock"),
+    ])
+    def test_place_invalid_order_is_rejected_without_change(shop, raises_without_change,
+                                                            sku, quantity, unit_price):
+        """REQ-O1, REQ-O3, A-08, EP-O-03, EP-O-04, EP-O-05, EP-O-06, EP-O-07, BV-O-01, BV-O-05, BV-O-06, BV-O-08: an invalid order raises ValueError and changes neither inventory nor orders."""
+&gt;       with raises_without_change(shop, ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_orders.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\berki\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = &lt;bookstore.orders.Bookstore object at 0x000001E9FD95C140&gt;
+exception = &lt;class 'ValueError'&gt;
+
+    @contextmanager
+    def _raises_without_change(store, exception):
+        """Assert that the block raises `exception` and leaves stock and orders unchanged.
+    
+        Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+        REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+        after pytest.raises.
+        """
+        stock_before = copy.deepcopy(store.stock)
+        orders_before = copy.deepcopy(store.orders)
+&gt;       with pytest.raises(exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests\conftest.py:34: Failed</failure></testcase><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[EP-O-06_price_negative]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-06_EP-O-06_price_0]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-08_EP-O-07_sku_with_zero_stock]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">shop = &lt;bookstore.orders.Bookstore object at 0x000001E9FD927950&gt;
+raises_without_change = &lt;function _raises_without_change at 0x000001E9FC026C00&gt;
+sku = 'Z', quantity = 1, unit_price = 1000
+
+    @pytest.mark.parametrize("sku, quantity, unit_price", [
+        pytest.param('X', 1, 1000, id="EP-O-03_unknown_sku"),
+        pytest.param('A', -1, 1000, id="EP-O-04_qty_negative"),
+        pytest.param('A', 0, 1000, id="BV-O-01_EP-O-04_qty_0"),
+        pytest.param('A', 6, 1000, id="BV-O-05_EP-O-05_qty_stock_plus_1"),
+        pytest.param('A', 1, -1, id="EP-O-06_price_negative"),
+        pytest.param('A', 1, 0, id="BV-O-06_EP-O-06_price_0"),
+        pytest.param('Z', 1, 1000, id="BV-O-08_EP-O-07_sku_with_zero_stock"),
+    ])
+    def test_place_invalid_order_is_rejected_without_change(shop, raises_without_change,
+                                                            sku, quantity, unit_price):
+        """REQ-O1, REQ-O3, A-08, EP-O-03, EP-O-04, EP-O-05, EP-O-06, EP-O-07, BV-O-01, BV-O-05, BV-O-06, BV-O-08: an invalid order raises ValueError and changes neither inventory nor orders."""
+&gt;       with raises_without_change(shop, ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_orders.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\berki\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = &lt;bookstore.orders.Bookstore object at 0x000001E9FD927950&gt;
+exception = &lt;class 'ValueError'&gt;
+
+    @contextmanager
+    def _raises_without_change(store, exception):
+        """Assert that the block raises `exception` and leaves stock and orders unchanged.
+    
+        Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+        REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+        after pytest.raises.
+        """
+        stock_before = copy.deepcopy(store.stock)
+        orders_before = copy.deepcopy(store.orders)
+&gt;       with pytest.raises(exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests\conftest.py:34: Failed</failure></testcase><testcase classname="tests.test_orders" name="test_place_duplicate_order_id_is_rejected_without_change" time="0.001" /><testcase classname="tests.test_orders" name="test_place_after_stock_is_exhausted_is_rejected_without_change" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">shop = &lt;bookstore.orders.Bookstore object at 0x000001E9FD95D8E0&gt;
+raises_without_change = &lt;function _raises_without_change at 0x000001E9FC026C00&gt;
+
+    def test_place_after_stock_is_exhausted_is_rejected_without_change(shop, raises_without_change):
+        """REQ-O1, REQ-O2, REQ-O3, BV-O-09: after ordering exactly all stock, a further order of 1 unit raises ValueError and changes nothing."""
+        shop.place('O1', 'A', 5, 1000)  # exactly the stock: A 5 -&gt; 0, total 5,000 + 1,000 = 6,000
+    
+&gt;       with raises_without_change(shop, ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_orders.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\berki\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = &lt;bookstore.orders.Bookstore object at 0x000001E9FD95D8E0&gt;
+exception = &lt;class 'ValueError'&gt;
+
+    @contextmanager
+    def _raises_without_change(store, exception):
+        """Assert that the block raises `exception` and leaves stock and orders unchanged.
+    
+        Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+        REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+        after pytest.raises.
+        """
+        stock_before = copy.deepcopy(store.stock)
+        orders_before = copy.deepcopy(store.orders)
+&gt;       with pytest.raises(exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests\conftest.py:34: Failed</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[BV-P-01_minus1]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[BV-P-09_minus1]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[BV-P-18_minus1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[EP-P-01_all_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-02_zero_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-03_zero_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-04_premium_9999]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-06_premium_10001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-07_coupon_9999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-08_coupon_10000]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-10_zero_standard]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-11_standard_14999]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-12_standard_15000_at_threshold]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-13_standard_15001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-14_premium_14999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-15_premium_15000_at_threshold]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-16_express_14999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-17_express_15000_at_threshold]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C1_R1_EP-P-03_premium_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C2_R1_EP-P-03_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C3_R3_EP-P-03_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C4_R4_EP-P-03_no_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C5_R2_EP-P-02_premium_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C6_R2_EP-P-02_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C7_R3_EP-P-02_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C8_R4_EP-P-02_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C1_R1_EP-P-04_premium_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C2_R1_EP-P-04_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C3_R1_EP-P-04_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C4_R1_EP-P-04_no_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C5_R2_EP-P-02_premium_express]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C6_R2_EP-P-02_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C7_R3_EP-P-02_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C8_R4_EP-P-02_no_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partition_above_both_thresholds[EP-P-04_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partition_above_both_thresholds[EP-P-04_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partition_above_both_thresholds[EP-P-04_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partition_between_thresholds[EP-P-03_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partition_between_thresholds[EP-P-03_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partition_between_thresholds[EP-P-03_standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total[OT-01_premium_10000_whole_discount]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-02_premium_9999_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-03_premium_10001_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-04_coupon_1999_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-05_coupon_19_discount_rounds_to_0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total[OT-06_premium_14999_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-07_premium_15000_free_on_original]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-08_coupon_express_15000_free_on_original]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total[OT-09_premium_coupon_16000_no_stacking]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-10_premium_coupon_express_5000]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-11_coupon_express_5000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total[OT-12_premium_zero]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total[BV-P-19_zero_no_flags]" time="0.000" /><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.000" /><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.000" /></testsuite></testsuites>

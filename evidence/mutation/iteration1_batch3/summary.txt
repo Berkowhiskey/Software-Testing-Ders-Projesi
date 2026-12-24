@@ -1,0 +1,19 @@
+date        : 2026-12-25T02:30:31+0300
+git HEAD    : eb42df9
+git describe: fixed-7-geb42df9
+tracked changes vs HEAD: none
+python      : 3.12.14
+batch       : 3 (4 mutants: M38..M41)
+suites      : starter = tests/test_starter.py; expanded = tests
+
+mutants: 4
+
+starter suite:
+  killed 0, survived (non-equivalent) 4, equivalent 0, invalid 0, timeout 0
+  mutation score = 0 / (0 + 4) x 100 = 0.00%
+
+expanded suite:
+  killed 4, survived (non-equivalent) 0, equivalent 0, invalid 0, timeout 0
+  mutation score = 4 / (4 + 0) x 100 = 100.00%
+
+bookstore/ verified clean after every mutant (SHA-256 + git diff).

@@ -1,0 +1,127 @@
+# ============================================================================
+# command     : python tools/mutation/analyze_mutants.py evidence/mutation/iteration1/results.csv evidence/mutation/iteration1_batch2/results.csv evidence/mutation/iteration1_batch3/results.csv --coverage evidence/coverage/01_starter_on_fixed_coverage.xml
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T02:30:47+03:00
+# finished    : 2026-12-25T02:30:47+03:00  (0.27 s)
+# git HEAD    : eb42df9
+# git describe: fixed-7-geb42df9
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+Mutants analysed: 41 (from evidence/mutation/iteration1/results.csv, evidence/mutation/iteration1_batch2/results.csv, evidence/mutation/iteration1_batch3/results.csv)
+
+1. Mutation scores
+  starter  all       : 4 / (4 + 37) x 100 = 9.76%   (equivalent 0, invalid 0, timeout 0)
+  starter  batch 1    : 2 / (2 + 15) x 100 = 11.76%   (equivalent 0, invalid 0, timeout 0)
+  starter  batch 2    : 2 / (2 + 18) x 100 = 10.00%   (equivalent 0, invalid 0, timeout 0)
+  starter  batch 3    : 0 / (0 + 4) x 100 = 0.00%   (equivalent 0, invalid 0, timeout 0)
+  starter  operator AOR  : 1 / (1 + 6) x 100 = 14.29%   (equivalent 0, invalid 0, timeout 0)
+  starter  operator BOOL : 2 / (2 + 12) x 100 = 14.29%   (equivalent 0, invalid 0, timeout 0)
+  starter  operator CRP  : 1 / (1 + 13) x 100 = 7.14%   (equivalent 0, invalid 0, timeout 0)
+  starter  operator ROR  : 0 / (0 + 6) x 100 = 0.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded all       : 41 / (41 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded batch 1    : 17 / (17 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded batch 2    : 20 / (20 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded batch 3    : 4 / (4 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded operator AOR  : 7 / (7 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded operator BOOL : 14 / (14 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded operator CRP  : 14 / (14 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  expanded operator ROR  : 6 / (6 + 0) x 100 = 100.00%   (equivalent 0, invalid 0, timeout 0)
+  mutants killed by the starter suite: M09, M13, M20, M32
+    M09: tests/test_starter.py::test_order_reduces_stock
+    M13: tests/test_starter.py::test_standard_shipping
+    M20: tests/test_starter.py::test_standard_shipping
+    M32: tests/test_starter.py::test_standard_shipping
+
+2. Mutants killed by three or fewer tests of the expanded suite
+  M01 bookstore/pricing.py:4 (if premium and subtotal >= 10000: -> if premium and subtotal > 10000:): 3
+      tests/test_orders.py::test_place_stores_calculated_total[OI-02_premium_at_10000]   [OI]
+      tests/test_pricing.py::test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold]   [BV]
+      tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount]   [OT]
+  M04 bookstore/orders.py:14 (if quantity > self.stock[sku]: -> if quantity >= self.stock[sku]:): 3
+      tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again   [ST]
+      tests/test_orders.py::test_place_valid_boundaries[BV-O-04_qty_equals_stock]   [BV]
+      tests/test_orders.py::test_place_after_stock_is_exhausted_is_rejected_without_change   [BV]
+  M05 bookstore/orders.py:12 (if sku not in self.stock or quantity <= 0 or unit_price <= 0: -> if sku not in self.stock or quantity < 0 or unit_price <= 0:): 1
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0]   [BV, EP]
+  M12 bookstore/orders.py:12 (if sku not in self.stock or quantity <= 0 or unit_price <= 0: -> if sku not in self.stock or quantity <= 0 or False:): 1
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-06_EP-O-06_price_0]   [BV, EP]
+  M21 bookstore/pricing.py:14 (if subtotal < 0: -> if subtotal <= 0:): 3
+      tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-10_zero_standard]   [BV]
+      tests/test_pricing.py::test_order_total[OT-12_premium_zero]   [OT]
+      tests/test_pricing.py::test_order_total[BV-P-19_zero_no_flags]   [BV]
+  M23 bookstore/orders.py:12 (if sku not in self.stock or quantity <= 0 or unit_price <= 0: -> if False or quantity <= 0 or unit_price <= 0:): 1
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku]   [EP]
+  M24 bookstore/orders.py:24 (if order['status'] != 'PLACED': -> if False:): 2
+      tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship]   [ST]
+      tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship]   [ST]
+  M25 bookstore/pricing.py:4 (if premium and subtotal >= 10000: -> if premium and subtotal >= 10001:): 3
+      tests/test_orders.py::test_place_stores_calculated_total[OI-02_premium_at_10000]   [OI]
+      tests/test_pricing.py::test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold]   [BV]
+      tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount]   [OT]
+  M40 bookstore/orders.py:14 (if quantity > self.stock[sku]: -> if False:): 3
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-05_EP-O-05_qty_stock_plus_1]   [BV, EP]
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-08_EP-O-07_sku_with_zero_stock]   [BV, EP]
+      tests/test_orders.py::test_place_after_stock_is_exhausted_is_rejected_without_change   [BV]
+  M41 bookstore/orders.py:12 (if sku not in self.stock or quantity <= 0 or unit_price <= 0: -> if sku not in self.stock or False or unit_price <= 0:): 1
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0]   [BV, EP]
+
+3. Design techniques
+   technique | mutants killed by >= 1 of its tests | mutants that survive without its tests
+   EP        | 27 / 41 | 4: M05, M12, M23, M41
+   BV        | 31 / 41 | 4: M05, M12, M40, M41
+   DT        | 15 / 41 | 0: -
+   OT        | 23 / 41 | 0: -
+   OI        | 24 / 41 | 0: -
+   ST        | 18 / 41 | 5: M10, M14, M24, M34, M35
+   starter   |  4 / 41 | 0: -
+   killing tests without a design technique: none
+
+4. Tests that kill the most mutants (expanded suite)
+  14  tests/test_lifecycle.py::test_cancel_twice_restores_stock_exactly_once
+  14  tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id]
+  14  tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship]
+  14  tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel]
+  14  tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again
+  13  tests/test_lifecycle.py::test_cancel_moves_placed_to_cancelled_and_restores_stock
+  13  tests/test_lifecycle.py::test_cancel_restores_only_its_own_quantity
+  13  tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id]
+  13  tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship]
+  13  tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel]
+  distinct tests that kill at least one mutant: 93
+  expanded-suite tests in the baseline run: 99; designed tests that kill no mutant: 6
+      tests/test_lifecycle.py::test_unknown_id_in_empty_shop_raises_key_error[ST-02_none_ship]   [ST]
+      tests/test_lifecycle.py::test_unknown_id_in_empty_shop_raises_key_error[ST-03_none_cancel]   [ST]
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-04_qty_negative]   [EP]
+      tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-06_price_negative]   [EP]
+      tests/test_pricing.py::test_order_total_rejects_negative_subtotal[BV-P-18_minus1]   [BV]
+      tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-P-01_all_flags]   [EP]
+
+5. Greedy set cover (a small subset of tests killing every killed mutant)
+  + tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again  -> M04, M08, M09, M10, M13, M17, M18, M19, M20, M29, M32, M35, M36, M37
+  + tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount]  -> M01, M07, M15, M16, M25, M26, M33
+  + tests/test_pricing.py::test_order_total[OT-08_coupon_express_15000_free_on_original]  -> M02, M11, M28, M30
+  + tests/test_pricing.py::test_order_total[OT-12_premium_zero]  -> M03, M21
+  + tests/test_pricing.py::test_order_total[OT-02_premium_9999_round_down]  -> M06, M27
+  + tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0]  -> M05, M41
+  + tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled  -> M14, M34
+  + tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express]  -> M39
+  + tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_express]  -> M31
+  + tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium_coupon]  -> M38
+  + tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku]  -> M23
+  + tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-08_EP-O-07_sku_with_zero_stock]  -> M40
+  + tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-06_EP-O-06_price_0]  -> M12
+  + tests/test_orders.py::test_place_duplicate_order_id_is_rejected_without_change  -> M22
+  + tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship]  -> M24
+  15 tests suffice (greedy result: an upper bound, not necessarily minimal).
+
+6. Starter suite: executed lines vs killed mutants (coverage from evidence/coverage/01_starter_on_fixed_coverage.xml)
+  30 mutants on lines the starter executes: killed 4 (M09, M13, M20, M32), not killed 26 (M01, M02, M03, M04, M05, M06, M07, M08, M11, M12, M15, M17, M18, M19, M21, M22, M23, M25, M29, M33, M36, M37, M38, M39, M40, M41)
+  11 mutants on lines it never executes: killed 0 (-), not killed 11 (M10, M14, M16, M24, M26, M27, M28, M30, M31, M34, M35)
+
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

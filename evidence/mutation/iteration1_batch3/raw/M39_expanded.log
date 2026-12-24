@@ -1,0 +1,105 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch3/raw/M39_expanded.junit.xml
+# exit code: 1
+# seconds : 1.23
+
+........................................FFFFF........................... [ 72%]
+...........................                                              [100%]
+================================== FAILURES ===================================
+_________ test_shipping_fee_rejects_negative_subtotal[BV-P-09_minus1] _________
+
+subtotal = -1, premium = False, express = False
+
+    @pytest.mark.parametrize("subtotal, premium, express", [
+        pytest.param(-1, F, F, id="BV-P-09_minus1"),
+        pytest.param(-500, T, T, id="DT-S-N_EP-P-01_premium_express"),
+        pytest.param(-500, T, F, id="DT-S-N_EP-P-01_premium"),
+        pytest.param(-500, F, T, id="DT-S-N_EP-P-01_express"),
+        pytest.param(-500, F, F, id="DT-S-N_EP-P-01_no_flags"),
+    ])
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+        """REQ-P1, A-02, EP-P-01, BV-P-09, DT-S-N: a negative subtotal raises ValueError whatever the flags."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_pricing.py:40: Failed
+_ test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express] _
+
+subtotal = -500, premium = True, express = True
+
+    @pytest.mark.parametrize("subtotal, premium, express", [
+        pytest.param(-1, F, F, id="BV-P-09_minus1"),
+        pytest.param(-500, T, T, id="DT-S-N_EP-P-01_premium_express"),
+        pytest.param(-500, T, F, id="DT-S-N_EP-P-01_premium"),
+        pytest.param(-500, F, T, id="DT-S-N_EP-P-01_express"),
+        pytest.param(-500, F, F, id="DT-S-N_EP-P-01_no_flags"),
+    ])
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+        """REQ-P1, A-02, EP-P-01, BV-P-09, DT-S-N: a negative subtotal raises ValueError whatever the flags."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_pricing.py:40: Failed
+_____ test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium] _____
+
+subtotal = -500, premium = True, express = False
+
+    @pytest.mark.parametrize("subtotal, premium, express", [
+        pytest.param(-1, F, F, id="BV-P-09_minus1"),
+        pytest.param(-500, T, T, id="DT-S-N_EP-P-01_premium_express"),
+        pytest.param(-500, T, F, id="DT-S-N_EP-P-01_premium"),
+        pytest.param(-500, F, T, id="DT-S-N_EP-P-01_express"),
+        pytest.param(-500, F, F, id="DT-S-N_EP-P-01_no_flags"),
+    ])
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+        """REQ-P1, A-02, EP-P-01, BV-P-09, DT-S-N: a negative subtotal raises ValueError whatever the flags."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_pricing.py:40: Failed
+_____ test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_express] _____
+
+subtotal = -500, premium = False, express = True
+
+    @pytest.mark.parametrize("subtotal, premium, express", [
+        pytest.param(-1, F, F, id="BV-P-09_minus1"),
+        pytest.param(-500, T, T, id="DT-S-N_EP-P-01_premium_express"),
+        pytest.param(-500, T, F, id="DT-S-N_EP-P-01_premium"),
+        pytest.param(-500, F, T, id="DT-S-N_EP-P-01_express"),
+        pytest.param(-500, F, F, id="DT-S-N_EP-P-01_no_flags"),
+    ])
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+        """REQ-P1, A-02, EP-P-01, BV-P-09, DT-S-N: a negative subtotal raises ValueError whatever the flags."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_pricing.py:40: Failed
+____ test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_no_flags] _____
+
+subtotal = -500, premium = False, express = False
+
+    @pytest.mark.parametrize("subtotal, premium, express", [
+        pytest.param(-1, F, F, id="BV-P-09_minus1"),
+        pytest.param(-500, T, T, id="DT-S-N_EP-P-01_premium_express"),
+        pytest.param(-500, T, F, id="DT-S-N_EP-P-01_premium"),
+        pytest.param(-500, F, T, id="DT-S-N_EP-P-01_express"),
+        pytest.param(-500, F, F, id="DT-S-N_EP-P-01_no_flags"),
+    ])
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+        """REQ-P1, A-02, EP-P-01, BV-P-09, DT-S-N: a negative subtotal raises ValueError whatever the flags."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_pricing.py:40: Failed
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1_batch3\raw\M39_expanded.junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[BV-P-09_minus1]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_express]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_no_flags]
+5 failed, 94 passed in 0.45s
