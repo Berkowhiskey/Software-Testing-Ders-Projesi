@@ -257,11 +257,11 @@ Valid transitions: ST-01, ST-05, ST-06. All other cells are invalid transitions.
 
 | Requirement | Design items |
 |---|---|
-| REQ-P1 | EP-P-01, BV-P-01/02/09/10/18/19, DT-D-N, DT-S-N, OT-12 |
-| REQ-P2 | EP-P-02…04, BV-P-03…06, DT-D-C1/C2/C5/C6, DT-D-R1/R2 |
-| REQ-P3 | BV-P-02/07/08, DT-D-C3/C4/C7/C8, DT-D-R3/R4, OT-11 |
-| REQ-P4 | DT-D-C1/C5, DT-D-R1/R2, OT-09, OT-10 |
-| REQ-P5 | EP-P-02…04, BV-P-10…17, DT-S-C1…C8, DT-S-R1…R4, OT-10/11 |
+| REQ-P1 | EP-P-01, BV-P-01/02/03/09/10/18/19, DT-D-N, DT-S-N, OT-12 |
+| REQ-P2 | EP-P-02…05, BV-P-03…06, DT-D-C1/C2/C5/C6, DT-D-R1/R2, OI-02 |
+| REQ-P3 | EP-P-02…06, BV-P-02/07/08, DT-D-C3/C4/C7/C8, DT-D-R3/R4, OT-11, OI-03/04 |
+| REQ-P4 | EP-P-06, DT-D-C1/C5, DT-D-R1/R2, OT-09, OT-10 |
+| REQ-P5 | EP-P-02…05, EP-P-07, BV-P-10…17, DT-S-C1…C8, DT-S-R1…R4, OT-10/11, OI-02…04 |
 | REQ-P6 | OT-01…OT-12, BV-P-19 |
 | REQ-P7 | OT-02…OT-06, OI-04 |
 | REQ-P8 | OT-07, OT-08, OT-09, OI-03 |
