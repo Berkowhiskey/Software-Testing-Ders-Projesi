@@ -1,0 +1,27 @@
+# ============================================================================
+# command     : python -m pytest -v
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T03:08:24+03:00
+# finished    : 2026-12-24T03:08:25+03:00  (0.76 s)
+# git HEAD    : 57bbee3
+# git describe: baseline-original
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_starter.py::test_standard_shipping PASSED                     [ 50%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+============================== 2 passed in 0.04s ==============================
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

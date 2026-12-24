@@ -1,0 +1,24 @@
+# ============================================================================
+# command     : python -m pip freeze
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T03:08:20+03:00
+# finished    : 2026-12-24T03:08:21+03:00  (0.76 s)
+# git HEAD    : 57bbee3
+# git describe: baseline-original
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+colorama==0.4.6
+coverage==7.18.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==8.4.2
+pytest-cov==7.1.0
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

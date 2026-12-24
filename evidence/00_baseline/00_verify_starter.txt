@@ -1,0 +1,30 @@
+# ============================================================================
+# command     : python tools/verify_starter.py
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T03:08:19+03:00
+# finished    : 2026-12-24T03:08:20+03:00  (0.16 s)
+# git HEAD    : 57bbee3
+# git describe: baseline-original
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+
+Zip: Bookstore_Student_Starter.zip  (8 files under bookstore_project/)
+
+RESULT    FILE                           SHA-256 (zip)                                                     SHA-256 (repo)
+OK        .github/workflows/tests.yml    e9e356d619689def76bdd0ee91bb4c14bd097c86fd4160dc7e5477e0fc4f9c8e  e9e356d619689def76bdd0ee91bb4c14bd097c86fd4160dc7e5477e0fc4f9c8e
+OK        .gitignore                     6dc6c498aabf9b036d68ad0d8544eeddc8d5033448f0921006195d2c9951e72b  6dc6c498aabf9b036d68ad0d8544eeddc8d5033448f0921006195d2c9951e72b
+OK        README.md                      850d995c8f2c36eb40f32c5210dcd05121ae4495c309d3d83b9dbb0d607ba044  850d995c8f2c36eb40f32c5210dcd05121ae4495c309d3d83b9dbb0d607ba044
+OK        bookstore/__init__.py          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+OK        bookstore/orders.py            2dcdfff183e49ee54dc484f2b458447bda55d0f19e5ce27e9518c166f64ec15b  2dcdfff183e49ee54dc484f2b458447bda55d0f19e5ce27e9518c166f64ec15b
+OK        bookstore/pricing.py           0580982e6389275c0e491af3d68c97aea843919eb349e2399478bc9bf9a81302  0580982e6389275c0e491af3d68c97aea843919eb349e2399478bc9bf9a81302
+OK        requirements.txt               3ed2db3108a9b7562050a17f26ffb94cf78c189b5b64abbd16b91e9cb7795c9c  3ed2db3108a9b7562050a17f26ffb94cf78c189b5b64abbd16b91e9cb7795c9c
+OK        tests/test_starter.py          e61900c862c72e0b03723ca8a8ed465e2c34b28e7da8af828f561eab68fac80a  e61900c862c72e0b03723ca8a8ed465e2c34b28e7da8af828f561eab68fac80a
+
+PASSED: all 8 starter files are byte-identical to the zip.
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================
