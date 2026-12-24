@@ -1,0 +1,39 @@
+# ============================================================================
+# command     : python -m pytest tests/test_pricing.py --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T17:04:00+03:00
+# finished    : 2026-12-24T17:04:01+03:00  (0.82 s)
+# git HEAD    : ed7d6fc
+# git describe: fixed
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 62 items
+
+tests\test_pricing.py .................................................. [ 80%]
+............                                                             [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore\__init__.py       0      0      0      0   100%
+bookstore\orders.py        27     21     10      0    16%   5-6, 10-20, 23-26, 29-33
+bookstore\pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50     21     26      0    59%
+Coverage XML written to file coverage.xml
+============================= 62 passed in 0.19s ==============================
+
+# ============================================================================
+# exit code   : 0
+# copy        : coverage.xml -> evidence\coverage\02_pricing_only_on_fixed_coverage.xml
+# ============================================================================

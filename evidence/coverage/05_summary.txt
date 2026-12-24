@@ -1,0 +1,163 @@
+# ============================================================================
+# command     : python tools/coverage_summary.py A_starter_on_original=evidence/00_baseline/coverage.xml B_starter_on_fixed=evidence/coverage/01_starter_on_fixed_coverage.xml C_expanded_on_original=evidence/02_expanded_on_original/coverage.xml D_expanded_on_fixed=evidence/03_after_fixes/coverage.xml E_pricing_only_on_fixed=evidence/coverage/02_pricing_only_on_fixed_coverage.xml F_orders_only_on_fixed=evidence/coverage/03_orders_only_on_fixed_coverage.xml G_lifecycle_only_on_fixed=evidence/coverage/04_lifecycle_only_on_fixed_coverage.xml
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T17:08:01+03:00
+# finished    : 2026-12-24T17:08:01+03:00  (0.10 s)
+# git HEAD    : f49c70f
+# git describe: fixed-1-gf49c70f
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+==============================================================================
+A_starter_on_original: evidence/00_baseline/coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 15/27 = 55.56%
+  branch coverage    : 3/10 = 30.00%
+  terminal 'Cover'   : (15 + 3) / (27 + 10) = 18/37 = 48.65%
+  missed statements  : 11, 13, 15, 23, 24, 25, 26, 29, 30, 31, 32, 33
+  missed branch outcomes (line->target): 10->11, 12->13, 14->15, 24->25, 24->26, 30->31, 30->32
+pricing.py
+  statement coverage : 15/23 = 65.22%
+  branch coverage    : 8/16 = 50.00%
+  terminal 'Cover'   : (15 + 8) / (23 + 16) = 23/39 = 58.97%
+  missed statements  : 3, 5, 7, 9, 15, 17, 19, 21
+  missed branch outcomes (line->target): 2->3, 4->5, 6->7, 8->9, 14->15, 16->17, 18->19, 20->21
+TOTAL
+  statement coverage : 30/50 = 60.00%
+  branch coverage    : 11/26 = 42.31%
+  terminal 'Cover'   : (30 + 11) / (50 + 26) = 41/76 = 53.95%
+  root attributes    : lines 30/50, branches 11/26 -> consistent
+
+==============================================================================
+B_starter_on_fixed: evidence/coverage/01_starter_on_fixed_coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 15/27 = 55.56%
+  branch coverage    : 3/10 = 30.00%
+  terminal 'Cover'   : (15 + 3) / (27 + 10) = 18/37 = 48.65%
+  missed statements  : 11, 13, 15, 23, 24, 25, 26, 29, 30, 31, 32, 33
+  missed branch outcomes (line->target): 10->11, 12->13, 14->15, 24->25, 24->26, 30->31, 30->32
+pricing.py
+  statement coverage : 15/23 = 65.22%
+  branch coverage    : 8/16 = 50.00%
+  terminal 'Cover'   : (15 + 8) / (23 + 16) = 23/39 = 58.97%
+  missed statements  : 3, 5, 7, 9, 15, 17, 19, 21
+  missed branch outcomes (line->target): 2->3, 4->5, 6->7, 8->9, 14->15, 16->17, 18->19, 20->21
+TOTAL
+  statement coverage : 30/50 = 60.00%
+  branch coverage    : 11/26 = 42.31%
+  terminal 'Cover'   : (30 + 11) / (50 + 26) = 41/76 = 53.95%
+  root attributes    : lines 30/50, branches 11/26 -> consistent
+
+==============================================================================
+C_expanded_on_original: evidence/02_expanded_on_original/coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 27/27 = 100.00%
+  branch coverage    : 10/10 = 100.00%
+  terminal 'Cover'   : (27 + 10) / (27 + 10) = 37/37 = 100.00%
+  missed statements  : none
+  missed branch outcomes (line->target): none
+pricing.py
+  statement coverage : 23/23 = 100.00%
+  branch coverage    : 16/16 = 100.00%
+  terminal 'Cover'   : (23 + 16) / (23 + 16) = 39/39 = 100.00%
+  missed statements  : none
+  missed branch outcomes (line->target): none
+TOTAL
+  statement coverage : 50/50 = 100.00%
+  branch coverage    : 26/26 = 100.00%
+  terminal 'Cover'   : (50 + 26) / (50 + 26) = 76/76 = 100.00%
+  root attributes    : lines 50/50, branches 26/26 -> consistent
+
+==============================================================================
+D_expanded_on_fixed: evidence/03_after_fixes/coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 27/27 = 100.00%
+  branch coverage    : 10/10 = 100.00%
+  terminal 'Cover'   : (27 + 10) / (27 + 10) = 37/37 = 100.00%
+  missed statements  : none
+  missed branch outcomes (line->target): none
+pricing.py
+  statement coverage : 23/23 = 100.00%
+  branch coverage    : 16/16 = 100.00%
+  terminal 'Cover'   : (23 + 16) / (23 + 16) = 39/39 = 100.00%
+  missed statements  : none
+  missed branch outcomes (line->target): none
+TOTAL
+  statement coverage : 50/50 = 100.00%
+  branch coverage    : 26/26 = 100.00%
+  terminal 'Cover'   : (50 + 26) / (50 + 26) = 76/76 = 100.00%
+  root attributes    : lines 50/50, branches 26/26 -> consistent
+
+==============================================================================
+E_pricing_only_on_fixed: evidence/coverage/02_pricing_only_on_fixed_coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 6/27 = 22.22%
+  branch coverage    : 0/10 = 0.00%
+  terminal 'Cover'   : (6 + 0) / (27 + 10) = 6/37 = 16.22%
+  missed statements  : 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 23, 24, 25, 26, 29, 30, 31, 32, 33
+  missed branch outcomes (line->target): 10->11, 10->12, 12->13, 12->14, 14->15, 14->16, 24->25, 24->26, 30->31, 30->32
+pricing.py
+  statement coverage : 23/23 = 100.00%
+  branch coverage    : 16/16 = 100.00%
+  terminal 'Cover'   : (23 + 16) / (23 + 16) = 39/39 = 100.00%
+  missed statements  : none
+  missed branch outcomes (line->target): none
+TOTAL
+  statement coverage : 29/50 = 58.00%
+  branch coverage    : 16/26 = 61.54%
+  terminal 'Cover'   : (29 + 16) / (50 + 26) = 45/76 = 59.21%
+  root attributes    : lines 29/50, branches 16/26 -> consistent
+
+==============================================================================
+F_orders_only_on_fixed: evidence/coverage/03_orders_only_on_fixed_coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 18/27 = 66.67%
+  branch coverage    : 6/10 = 60.00%
+  terminal 'Cover'   : (18 + 6) / (27 + 10) = 24/37 = 64.86%
+  missed statements  : 23, 24, 25, 26, 29, 30, 31, 32, 33
+  missed branch outcomes (line->target): 24->25, 24->26, 30->31, 30->32
+pricing.py
+  statement coverage : 20/23 = 86.96%
+  branch coverage    : 13/16 = 81.25%
+  terminal 'Cover'   : (20 + 13) / (23 + 16) = 33/39 = 84.62%
+  missed statements  : 3, 7, 15
+  missed branch outcomes (line->target): 2->3, 6->7, 14->15
+TOTAL
+  statement coverage : 38/50 = 76.00%
+  branch coverage    : 19/26 = 73.08%
+  terminal 'Cover'   : (38 + 19) / (50 + 26) = 57/76 = 75.00%
+  root attributes    : lines 38/50, branches 19/26 -> consistent
+
+==============================================================================
+G_lifecycle_only_on_fixed: evidence/coverage/04_lifecycle_only_on_fixed_coverage.xml
+==============================================================================
+orders.py
+  statement coverage : 25/27 = 92.59%
+  branch coverage    : 8/10 = 80.00%
+  terminal 'Cover'   : (25 + 8) / (27 + 10) = 33/37 = 89.19%
+  missed statements  : 13, 15
+  missed branch outcomes (line->target): 12->13, 14->15
+pricing.py
+  statement coverage : 15/23 = 65.22%
+  branch coverage    : 8/16 = 50.00%
+  terminal 'Cover'   : (15 + 8) / (23 + 16) = 23/39 = 58.97%
+  missed statements  : 3, 5, 7, 9, 15, 17, 19, 21
+  missed branch outcomes (line->target): 2->3, 4->5, 6->7, 8->9, 14->15, 16->17, 18->19, 20->21
+TOTAL
+  statement coverage : 40/50 = 80.00%
+  branch coverage    : 16/26 = 61.54%
+  terminal 'Cover'   : (40 + 16) / (50 + 26) = 56/76 = 73.68%
+  root attributes    : lines 40/50, branches 16/26 -> consistent
+
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

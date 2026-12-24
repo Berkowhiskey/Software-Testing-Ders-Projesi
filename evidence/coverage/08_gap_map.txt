@@ -1,0 +1,40 @@
+# ============================================================================
+# command     : python tools/coverage_gap_map.py evidence/00_baseline/coverage.xml evidence/coverage/06_contexts_on_fixed.json
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T17:08:01+03:00
+# finished    : 2026-12-24T17:08:02+03:00  (0.11 s)
+# git HEAD    : f49c70f
+# git describe: fixed-1-gf49c70f
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+orders.py: 12 statements missed by the baseline
+  line  11: 4 test(s): ST-04_placed_place_same_id, ST-07_shipped_place_same_id, ST-10_cancelled_place_same_id, test_place_duplicate_order_id_is_rejected_without_change
+  line  13: 5 test(s): BV-O-01_EP-O-04_qty_0, BV-O-06_EP-O-06_price_0, EP-O-03_unknown_sku, EP-O-04_qty_negative, EP-O-06_price_negative
+  line  15: 3 test(s): BV-O-05_EP-O-05_qty_stock_plus_1, BV-O-08_EP-O-07_sku_with_zero_stock, test_place_after_stock_is_exhausted_is_rejected_without_change
+  line  23: 8 test(s): ST-02_none_ship, ST-07_shipped_place_same_id, ST-08_shipped_ship, ST-09_shipped_cancel, ST-11_cancelled_ship, ST-S5_ship_unknown, test_ship_moves_placed_to_shipped_without_changing_stock, test_shipped_order_cannot_be_cancelled
+  line  24: 6 test(s): ST-07_shipped_place_same_id, ST-08_shipped_ship, ST-09_shipped_cancel, ST-11_cancelled_ship, test_ship_moves_placed_to_shipped_without_changing_stock, test_shipped_order_cannot_be_cancelled
+  line  25: 2 test(s): ST-08_shipped_ship, ST-11_cancelled_ship
+  line  26: 5 test(s): ST-07_shipped_place_same_id, ST-08_shipped_ship, ST-09_shipped_cancel, test_ship_moves_placed_to_shipped_without_changing_stock, test_shipped_order_cannot_be_cancelled
+  line  29: 11 test(s): ST-03_none_cancel, ST-09_shipped_cancel, ST-10_cancelled_place_same_id, ST-11_cancelled_ship, ST-12_cancelled_cancel, ST-S5_cancel_unknown, test_cancel_moves_placed_to_cancelled_and_restores_stock, test_cancel_restores_only_its_own_quantity, test_cancel_twice_restores_stock_exactly_once, test_restored_stock_can_be_ordered_again, test_shipped_order_cannot_be_cancelled
+  line  30: 9 test(s): ST-09_shipped_cancel, ST-10_cancelled_place_same_id, ST-11_cancelled_ship, ST-12_cancelled_cancel, test_cancel_moves_placed_to_cancelled_and_restores_stock, test_cancel_restores_only_its_own_quantity, test_cancel_twice_restores_stock_exactly_once, test_restored_stock_can_be_ordered_again, test_shipped_order_cannot_be_cancelled
+  line  31: 4 test(s): ST-09_shipped_cancel, ST-12_cancelled_cancel, test_cancel_twice_restores_stock_exactly_once, test_shipped_order_cannot_be_cancelled
+  line  32: 7 test(s): ST-10_cancelled_place_same_id, ST-11_cancelled_ship, ST-12_cancelled_cancel, test_cancel_moves_placed_to_cancelled_and_restores_stock, test_cancel_restores_only_its_own_quantity, test_cancel_twice_restores_stock_exactly_once, test_restored_stock_can_be_ordered_again
+  line  33: 7 test(s): ST-10_cancelled_place_same_id, ST-11_cancelled_ship, ST-12_cancelled_cancel, test_cancel_moves_placed_to_cancelled_and_restores_stock, test_cancel_restores_only_its_own_quantity, test_cancel_twice_restores_stock_exactly_once, test_restored_stock_can_be_ordered_again
+
+pricing.py: 8 statements missed by the baseline
+  line   3: 7 test(s): BV-P-01_minus1, BV-P-18_minus1, DT-D-N_EP-P-01_coupon, DT-D-N_EP-P-01_no_flags, DT-D-N_EP-P-01_premium, DT-D-N_EP-P-01_premium_coupon, EP-P-01_all_flags
+  line   5: 11 test(s): BV-P-05_premium_10000_at_threshold, BV-P-06_premium_10001, DT-D-C1_R1_EP-P-03_premium_coupon, DT-D-C2_R1_EP-P-03_premium, EP-P-04_premium, OI-02_premium_at_10000, OT-01_premium_10000_whole_discount, OT-03_premium_10001_round_down, OT-06_premium_14999_round_down, OT-07_premium_15000_free_on_original, OT-09_premium_coupon_16000_no_stacking
+  line   7: 7 test(s): BV-P-03_zero_premium, BV-P-04_premium_9999, DT-D-C5_R2_EP-P-02_premium_coupon, DT-D-C6_R2_EP-P-02_premium, OT-02_premium_9999_round_down, OT-10_premium_coupon_express_5000, OT-12_premium_zero
+  line   9: 11 test(s): BV-P-07_coupon_9999, BV-P-08_coupon_10000, DT-D-C3_R3_EP-P-03_coupon, DT-D-C7_R3_EP-P-02_coupon, EP-P-04_coupon, OI-03_coupon_express_15000, OI-04_coupon_express_round_down, OT-04_coupon_1999_round_down, OT-05_coupon_19_discount_rounds_to_0, OT-08_coupon_express_15000_free_on_original, OT-11_coupon_express_5000
+  line  15: 5 test(s): BV-P-09_minus1, DT-S-N_EP-P-01_express, DT-S-N_EP-P-01_no_flags, DT-S-N_EP-P-01_premium, DT-S-N_EP-P-01_premium_express
+  line  17: 12 test(s): BV-P-12_standard_15000_at_threshold, BV-P-13_standard_15001, BV-P-15_premium_15000_at_threshold, BV-P-17_express_15000_at_threshold, DT-S-C1_R1_EP-P-04_premium_express, DT-S-C2_R1_EP-P-04_premium, DT-S-C3_R1_EP-P-04_express, DT-S-C4_R1_EP-P-04_no_flags, OI-03_coupon_express_15000, OT-07_premium_15000_free_on_original, OT-08_coupon_express_15000_free_on_original, OT-09_premium_coupon_16000_no_stacking
+  line  19: 11 test(s): BV-P-14_premium_14999, DT-S-C5_R2_EP-P-02_premium_express, DT-S-C6_R2_EP-P-02_premium, EP-P-03_premium, OI-02_premium_at_10000, OT-01_premium_10000_whole_discount, OT-02_premium_9999_round_down, OT-03_premium_10001_round_down, OT-06_premium_14999_round_down, OT-10_premium_coupon_express_5000, OT-12_premium_zero
+  line  21: 5 test(s): BV-P-16_express_14999, DT-S-C7_R3_EP-P-02_express, EP-P-03_express, OI-04_coupon_express_round_down, OT-11_coupon_express_5000
+
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

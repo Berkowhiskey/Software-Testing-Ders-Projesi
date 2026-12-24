@@ -1,0 +1,17 @@
+# ============================================================================
+# command     : python -m coverage json --show-contexts -o evidence/coverage/06_contexts_on_fixed.json
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T17:04:43+03:00
+# finished    : 2026-12-24T17:04:43+03:00  (0.22 s)
+# git HEAD    : ed7d6fc
+# git describe: fixed
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+Wrote JSON report to evidence/coverage/06_contexts_on_fixed.json
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================
