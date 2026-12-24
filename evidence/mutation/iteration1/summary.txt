@@ -1,0 +1,11 @@
+mutants: 17
+
+starter suite:
+  killed 2, survived (non-equivalent) 15, equivalent 0, invalid 0, timeout 0
+  mutation score = 2 / (2 + 15) x 100 = 11.76%
+
+expanded suite:
+  killed 17, survived (non-equivalent) 0, equivalent 0, invalid 0, timeout 0
+  mutation score = 17 / (17 + 0) x 100 = 100.00%
+
+bookstore/ verified clean after every mutant (SHA-256 + git diff).

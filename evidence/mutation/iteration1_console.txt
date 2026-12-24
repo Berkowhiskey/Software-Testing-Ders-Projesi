@@ -1,0 +1,50 @@
+# ============================================================================
+# command     : python tools/mutation/run_mutants.py --out evidence/mutation/iteration1
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T17:53:42+03:00
+# finished    : 2026-12-24T17:54:05+03:00  (23.08 s)
+# git HEAD    : bcef4bc
+# git describe: fixed-3-gbcef4bc
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+Baseline (no mutant):
+  starter  exit 0 (0.77 s) -> passing
+  expanded exit 0 (0.54 s) -> passing
+M01  bookstore/pricing.py:4   ROR   starter: survived expanded: killed   (3 killing tests)   restored, clean
+M02  bookstore/pricing.py:16  ROR   starter: survived expanded: killed   (6 killing tests)   restored, clean
+M03  bookstore/pricing.py:2   ROR   starter: survived expanded: killed   (4 killing tests)   restored, clean
+M04  bookstore/orders.py:14   ROR   starter: survived expanded: killed   (3 killing tests)   restored, clean
+M05  bookstore/orders.py:12   ROR   starter: survived expanded: killed   (1 killing tests)   restored, clean
+M06  bookstore/pricing.py:26  AOR   starter: survived expanded: killed   (6 killing tests)   restored, clean
+M07  bookstore/pricing.py:27  AOR   starter: survived expanded: killed   (13 killing tests)   restored, clean
+M08  bookstore/orders.py:16   AOR   starter: survived expanded: killed   (25 killing tests)   restored, clean
+M09  bookstore/orders.py:17   AOR   starter: killed   expanded: killed   (27 killing tests)   restored, clean
+M10  bookstore/orders.py:32   AOR   starter: survived expanded: killed   (7 killing tests)   restored, clean
+M11  bookstore/pricing.py:4   BOOL  starter: survived expanded: killed   (13 killing tests)   restored, clean
+M12  bookstore/orders.py:12   BOOL  starter: survived expanded: killed   (1 killing tests)   restored, clean
+M13  bookstore/pricing.py:20  BOOL  starter: killed   expanded: killed   (36 killing tests)   restored, clean
+M14  bookstore/orders.py:30   BOOL  starter: survived expanded: killed   (4 killing tests)   restored, clean
+M15  bookstore/pricing.py:16  CRP   starter: survived expanded: killed   (10 killing tests)   restored, clean
+M16  bookstore/pricing.py:19  CRP   starter: survived expanded: killed   (11 killing tests)   restored, clean
+M17  bookstore/orders.py:19   CRP   starter: survived expanded: killed   (26 killing tests)   restored, clean
+
+mutants: 17
+
+starter suite:
+  killed 2, survived (non-equivalent) 15, equivalent 0, invalid 0, timeout 0
+  mutation score = 2 / (2 + 15) x 100 = 11.76%
+
+expanded suite:
+  killed 17, survived (non-equivalent) 0, equivalent 0, invalid 0, timeout 0
+  mutation score = 17 / (17 + 0) x 100 = 100.00%
+
+bookstore/ verified clean after every mutant (SHA-256 + git diff).
+
+results: C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1/results.csv
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

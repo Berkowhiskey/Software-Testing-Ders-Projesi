@@ -1,0 +1,18 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests/test_starter.py -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1/raw/M13_starter.junit.xml
+# exit code: 1
+# seconds : 0.52
+
+F.                                                                       [100%]
+================================== FAILURES ===================================
+___________________________ test_standard_shipping ____________________________
+
+    def test_standard_shipping():
+>       assert shipping_fee(5000, False, False) == 1000
+E       assert 1500 == 1000
+E        +  where 1500 = shipping_fee(5000, False, False)
+
+tests\test_starter.py:6: AssertionError
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1\raw\M13_starter.junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_starter.py::test_standard_shipping - assert 1500 == 1000
+1 failed, 1 passed in 0.09s
