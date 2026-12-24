@@ -1,0 +1,33 @@
+# ============================================================================
+# command     : python tools/reproduce_defects.py
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T05:11:32+03:00
+# finished    : 2026-12-24T05:11:32+03:00  (0.07 s)
+# git HEAD    : 1293611
+# git describe: tests-v1
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+DEF-01  REQ-P2  premium customer, subtotal exactly 10,000
+  expected: discount_rate -> 15; order_total -> 10,000 - 1,500 + 500 = 9,000
+  discount_rate(10000, True, False): returned 10
+  order_total(10000, True, False, False): returned 9500
+
+DEF-02  REQ-O2  order exactly the available stock (A has 5)
+  expected: accepted; stock A 5 -> 0; order stored as PLACED
+  place('O1', 'A', 5, 1000): raised ValueError(insufficient stock)
+  stock after : {'A': 5, 'B': 3, 'Z': 0}
+  orders after: {}
+
+DEF-03  REQ-L1, REQ-L4  cancel an order that is already SHIPPED
+  expected: ValueError; status stays SHIPPED; stock A stays 3
+  before cancel: status=SHIPPED, stock A=3
+  cancel('O1'): returned None
+  after cancel : status=CANCELLED, stock A=5
+
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================
