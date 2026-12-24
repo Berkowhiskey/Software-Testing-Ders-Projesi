@@ -1,0 +1,221 @@
+# ============================================================================
+# command     : python -m pytest -v
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-24T16:52:53+03:00
+# finished    : 2026-12-24T16:52:54+03:00  (0.65 s)
+# git HEAD    : 5b89e4c
+# git describe: tests-v1-4-g5b89e4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 99 items
+
+tests/test_lifecycle.py::test_place_moves_unknown_id_to_placed PASSED    [  1%]
+tests/test_lifecycle.py::test_ship_moves_placed_to_shipped_without_changing_stock PASSED [  2%]
+tests/test_lifecycle.py::test_cancel_moves_placed_to_cancelled_and_restores_stock PASSED [  3%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-04_placed_place_same_id] PASSED [  4%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id] PASSED [  5%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship] PASSED [  6%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] FAILED [  7%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id] PASSED [  8%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship] PASSED [  9%]
+tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel] PASSED [ 10%]
+tests/test_lifecycle.py::test_unknown_id_in_empty_shop_raises_key_error[ST-02_none_ship] PASSED [ 11%]
+tests/test_lifecycle.py::test_unknown_id_in_empty_shop_raises_key_error[ST-03_none_cancel] PASSED [ 12%]
+tests/test_lifecycle.py::test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_ship_unknown] PASSED [ 13%]
+tests/test_lifecycle.py::test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_cancel_unknown] PASSED [ 14%]
+tests/test_lifecycle.py::test_cancel_twice_restores_stock_exactly_once PASSED [ 15%]
+tests/test_lifecycle.py::test_cancel_restores_only_its_own_quantity PASSED [ 16%]
+tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled FAILED   [ 17%]
+tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again PASSED [ 18%]
+tests/test_orders.py::test_place_valid_order_updates_stock_and_stores_order PASSED [ 19%]
+tests/test_orders.py::test_place_valid_boundaries[BV-O-02_qty_1] PASSED  [ 20%]
+tests/test_orders.py::test_place_valid_boundaries[BV-O-03_qty_stock_minus_1] PASSED [ 21%]
+tests/test_orders.py::test_place_valid_boundaries[BV-O-04_qty_equals_stock] PASSED [ 22%]
+tests/test_orders.py::test_place_valid_boundaries[BV-O-07_price_1] PASSED [ 23%]
+tests/test_orders.py::test_place_stores_calculated_total[OI-02_premium_at_10000] PASSED [ 24%]
+tests/test_orders.py::test_place_stores_calculated_total[OI-03_coupon_express_15000] PASSED [ 25%]
+tests/test_orders.py::test_place_stores_calculated_total[OI-04_coupon_express_round_down] PASSED [ 26%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku] PASSED [ 27%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-04_qty_negative] PASSED [ 28%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0] PASSED [ 29%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-05_EP-O-05_qty_stock_plus_1] PASSED [ 30%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-06_price_negative] PASSED [ 31%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-06_EP-O-06_price_0] PASSED [ 32%]
+tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-08_EP-O-07_sku_with_zero_stock] PASSED [ 33%]
+tests/test_orders.py::test_place_duplicate_order_id_is_rejected_without_change PASSED [ 34%]
+tests/test_orders.py::test_place_after_stock_is_exhausted_is_rejected_without_change PASSED [ 35%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[BV-P-01_minus1] PASSED [ 36%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium_coupon] PASSED [ 37%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium] PASSED [ 38%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_coupon] PASSED [ 39%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_no_flags] PASSED [ 40%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[BV-P-09_minus1] PASSED [ 41%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express] PASSED [ 42%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium] PASSED [ 43%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_express] PASSED [ 44%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_no_flags] PASSED [ 45%]
+tests/test_pricing.py::test_order_total_rejects_negative_subtotal[BV-P-18_minus1] PASSED [ 46%]
+tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-P-01_all_flags] PASSED [ 47%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-02_zero_no_flags] PASSED [ 48%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-03_zero_premium] PASSED [ 49%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-04_premium_9999] PASSED [ 50%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold] PASSED [ 51%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-06_premium_10001] PASSED [ 52%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-07_coupon_9999] PASSED [ 53%]
+tests/test_pricing.py::test_discount_rate_boundaries[BV-P-08_coupon_10000] PASSED [ 54%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-10_zero_standard] PASSED [ 55%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-11_standard_14999] PASSED [ 56%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-12_standard_15000_at_threshold] PASSED [ 57%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-13_standard_15001] PASSED [ 58%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-14_premium_14999] PASSED [ 59%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-15_premium_15000_at_threshold] PASSED [ 60%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-16_express_14999] PASSED [ 61%]
+tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-17_express_15000_at_threshold] PASSED [ 62%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C1_R1_EP-P-03_premium_coupon] PASSED [ 63%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C2_R1_EP-P-03_premium] PASSED [ 64%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C3_R3_EP-P-03_coupon] PASSED [ 65%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C4_R4_EP-P-03_no_flags] PASSED [ 66%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C5_R2_EP-P-02_premium_coupon] PASSED [ 67%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C6_R2_EP-P-02_premium] PASSED [ 68%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C7_R3_EP-P-02_coupon] PASSED [ 69%]
+tests/test_pricing.py::test_discount_decision_table[DT-D-C8_R4_EP-P-02_no_flags] PASSED [ 70%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C1_R1_EP-P-04_premium_express] PASSED [ 71%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C2_R1_EP-P-04_premium] PASSED [ 72%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C3_R1_EP-P-04_express] PASSED [ 73%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C4_R1_EP-P-04_no_flags] PASSED [ 74%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C5_R2_EP-P-02_premium_express] PASSED [ 75%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C6_R2_EP-P-02_premium] PASSED [ 76%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C7_R3_EP-P-02_express] PASSED [ 77%]
+tests/test_pricing.py::test_shipping_decision_table[DT-S-C8_R4_EP-P-02_no_flags] PASSED [ 78%]
+tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_premium] PASSED [ 79%]
+tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_coupon] PASSED [ 80%]
+tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_no_flags] PASSED [ 81%]
+tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_premium] PASSED [ 82%]
+tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_express] PASSED [ 83%]
+tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_standard] PASSED [ 84%]
+tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount] PASSED [ 85%]
+tests/test_pricing.py::test_order_total[OT-02_premium_9999_round_down] PASSED [ 86%]
+tests/test_pricing.py::test_order_total[OT-03_premium_10001_round_down] PASSED [ 87%]
+tests/test_pricing.py::test_order_total[OT-04_coupon_1999_round_down] PASSED [ 88%]
+tests/test_pricing.py::test_order_total[OT-05_coupon_19_discount_rounds_to_0] PASSED [ 89%]
+tests/test_pricing.py::test_order_total[OT-06_premium_14999_round_down] PASSED [ 90%]
+tests/test_pricing.py::test_order_total[OT-07_premium_15000_free_on_original] PASSED [ 91%]
+tests/test_pricing.py::test_order_total[OT-08_coupon_express_15000_free_on_original] PASSED [ 92%]
+tests/test_pricing.py::test_order_total[OT-09_premium_coupon_16000_no_stacking] PASSED [ 93%]
+tests/test_pricing.py::test_order_total[OT-10_premium_coupon_express_5000] PASSED [ 94%]
+tests/test_pricing.py::test_order_total[OT-11_coupon_express_5000] PASSED [ 95%]
+tests/test_pricing.py::test_order_total[OT-12_premium_zero] PASSED       [ 96%]
+tests/test_pricing.py::test_order_total[BV-P-19_zero_no_flags] PASSED    [ 97%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 98%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+================================== FAILURES ===================================
+__ test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000020C7D41B410>
+raises_without_change = <function _raises_without_change at 0x0000020C7BB37920>
+from_state = 'SHIPPED', event = 'cancel', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+>       with raises_without_change(shop, ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_lifecycle.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\berki\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000020C7D41B410>
+exception = <class 'ValueError'>
+
+    @contextmanager
+    def _raises_without_change(store, exception):
+        """Assert that the block raises `exception` and leaves stock and orders unchanged.
+    
+        Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+        REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+        after pytest.raises.
+        """
+        stock_before = copy.deepcopy(store.stock)
+        orders_before = copy.deepcopy(store.orders)
+>       with pytest.raises(exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\conftest.py:34: Failed
+___________________ test_shipped_order_cannot_be_cancelled ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020C7D474A10>
+raises_without_change = <function _raises_without_change at 0x0000020C7BB37920>
+
+    def test_shipped_order_cannot_be_cancelled(shop, raises_without_change):
+        """REQ-L2, REQ-L4, ST-S3: place -> ship -> cancel; shipping keeps the stock at 3, the later cancel raises ValueError and returns nothing."""
+        shop.place('O1', 'A', 2, 1000)
+        shop.ship('O1')
+        assert shop.stock['A'] == 3          # shipping does not change stock (REQ-L2)
+    
+>       with raises_without_change(shop, ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_lifecycle.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\berki\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000020C7D474A10>
+exception = <class 'ValueError'>
+
+    @contextmanager
+    def _raises_without_change(store, exception):
+        """Assert that the block raises `exception` and leaves stock and orders unchanged.
+    
+        Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+        REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+        after pytest.raises.
+        """
+        stock_before = copy.deepcopy(store.stock)
+        orders_before = copy.deepcopy(store.orders)
+>       with pytest.raises(exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\conftest.py:34: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel]
+FAILED tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled - Fail...
+======================== 2 failed, 97 passed in 0.20s =========================
+
+# ============================================================================
+# exit code   : 1
+# ============================================================================

@@ -1,6 +1,6 @@
 # Defect Reports
 
-Status: Phase B, step 2. Defects confirmed on the original implementation; **not fixed yet**.
+Status: Phase B, step 3. All three defects were confirmed on the original implementation and are now **fixed**, one commit per defect (§5).
 
 ## 1. How the defects were found
 
@@ -50,8 +50,32 @@ Neighbouring boundary tests that **passed** narrow each defect down to a single 
 | **Root cause** | `bookstore/pricing.py:4`: `if premium and subtotal > 10000:` uses a strict comparison, so the threshold value falls into the 10% branch. | `bookstore/orders.py:14`: `if quantity >= self.stock[sku]:` rejects `quantity == stock`, which REQ-O2 allows. | `bookstore/orders.py:30`: `if order['status'] == 'CANCELLED':` only blocks CANCELLED orders; it does not enforce that **only PLACED** orders can be cancelled. |
 | **Mutation type** (for later comparison) | relational operator (`>=` → `>`) | relational operator (`>` → `>=`) | wrong condition (blacklist of one state instead of whitelist of PLACED) |
 | **Proposed correction** | `subtotal >= 10000` | `quantity > self.stock[sku]` | `if order['status'] != 'PLACED':`, the same guard `ship` uses |
-| **Fix commit** | pending | pending | pending |
+| **Fix commit** | `a4bd000` fix(DEF-01): apply premium 15% discount at exactly 10,000 (REQ-P2) | `5b89e4c` fix(DEF-02): allow ordering exactly the available stock (REQ-O2) | `3760dba` fix(DEF-03): reject cancellation of non-PLACED orders (REQ-L1, REQ-L4) |
+| **Status** | fixed, verified (§5) | fixed, verified (§5) | fixed, verified (§5) |
 
 ## 4. Why the starter suite did not reveal them
 
 The starter suite has two tests: standard shipping at 5,000 and an order of 2 out of 5 units. Neither uses a threshold value, an order of the full stock, or any lifecycle transition, so none of the three faulty conditions is exercised with an input that exposes it. All three defects sit exactly on a boundary or in an invalid transition: the input classes that boundary value analysis and the state-transition table are designed to cover.
+
+## 5. Correction and verification
+
+Each defect was corrected in its own commit, changing one line of `bookstore/`. No test or expected value was changed. After each fix commit the full suite was run on that commit (the evidence header shows the commit and `tracked changes vs HEAD: none`).
+
+| Step | Commit | Change | Full suite result | Evidence |
+|---|---|---|---|---|
+| original code | `1293611` (`tests-v1`) | none | 8 failed, 91 passed | `evidence/02_expanded_on_original/01_pytest_v.txt` |
+| DEF-01 fixed | `a4bd000` | `pricing.py:4` `subtotal > 10000` → `subtotal >= 10000` | 5 failed, 94 passed | `evidence/03_after_fixes/DEF-01_pytest_v.txt` |
+| DEF-02 fixed | `5b89e4c` | `orders.py:14` `quantity >= self.stock[sku]` → `quantity > self.stock[sku]` | 2 failed, 97 passed | `evidence/03_after_fixes/DEF-02_pytest_v.txt` |
+| DEF-03 fixed | `3760dba` | `orders.py:30` `order['status'] == 'CANCELLED'` → `order['status'] != 'PLACED'` | **99 passed** | `evidence/03_after_fixes/DEF-03_pytest_v.txt` |
+
+At each step exactly the reproducing tests of the fixed defect changed from failed to passed, and no previously passing test failed. The neighbouring boundary tests (`BV-P-04`, `BV-P-06`, `BV-O-03`, `BV-O-05`, `BV-O-08`) and the other invalid transitions (`ST-08`, `ST-10`, `ST-11`, `ST-12`) passed before and after the fixes.
+
+The reproduction script was run again on `3760dba` (`evidence/03_after_fixes/reproduce_defects_after_fixes.txt`). For every defect the observed behaviour now equals the expected behaviour in §3:
+
+| Defect | Observed after the fix |
+|---|---|
+| DEF-01 | `discount_rate(10000, True, False)` returned 15; `order_total(10000, True, False, False)` returned 9,000 |
+| DEF-02 | `place('O1', 'A', 5, 1000)` returned 6,000; stock A 5 → 0; O1 stored as PLACED |
+| DEF-03 | `cancel('O1')` on a SHIPPED order raised `ValueError`; status stayed SHIPPED; stock A stayed 3 |
+
+The original implementation stays reachable through the tag `baseline-original`; each correction can be inspected on its own with `git show <commit>`.
