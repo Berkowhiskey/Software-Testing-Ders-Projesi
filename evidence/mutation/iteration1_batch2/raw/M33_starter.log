@@ -1,0 +1,7 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests/test_starter.py -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch2/raw/M33_starter.junit.xml
+# exit code: 0
+# seconds : 0.48
+
+..                                                                       [100%]
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1_batch2\raw\M33_starter.junit.xml -
+2 passed in 0.05s

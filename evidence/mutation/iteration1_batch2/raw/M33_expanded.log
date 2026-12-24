@@ -1,0 +1,554 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch2/raw/M33_expanded.junit.xml
+# exit code: 1
+# seconds : 0.78
+
+.......................FFF.............................................. [ 72%]
+............FFFFFFFFFFF....                                              [100%]
+================================== FAILURES ===================================
+_________ test_place_stores_calculated_total[OI-02_premium_at_10000] __________
+
+shop = <bookstore.orders.Bookstore object at 0x00000208692C9310>, quantity = 4
+unit_price = 2500, premium = True, coupon = False, express = False
+stock_after = 1, total = 9000
+
+    @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+        # subtotal 4 x 2,500 = 10,000 -> 15% = 1,500; premium shipping 500 -> 9,000
+        pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+        # subtotal 3 x 5,000 = 15,000 -> 5% = 750; free shipping on original subtotal -> 14,250
+        pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+        # subtotal 1 x 1,999 = 1,999 -> floor(99.95) = 99; express 1,500 -> 3,400
+        pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+    ])
+    def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+                                           express, stock_after, total):
+        """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+        shop.place('O1', 'A', quantity, unit_price,
+                   premium=premium, coupon=coupon, express=express)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...otal': -4500}} == {'O1': {'quan...total': 9000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': -4500}} != {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 9000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:59: AssertionError
+_______ test_place_stores_calculated_total[OI-03_coupon_express_15000] ________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020868FAFEC0>, quantity = 3
+unit_price = 5000, premium = False, coupon = True, express = True
+stock_after = 2, total = 14250
+
+    @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+        # subtotal 4 x 2,500 = 10,000 -> 15% = 1,500; premium shipping 500 -> 9,000
+        pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+        # subtotal 3 x 5,000 = 15,000 -> 5% = 750; free shipping on original subtotal -> 14,250
+        pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+        # subtotal 1 x 1,999 = 1,999 -> floor(99.95) = 99; express 1,500 -> 3,400
+        pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+    ])
+    def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+                                           express, stock_after, total):
+        """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+        shop.place('O1', 'A', quantity, unit_price,
+                   premium=premium, coupon=coupon, express=express)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 7500}} == {'O1': {'quan...otal': 14250}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 7500}} != {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 14250}}
+E         Use -v to get more diff
+
+tests\test_orders.py:59: AssertionError
+_____ test_place_stores_calculated_total[OI-04_coupon_express_round_down] _____
+
+shop = <bookstore.orders.Bookstore object at 0x00000208692CA000>, quantity = 1
+unit_price = 1999, premium = False, coupon = True, express = True
+stock_after = 4, total = 3400
+
+    @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+        # subtotal 4 x 2,500 = 10,000 -> 15% = 1,500; premium shipping 500 -> 9,000
+        pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+        # subtotal 3 x 5,000 = 15,000 -> 5% = 750; free shipping on original subtotal -> 14,250
+        pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+        # subtotal 1 x 1,999 = 1,999 -> floor(99.95) = 99; express 1,500 -> 3,400
+        pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+    ])
+    def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+                                           express, stock_after, total):
+        """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+        shop.place('O1', 'A', quantity, unit_price,
+                   premium=premium, coupon=coupon, express=express)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 2500}} == {'O1': {'quan...total': 3400}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 2500}} != {'O1': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 3400}}
+E         Use -v to get more diff
+
+tests\test_orders.py:59: AssertionError
+____________ test_order_total[OT-01_premium_10000_whole_discount] _____________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected = 9000
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert -4500 == 9000
+E        +  where -4500 = order_total(10000, True, False, False)
+
+tests\test_pricing.py:185: AssertionError
+_______________ test_order_total[OT-02_premium_9999_round_down] _______________
+
+subtotal = 9999, premium = True, coupon = False, express = False
+expected = 9500
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 500 == 9500
+E        +  where 500 = order_total(9999, True, False, False)
+
+tests\test_pricing.py:185: AssertionError
+______________ test_order_total[OT-03_premium_10001_round_down] _______________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+expected = 9001
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert -4500 == 9001
+E        +  where -4500 = order_total(10001, True, False, False)
+
+tests\test_pricing.py:185: AssertionError
+_______________ test_order_total[OT-04_coupon_1999_round_down] ________________
+
+subtotal = 1999, premium = False, coupon = True, express = False
+expected = 2900
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 2000 == 2900
+E        +  where 2000 = order_total(1999, False, True, False)
+
+tests\test_pricing.py:185: AssertionError
+___________ test_order_total[OT-05_coupon_19_discount_rounds_to_0] ____________
+
+subtotal = 19, premium = False, coupon = True, express = False, expected = 1019
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 1010 == 1019
+E        +  where 1010 = order_total(19, False, True, False)
+
+tests\test_pricing.py:185: AssertionError
+______________ test_order_total[OT-06_premium_14999_round_down] _______________
+
+subtotal = 14999, premium = True, coupon = False, express = False
+expected = 13250
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert -6999 == 13250
+E        +  where -6999 = order_total(14999, True, False, False)
+
+tests\test_pricing.py:185: AssertionError
+___________ test_order_total[OT-07_premium_15000_free_on_original] ____________
+
+subtotal = 15000, premium = True, coupon = False, express = False
+expected = 12750
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert -7500 == 12750
+E        +  where -7500 = order_total(15000, True, False, False)
+
+tests\test_pricing.py:185: AssertionError
+________ test_order_total[OT-08_coupon_express_15000_free_on_original] ________
+
+subtotal = 15000, premium = False, coupon = True, express = True
+expected = 14250
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 7500 == 14250
+E        +  where 7500 = order_total(15000, False, True, True)
+
+tests\test_pricing.py:185: AssertionError
+__________ test_order_total[OT-09_premium_coupon_16000_no_stacking] ___________
+
+subtotal = 16000, premium = True, coupon = True, express = False
+expected = 13600
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert -8000 == 13600
+E        +  where -8000 = order_total(16000, True, True, False)
+
+tests\test_pricing.py:185: AssertionError
+_____________ test_order_total[OT-10_premium_coupon_express_5000] _____________
+
+subtotal = 5000, premium = True, coupon = True, express = True, expected = 5000
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 500 == 5000
+E        +  where 500 = order_total(5000, True, True, True)
+
+tests\test_pricing.py:185: AssertionError
+_________________ test_order_total[OT-11_coupon_express_5000] _________________
+
+subtotal = 5000, premium = False, coupon = True, express = True, expected = 6250
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 4000 == 6250
+E        +  where 4000 = order_total(5000, False, True, True)
+
+tests\test_pricing.py:185: AssertionError
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1_batch2\raw\M33_expanded.junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_stores_calculated_total[OI-02_premium_at_10000]
+FAILED tests/test_orders.py::test_place_stores_calculated_total[OI-03_coupon_express_15000]
+FAILED tests/test_orders.py::test_place_stores_calculated_total[OI-04_coupon_express_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount]
+FAILED tests/test_pricing.py::test_order_total[OT-02_premium_9999_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-03_premium_10001_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-04_coupon_1999_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-05_coupon_19_discount_rounds_to_0]
+FAILED tests/test_pricing.py::test_order_total[OT-06_premium_14999_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-07_premium_15000_free_on_original]
+FAILED tests/test_pricing.py::test_order_total[OT-08_coupon_express_15000_free_on_original]
+FAILED tests/test_pricing.py::test_order_total[OT-09_premium_coupon_16000_no_stacking]
+FAILED tests/test_pricing.py::test_order_total[OT-10_premium_coupon_express_5000]
+FAILED tests/test_pricing.py::test_order_total[OT-11_coupon_express_5000] - a...
+14 failed, 85 passed in 0.27s

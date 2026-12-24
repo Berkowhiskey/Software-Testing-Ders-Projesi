@@ -1,0 +1,19 @@
+date        : 2026-12-25T02:04:08+0300
+git HEAD    : 559143f
+git describe: fixed-5-g559143f
+tracked changes vs HEAD: none
+python      : 3.12.14
+batch       : 2 (20 mutants: M18..M37)
+suites      : starter = tests/test_starter.py; expanded = tests
+
+mutants: 20
+
+starter suite:
+  killed 2, survived (non-equivalent) 18, equivalent 0, invalid 0, timeout 0
+  mutation score = 2 / (2 + 18) x 100 = 10.00%
+
+expanded suite:
+  killed 20, survived (non-equivalent) 0, equivalent 0, invalid 0, timeout 0
+  mutation score = 20 / (20 + 0) x 100 = 100.00%
+
+bookstore/ verified clean after every mutant (SHA-256 + git diff).

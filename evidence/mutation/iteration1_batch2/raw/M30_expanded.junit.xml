@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="99" time="0.206" timestamp="2026-12-25T02:04:29.670483+03:00" hostname="Berko"><testcase classname="tests.test_lifecycle" name="test_place_moves_unknown_id_to_placed" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_ship_moves_placed_to_shipped_without_changing_stock" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_cancel_moves_placed_to_cancelled_and_restores_stock" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-04_placed_place_same_id]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_empty_shop_raises_key_error[ST-02_none_ship]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_empty_shop_raises_key_error[ST-03_none_cancel]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_ship_unknown]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_cancel_unknown]" time="0.001" /><testcase classname="tests.test_lifecycle" name="test_cancel_twice_restores_stock_exactly_once" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_cancel_restores_only_its_own_quantity" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_shipped_order_cannot_be_cancelled" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_restored_stock_can_be_ordered_again" time="0.000" /><testcase classname="tests.test_orders" name="test_place_valid_order_updates_stock_and_stores_order" time="0.000" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-02_qty_1]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-03_qty_stock_minus_1]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-04_qty_equals_stock]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_valid_boundaries[BV-O-07_price_1]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_stores_calculated_total[OI-02_premium_at_10000]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_stores_calculated_total[OI-03_coupon_express_15000]" time="0.001"><failure message="AssertionError: assert {'O1': {'quan...otal': 14750}} == {'O1': {'quan...otal': 14250}}&#10;  &#10;  Differing items:&#10;  {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 14750}} != {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 14250}}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x0000015EC7AF5F40&gt;, quantity = 3
+unit_price = 5000, premium = False, coupon = True, express = True
+stock_after = 2, total = 14250
+
+    @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+        # subtotal 4 x 2,500 = 10,000 -&gt; 15% = 1,500; premium shipping 500 -&gt; 9,000
+        pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+        # subtotal 3 x 5,000 = 15,000 -&gt; 5% = 750; free shipping on original subtotal -&gt; 14,250
+        pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+        # subtotal 1 x 1,999 = 1,999 -&gt; floor(99.95) = 99; express 1,500 -&gt; 3,400
+        pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+    ])
+    def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+                                           express, stock_after, total):
+        """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+        shop.place('O1', 'A', quantity, unit_price,
+                   premium=premium, coupon=coupon, express=express)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+&gt;       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...otal': 14750}} == {'O1': {'quan...otal': 14250}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 14750}} != {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 14250}}
+E         Use -v to get more diff
+
+tests\test_orders.py:59: AssertionError</failure></testcase><testcase classname="tests.test_orders" name="test_place_stores_calculated_total[OI-04_coupon_express_round_down]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[EP-O-04_qty_negative]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-05_EP-O-05_qty_stock_plus_1]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[EP-O-06_price_negative]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-06_EP-O-06_price_0]" time="0.001" /><testcase classname="tests.test_orders" name="test_place_invalid_order_is_rejected_without_change[BV-O-08_EP-O-07_sku_with_zero_stock]" time="0.000" /><testcase classname="tests.test_orders" name="test_place_duplicate_order_id_is_rejected_without_change" time="0.000" /><testcase classname="tests.test_orders" name="test_place_after_stock_is_exhausted_is_rejected_without_change" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[BV-P-01_minus1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_no_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[BV-P-09_minus1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_no_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[BV-P-18_minus1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[EP-P-01_all_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-02_zero_no_flags]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-03_zero_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-04_premium_9999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-06_premium_10001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-07_coupon_9999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_boundaries[BV-P-08_coupon_10000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-10_zero_standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-11_standard_14999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-12_standard_15000_at_threshold]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(15000, False, False)">subtotal = 15000, premium = False, express = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        pytest.param(0, F, F, 1000, id="BV-P-10_zero_standard"),
+        pytest.param(14999, F, F, 1000, id="BV-P-11_standard_14999"),
+        pytest.param(15000, F, F, 0, id="BV-P-12_standard_15000_at_threshold"),
+        pytest.param(15001, F, F, 0, id="BV-P-13_standard_15001"),
+        pytest.param(14999, T, F, 500, id="BV-P-14_premium_14999"),
+        pytest.param(15000, T, F, 0, id="BV-P-15_premium_15000_at_threshold"),
+        pytest.param(14999, F, T, 1500, id="BV-P-16_express_14999"),
+        pytest.param(15000, F, T, 0, id="BV-P-17_express_15000_at_threshold"),
+    ])
+    def test_shipping_fee_boundaries(subtotal, premium, express, expected):
+        """REQ-P1, REQ-P5, BV-P-10, BV-P-11, BV-P-12, BV-P-13, BV-P-14, BV-P-15, BV-P-16, BV-P-17: shipping fee at 0 and around 15,000 ("at least" 15,000 is free) for each fee category."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(15000, False, False)
+
+tests\test_pricing.py:84: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-13_standard_15001]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(15001, False, False)">subtotal = 15001, premium = False, express = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        pytest.param(0, F, F, 1000, id="BV-P-10_zero_standard"),
+        pytest.param(14999, F, F, 1000, id="BV-P-11_standard_14999"),
+        pytest.param(15000, F, F, 0, id="BV-P-12_standard_15000_at_threshold"),
+        pytest.param(15001, F, F, 0, id="BV-P-13_standard_15001"),
+        pytest.param(14999, T, F, 500, id="BV-P-14_premium_14999"),
+        pytest.param(15000, T, F, 0, id="BV-P-15_premium_15000_at_threshold"),
+        pytest.param(14999, F, T, 1500, id="BV-P-16_express_14999"),
+        pytest.param(15000, F, T, 0, id="BV-P-17_express_15000_at_threshold"),
+    ])
+    def test_shipping_fee_boundaries(subtotal, premium, express, expected):
+        """REQ-P1, REQ-P5, BV-P-10, BV-P-11, BV-P-12, BV-P-13, BV-P-14, BV-P-15, BV-P-16, BV-P-17: shipping fee at 0 and around 15,000 ("at least" 15,000 is free) for each fee category."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(15001, False, False)
+
+tests\test_pricing.py:84: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-14_premium_14999]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-15_premium_15000_at_threshold]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(15000, True, False)">subtotal = 15000, premium = True, express = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        pytest.param(0, F, F, 1000, id="BV-P-10_zero_standard"),
+        pytest.param(14999, F, F, 1000, id="BV-P-11_standard_14999"),
+        pytest.param(15000, F, F, 0, id="BV-P-12_standard_15000_at_threshold"),
+        pytest.param(15001, F, F, 0, id="BV-P-13_standard_15001"),
+        pytest.param(14999, T, F, 500, id="BV-P-14_premium_14999"),
+        pytest.param(15000, T, F, 0, id="BV-P-15_premium_15000_at_threshold"),
+        pytest.param(14999, F, T, 1500, id="BV-P-16_express_14999"),
+        pytest.param(15000, F, T, 0, id="BV-P-17_express_15000_at_threshold"),
+    ])
+    def test_shipping_fee_boundaries(subtotal, premium, express, expected):
+        """REQ-P1, REQ-P5, BV-P-10, BV-P-11, BV-P-12, BV-P-13, BV-P-14, BV-P-15, BV-P-16, BV-P-17: shipping fee at 0 and around 15,000 ("at least" 15,000 is free) for each fee category."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(15000, True, False)
+
+tests\test_pricing.py:84: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-16_express_14999]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_boundaries[BV-P-17_express_15000_at_threshold]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(15000, False, True)">subtotal = 15000, premium = False, express = True, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        pytest.param(0, F, F, 1000, id="BV-P-10_zero_standard"),
+        pytest.param(14999, F, F, 1000, id="BV-P-11_standard_14999"),
+        pytest.param(15000, F, F, 0, id="BV-P-12_standard_15000_at_threshold"),
+        pytest.param(15001, F, F, 0, id="BV-P-13_standard_15001"),
+        pytest.param(14999, T, F, 500, id="BV-P-14_premium_14999"),
+        pytest.param(15000, T, F, 0, id="BV-P-15_premium_15000_at_threshold"),
+        pytest.param(14999, F, T, 1500, id="BV-P-16_express_14999"),
+        pytest.param(15000, F, T, 0, id="BV-P-17_express_15000_at_threshold"),
+    ])
+    def test_shipping_fee_boundaries(subtotal, premium, express, expected):
+        """REQ-P1, REQ-P5, BV-P-10, BV-P-11, BV-P-12, BV-P-13, BV-P-14, BV-P-15, BV-P-16, BV-P-17: shipping fee at 0 and around 15,000 ("at least" 15,000 is free) for each fee category."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(15000, False, True)
+
+tests\test_pricing.py:84: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C1_R1_EP-P-03_premium_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C2_R1_EP-P-03_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C3_R3_EP-P-03_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C4_R4_EP-P-03_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C5_R2_EP-P-02_premium_coupon]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C6_R2_EP-P-02_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C7_R3_EP-P-02_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_decision_table[DT-D-C8_R4_EP-P-02_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C1_R1_EP-P-04_premium_express]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(20000, True, True)">subtotal = 20000, premium = True, express = True, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        # C1 = subtotal &gt;= 15,000 (20,000 is EP-P-04), C2 = premium, C3 = express
+        pytest.param(20000, T, T, 0, id="DT-S-C1_R1_EP-P-04_premium_express"),
+        pytest.param(20000, T, F, 0, id="DT-S-C2_R1_EP-P-04_premium"),
+        pytest.param(20000, F, T, 0, id="DT-S-C3_R1_EP-P-04_express"),
+        pytest.param(20000, F, F, 0, id="DT-S-C4_R1_EP-P-04_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 500, id="DT-S-C5_R2_EP-P-02_premium_express"),
+        pytest.param(5000, T, F, 500, id="DT-S-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 1500, id="DT-S-C7_R3_EP-P-02_express"),
+        pytest.param(5000, F, F, 1000, id="DT-S-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_shipping_decision_table(subtotal, premium, express, expected):
+        """REQ-P5, DT-S-C1, DT-S-C2, DT-S-C3, DT-S-C4, DT-S-C5, DT-S-C6, DT-S-C7, DT-S-C8, DT-S-R1, DT-S-R2, DT-S-R3, DT-S-R4, EP-P-02, EP-P-04, EP-P-05, EP-P-07: complete shipping decision table."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(20000, True, True)
+
+tests\test_pricing.py:122: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C2_R1_EP-P-04_premium]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(20000, True, False)">subtotal = 20000, premium = True, express = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        # C1 = subtotal &gt;= 15,000 (20,000 is EP-P-04), C2 = premium, C3 = express
+        pytest.param(20000, T, T, 0, id="DT-S-C1_R1_EP-P-04_premium_express"),
+        pytest.param(20000, T, F, 0, id="DT-S-C2_R1_EP-P-04_premium"),
+        pytest.param(20000, F, T, 0, id="DT-S-C3_R1_EP-P-04_express"),
+        pytest.param(20000, F, F, 0, id="DT-S-C4_R1_EP-P-04_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 500, id="DT-S-C5_R2_EP-P-02_premium_express"),
+        pytest.param(5000, T, F, 500, id="DT-S-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 1500, id="DT-S-C7_R3_EP-P-02_express"),
+        pytest.param(5000, F, F, 1000, id="DT-S-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_shipping_decision_table(subtotal, premium, express, expected):
+        """REQ-P5, DT-S-C1, DT-S-C2, DT-S-C3, DT-S-C4, DT-S-C5, DT-S-C6, DT-S-C7, DT-S-C8, DT-S-R1, DT-S-R2, DT-S-R3, DT-S-R4, EP-P-02, EP-P-04, EP-P-05, EP-P-07: complete shipping decision table."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(20000, True, False)
+
+tests\test_pricing.py:122: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C3_R1_EP-P-04_express]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(20000, False, True)">subtotal = 20000, premium = False, express = True, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        # C1 = subtotal &gt;= 15,000 (20,000 is EP-P-04), C2 = premium, C3 = express
+        pytest.param(20000, T, T, 0, id="DT-S-C1_R1_EP-P-04_premium_express"),
+        pytest.param(20000, T, F, 0, id="DT-S-C2_R1_EP-P-04_premium"),
+        pytest.param(20000, F, T, 0, id="DT-S-C3_R1_EP-P-04_express"),
+        pytest.param(20000, F, F, 0, id="DT-S-C4_R1_EP-P-04_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 500, id="DT-S-C5_R2_EP-P-02_premium_express"),
+        pytest.param(5000, T, F, 500, id="DT-S-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 1500, id="DT-S-C7_R3_EP-P-02_express"),
+        pytest.param(5000, F, F, 1000, id="DT-S-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_shipping_decision_table(subtotal, premium, express, expected):
+        """REQ-P5, DT-S-C1, DT-S-C2, DT-S-C3, DT-S-C4, DT-S-C5, DT-S-C6, DT-S-C7, DT-S-C8, DT-S-R1, DT-S-R2, DT-S-R3, DT-S-R4, EP-P-02, EP-P-04, EP-P-05, EP-P-07: complete shipping decision table."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(20000, False, True)
+
+tests\test_pricing.py:122: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C4_R1_EP-P-04_no_flags]" time="0.001"><failure message="assert 500 == 0&#10; +  where 500 = shipping_fee(20000, False, False)">subtotal = 20000, premium = False, express = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, express, expected", [
+        # C1 = subtotal &gt;= 15,000 (20,000 is EP-P-04), C2 = premium, C3 = express
+        pytest.param(20000, T, T, 0, id="DT-S-C1_R1_EP-P-04_premium_express"),
+        pytest.param(20000, T, F, 0, id="DT-S-C2_R1_EP-P-04_premium"),
+        pytest.param(20000, F, T, 0, id="DT-S-C3_R1_EP-P-04_express"),
+        pytest.param(20000, F, F, 0, id="DT-S-C4_R1_EP-P-04_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 500, id="DT-S-C5_R2_EP-P-02_premium_express"),
+        pytest.param(5000, T, F, 500, id="DT-S-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 1500, id="DT-S-C7_R3_EP-P-02_express"),
+        pytest.param(5000, F, F, 1000, id="DT-S-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_shipping_decision_table(subtotal, premium, express, expected):
+        """REQ-P5, DT-S-C1, DT-S-C2, DT-S-C3, DT-S-C4, DT-S-C5, DT-S-C6, DT-S-C7, DT-S-C8, DT-S-R1, DT-S-R2, DT-S-R3, DT-S-R4, EP-P-02, EP-P-04, EP-P-05, EP-P-07: complete shipping decision table."""
+&gt;       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 500 == 0
+E        +  where 500 = shipping_fee(20000, False, False)
+
+tests\test_pricing.py:122: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C5_R2_EP-P-02_premium_express]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C6_R2_EP-P-02_premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C7_R3_EP-P-02_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_decision_table[DT-S-C8_R4_EP-P-02_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_partition_above_both_thresholds[EP-P-04_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_discount_rate_partition_above_both_thresholds[EP-P-04_coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partition_above_both_thresholds[EP-P-04_no_flags]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partition_between_thresholds[EP-P-03_premium]" time="0.001" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partition_between_thresholds[EP-P-03_express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partition_between_thresholds[EP-P-03_standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total[OT-01_premium_10000_whole_discount]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-02_premium_9999_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-03_premium_10001_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-04_coupon_1999_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-05_coupon_19_discount_rounds_to_0]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-06_premium_14999_round_down]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-07_premium_15000_free_on_original]" time="0.001"><failure message="assert 13250 == 12750&#10; +  where 13250 = order_total(15000, True, False, False)">subtotal = 15000, premium = True, coupon = False, express = False
+expected = 12750
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 &lt; 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 13250 == 12750
+E        +  where 13250 = order_total(15000, True, False, False)
+
+tests\test_pricing.py:185: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total[OT-08_coupon_express_15000_free_on_original]" time="0.001"><failure message="assert 14750 == 14250&#10; +  where 14750 = order_total(15000, False, True, True)">subtotal = 15000, premium = False, coupon = True, express = True
+expected = 14250
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 &lt; 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 14750 == 14250
+E        +  where 14750 = order_total(15000, False, True, True)
+
+tests\test_pricing.py:185: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total[OT-09_premium_coupon_16000_no_stacking]" time="0.001"><failure message="assert 14100 == 13600&#10; +  where 14100 = order_total(16000, True, True, False)">subtotal = 16000, premium = True, coupon = True, express = False
+expected = 13600
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 &lt; 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 14100 == 13600
+E        +  where 14100 = order_total(16000, True, True, False)
+
+tests\test_pricing.py:185: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total[OT-10_premium_coupon_express_5000]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-11_coupon_express_5000]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[OT-12_premium_zero]" time="0.001" /><testcase classname="tests.test_pricing" name="test_order_total[BV-P-19_zero_no_flags]" time="0.001" /><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.000" /><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.000" /></testsuite></testsuites>

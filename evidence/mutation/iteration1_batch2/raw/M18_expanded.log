@@ -1,0 +1,1242 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch2/raw/M18_expanded.junit.xml
+# exit code: 1
+# seconds : 1.10
+
+FFFFFFFFFF..FFFFFFFFFF..FF.......FF............FFF..FF..........FFFFFF.. [ 72%]
+.......FF....F.FF..F.FF....                                              [100%]
+================================== FAILURES ===================================
+____________________ test_place_moves_unknown_id_to_placed ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020690391FA0>
+
+    def test_place_moves_unknown_id_to_placed(shop):
+        """REQ-O1, REQ-O4, ST-01: NONE --place--> PLACED, stock of A decreases by 2."""
+        assert 'O1' not in shop.orders
+    
+        shop.place('O1', 'A', 2, 1000)
+    
+>       assert shop.orders == {'O1': o1_record('PLACED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:43: AssertionError
+__________ test_ship_moves_placed_to_shipped_without_changing_stock ___________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C861B0>
+
+    def test_ship_moves_placed_to_shipped_without_changing_stock(shop):
+        """REQ-L1, REQ-L2, ST-05: PLACED --ship--> SHIPPED; stock stays at 3, the rest of the record is unchanged."""
+        bring_o1_to(shop, 'PLACED')
+    
+        shop.ship('O1')
+    
+>       assert shop.orders == {'O1': o1_record('SHIPPED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:53: AssertionError
+__________ test_cancel_moves_placed_to_cancelled_and_restores_stock ___________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C871A0>
+
+    def test_cancel_moves_placed_to_cancelled_and_restores_stock(shop):
+        """REQ-L1, REQ-L3, ST-06: PLACED --cancel--> CANCELLED; the reserved 2 units return (A: 3 -> 5)."""
+        bring_o1_to(shop, 'PLACED')
+    
+        shop.cancel('O1')
+    
+>       assert shop.orders == {'O1': o1_record('CANCELLED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:63: AssertionError
+_ test_invalid_transition_is_rejected_without_change[ST-04_placed_place_same_id] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C86F30>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'PLACED', event = 'place', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+_ test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C87D40>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'SHIPPED', event = 'place', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+___ test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship] ____
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C87950>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'SHIPPED', event = 'ship', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+__ test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDC6E0>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'SHIPPED', event = 'cancel', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+_ test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDC9E0>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'CANCELLED', event = 'place', stock_a = 5
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+__ test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDCAD0>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'CANCELLED', event = 'ship', stock_a = 5
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+_ test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel] __
+
+shop = <bookstore.orders.Bookstore object at 0x000002069037D670>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+from_state = 'CANCELLED', event = 'cancel', stock_a = 5
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+        bring_o1_to(shop, from_state)
+        events = {
+            # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+            'place': lambda: shop.place('O1', 'B', 1, 1000),
+            'ship': lambda: shop.ship('O1'),
+            'cancel': lambda: shop.cancel('O1'),
+        }
+    
+        with raises_without_change(shop, ValueError):
+            events[event]()
+    
+        # explicit expected state, independent of the snapshot
+>       assert shop.orders == {'O1': o1_record(from_state)}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:96: AssertionError
+___ test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_ship_unknown] ____
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C87800>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+action = 'ship'
+
+    @pytest.mark.parametrize("action", [
+        pytest.param('ship', id="ST-S5_ship_unknown"),
+        pytest.param('cancel', id="ST-S5_cancel_unknown"),
+    ])
+    def test_unknown_id_in_non_empty_shop_raises_key_error(shop, raises_without_change, action):
+        """REQ-L5, A-05, ST-S5: an unknown ID raises KeyError even when other orders exist; the existing order and stock are untouched."""
+        bring_o1_to(shop, 'PLACED')
+    
+        with raises_without_change(shop, KeyError):
+            getattr(shop, action)('NOPE')
+    
+>       assert shop.orders == {'O1': o1_record('PLACED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:129: AssertionError
+__ test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_cancel_unknown] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C87320>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+action = 'cancel'
+
+    @pytest.mark.parametrize("action", [
+        pytest.param('ship', id="ST-S5_ship_unknown"),
+        pytest.param('cancel', id="ST-S5_cancel_unknown"),
+    ])
+    def test_unknown_id_in_non_empty_shop_raises_key_error(shop, raises_without_change, action):
+        """REQ-L5, A-05, ST-S5: an unknown ID raises KeyError even when other orders exist; the existing order and stock are untouched."""
+        bring_o1_to(shop, 'PLACED')
+    
+        with raises_without_change(shop, KeyError):
+            getattr(shop, action)('NOPE')
+    
+>       assert shop.orders == {'O1': o1_record('PLACED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:129: AssertionError
+________________ test_cancel_twice_restores_stock_exactly_once ________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691C87140>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+
+    def test_cancel_twice_restores_stock_exactly_once(shop, raises_without_change):
+        """REQ-L3, REQ-L4, ST-S1: place -> cancel -> cancel; the second cancel raises ValueError and stock is restored only once."""
+        shop.place('O1', 'A', 2, 1000)
+        assert shop.stock['A'] == 3          # 5 - 2
+    
+        shop.cancel('O1')
+        assert shop.stock['A'] == 5          # 3 + 2, back to the initial stock
+    
+        with raises_without_change(shop, ValueError):
+            shop.cancel('O1')
+    
+        assert shop.stock == {'A': 5, 'B': 3, 'Z': 0}   # not 7
+>       assert shop.orders == {'O1': o1_record('CANCELLED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:149: AssertionError
+_________________ test_cancel_restores_only_its_own_quantity __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDC410>
+
+    def test_cancel_restores_only_its_own_quantity(shop):
+        """REQ-L3, REQ-O4, ST-S2: with two orders on the same SKU, cancelling one returns only its quantity and leaves the other order untouched."""
+        shop.place('O1', 'A', 2, 1000)       # A: 5 -> 3, total 2,000 + 1,000 = 3,000
+        shop.place('O2', 'A', 1, 1000)       # A: 3 -> 2, total 1,000 + 1,000 = 2,000
+        assert shop.stock['A'] == 2
+    
+        shop.cancel('O1')                    # A: 2 + 2 = 4
+    
+        assert shop.stock == {'A': 4, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': o1_record('CANCELLED'),
+            'O2': {'sku': 'A', 'quantity': 1, 'total': 2000, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 1900}} == {'O1': {'quan...total': 2000}}
+E         
+E         Differing items:
+E         {'O2': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 1900}} != {'O2': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 2000}}
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:161: AssertionError
+___________________ test_shipped_order_cannot_be_cancelled ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDEDE0>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+
+    def test_shipped_order_cannot_be_cancelled(shop, raises_without_change):
+        """REQ-L2, REQ-L4, ST-S3: place -> ship -> cancel; shipping keeps the stock at 3, the later cancel raises ValueError and returns nothing."""
+        shop.place('O1', 'A', 2, 1000)
+        shop.ship('O1')
+        assert shop.stock['A'] == 3          # shipping does not change stock (REQ-L2)
+    
+        with raises_without_change(shop, ValueError):
+            shop.cancel('O1')
+    
+        assert shop.stock == {'A': 3, 'B': 3, 'Z': 0}
+>       assert shop.orders == {'O1': o1_record('SHIPPED')}
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:177: AssertionError
+__________________ test_restored_stock_can_be_ordered_again ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDD610>
+
+    def test_restored_stock_can_be_ordered_again(shop):
+        """REQ-O2, REQ-L3, ST-S4: order all 5 units, cancel, then order all 5 again; the restored stock is fully usable."""
+        shop.place('O1', 'A', 5, 1000)       # A: 5 -> 0, total 5,000 + 1,000 = 6,000
+        assert shop.stock['A'] == 0
+    
+        shop.cancel('O1')                    # A: 0 + 5 = 5
+        assert shop.stock['A'] == 5
+    
+        shop.place('O2', 'A', 5, 1000)       # exactly the stock again: A: 5 -> 0
+    
+        assert shop.stock == {'A': 0, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': 5, 'total': 6000, 'status': 'CANCELLED'},
+            'O2': {'sku': 'A', 'quantity': 5, 'total': 6000, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 5500}} == {'O1': {'quan...total': 6000}}
+E         
+E         Differing items:
+E         {'O2': {'quantity': 5, 'sku': 'A', 'status': 'PLACED', 'total': 5500}} != {'O2': {'quantity': 5, 'sku': 'A', 'status': 'PLACED', 'total': 6000}}
+E         {'O1': {'quantity': 5, 'sku': 'A', 'status': 'CANCELLED', 'total': 5500}} != {'O1': {'quantity': 5, 'sku': 'A', 'status': 'CANCELLED', 'total': 6000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:191: AssertionError
+____________ test_place_valid_order_updates_stock_and_stores_order ____________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDE330>
+
+    def test_place_valid_order_updates_stock_and_stores_order(shop):
+        """REQ-O1, REQ-O4, A-01, A-07, EP-O-01, OI-01: a valid order reduces only its SKU's stock and is stored as PLACED with its total."""
+        shop.place('O1', 'A', 2, 2500)
+    
+        # stock A: 5 - 2 = 3; B and Z untouched (A-07)
+        assert shop.stock == {'A': 3, 'B': 3, 'Z': 0}
+        # subtotal 2 x 2,500 = 5,000; no discount; standard shipping 1,000 -> 6,000
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': 2, 'total': 6000, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 5500}} == {'O1': {'quan...total': 6000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 5500}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 6000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:22: AssertionError
+_________________ test_place_valid_boundaries[BV-O-02_qty_1] __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDF6E0>, quantity = 1
+unit_price = 1000, stock_after = 4, total = 2000
+
+    @pytest.mark.parametrize("quantity, unit_price, stock_after, total", [
+        # total = qty x price - 0 + 1,000 (non-premium, no coupon, standard, all < 15,000)
+        pytest.param(1, 1000, 4, 2000, id="BV-O-02_qty_1"),
+        pytest.param(4, 1000, 1, 5000, id="BV-O-03_qty_stock_minus_1"),
+        pytest.param(5, 1000, 0, 6000, id="BV-O-04_qty_equals_stock"),
+        pytest.param(1, 1, 4, 1001, id="BV-O-07_price_1"),
+    ])
+    def test_place_valid_boundaries(shop, quantity, unit_price, stock_after, total):
+        """REQ-O1, REQ-O2, REQ-O4, A-01, A-07, BV-O-02, BV-O-03, BV-O-04, BV-O-07: smallest valid quantity and price, and ordering up to exactly the available stock, are accepted."""
+        shop.place('O1', 'A', quantity, unit_price)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 1900}} == {'O1': {'quan...total': 2000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 1900}} != {'O1': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 2000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:39: AssertionError
+___________ test_place_valid_boundaries[BV-O-03_qty_stock_minus_1] ____________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDEBA0>, quantity = 4
+unit_price = 1000, stock_after = 1, total = 5000
+
+    @pytest.mark.parametrize("quantity, unit_price, stock_after, total", [
+        # total = qty x price - 0 + 1,000 (non-premium, no coupon, standard, all < 15,000)
+        pytest.param(1, 1000, 4, 2000, id="BV-O-02_qty_1"),
+        pytest.param(4, 1000, 1, 5000, id="BV-O-03_qty_stock_minus_1"),
+        pytest.param(5, 1000, 0, 6000, id="BV-O-04_qty_equals_stock"),
+        pytest.param(1, 1, 4, 1001, id="BV-O-07_price_1"),
+    ])
+    def test_place_valid_boundaries(shop, quantity, unit_price, stock_after, total):
+        """REQ-O1, REQ-O2, REQ-O4, A-01, A-07, BV-O-02, BV-O-03, BV-O-04, BV-O-07: smallest valid quantity and price, and ordering up to exactly the available stock, are accepted."""
+        shop.place('O1', 'A', quantity, unit_price)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 4600}} == {'O1': {'quan...total': 5000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 4600}} != {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 5000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:39: AssertionError
+____________ test_place_valid_boundaries[BV-O-04_qty_equals_stock] ____________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691D3B1D0>, quantity = 5
+unit_price = 1000, stock_after = 0, total = 6000
+
+    @pytest.mark.parametrize("quantity, unit_price, stock_after, total", [
+        # total = qty x price - 0 + 1,000 (non-premium, no coupon, standard, all < 15,000)
+        pytest.param(1, 1000, 4, 2000, id="BV-O-02_qty_1"),
+        pytest.param(4, 1000, 1, 5000, id="BV-O-03_qty_stock_minus_1"),
+        pytest.param(5, 1000, 0, 6000, id="BV-O-04_qty_equals_stock"),
+        pytest.param(1, 1, 4, 1001, id="BV-O-07_price_1"),
+    ])
+    def test_place_valid_boundaries(shop, quantity, unit_price, stock_after, total):
+        """REQ-O1, REQ-O2, REQ-O4, A-01, A-07, BV-O-02, BV-O-03, BV-O-04, BV-O-07: smallest valid quantity and price, and ordering up to exactly the available stock, are accepted."""
+        shop.place('O1', 'A', quantity, unit_price)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 5500}} == {'O1': {'quan...total': 6000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 5, 'sku': 'A', 'status': 'PLACED', 'total': 5500}} != {'O1': {'quantity': 5, 'sku': 'A', 'status': 'PLACED', 'total': 6000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:39: AssertionError
+_______ test_place_stores_calculated_total[OI-03_coupon_express_15000] ________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691D3AAB0>, quantity = 3
+unit_price = 5000, premium = False, coupon = True, express = True
+stock_after = 2, total = 14250
+
+    @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+        # subtotal 4 x 2,500 = 10,000 -> 15% = 1,500; premium shipping 500 -> 9,000
+        pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+        # subtotal 3 x 5,000 = 15,000 -> 5% = 750; free shipping on original subtotal -> 14,250
+        pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+        # subtotal 1 x 1,999 = 1,999 -> floor(99.95) = 99; express 1,500 -> 3,400
+        pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+    ])
+    def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+                                           express, stock_after, total):
+        """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+        shop.place('O1', 'A', quantity, unit_price,
+                   premium=premium, coupon=coupon, express=express)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...otal': 13500}} == {'O1': {'quan...otal': 14250}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 13500}} != {'O1': {'quantity': 3, 'sku': 'A', 'status': 'PLACED', 'total': 14250}}
+E         Use -v to get more diff
+
+tests\test_orders.py:59: AssertionError
+_____ test_place_stores_calculated_total[OI-04_coupon_express_round_down] _____
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDCB00>, quantity = 1
+unit_price = 1999, premium = False, coupon = True, express = True
+stock_after = 4, total = 3400
+
+    @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+        # subtotal 4 x 2,500 = 10,000 -> 15% = 1,500; premium shipping 500 -> 9,000
+        pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+        # subtotal 3 x 5,000 = 15,000 -> 5% = 750; free shipping on original subtotal -> 14,250
+        pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+        # subtotal 1 x 1,999 = 1,999 -> floor(99.95) = 99; express 1,500 -> 3,400
+        pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+    ])
+    def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+                                           express, stock_after, total):
+        """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+        shop.place('O1', 'A', quantity, unit_price,
+                   premium=premium, coupon=coupon, express=express)
+    
+        assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 3300}} == {'O1': {'quan...total': 3400}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 3300}} != {'O1': {'quantity': 1, 'sku': 'A', 'status': 'PLACED', 'total': 3400}}
+E         Use -v to get more diff
+
+tests\test_orders.py:59: AssertionError
+__________ test_place_duplicate_order_id_is_rejected_without_change ___________
+
+shop = <bookstore.orders.Bookstore object at 0x000002069037D010>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+
+    def test_place_duplicate_order_id_is_rejected_without_change(shop, raises_without_change):
+        """REQ-O1, REQ-O3, EP-O-02: reusing the ID of a stored order raises ValueError; the first order and all stock stay unchanged."""
+        shop.place('O1', 'A', 2, 1000)  # stock A 5 -> 3
+    
+        # second call is valid in every other respect (existing SKU B, qty 1 <= 3, price > 0)
+        with raises_without_change(shop, ValueError):
+            shop.place('O1', 'B', 1, 1000)
+    
+        # explicit values, independent of the snapshot: total 2,000 + 1,000 = 3,000
+        assert shop.stock == {'A': 3, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': 2, 'total': 3000, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 2800}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 2800}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'PLACED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:95: AssertionError
+_______ test_place_after_stock_is_exhausted_is_rejected_without_change ________
+
+shop = <bookstore.orders.Bookstore object at 0x0000020691CDE810>
+raises_without_change = <function _raises_without_change at 0x00000206903D6C00>
+
+    def test_place_after_stock_is_exhausted_is_rejected_without_change(shop, raises_without_change):
+        """REQ-O1, REQ-O2, REQ-O3, BV-O-09: after ordering exactly all stock, a further order of 1 unit raises ValueError and changes nothing."""
+        shop.place('O1', 'A', 5, 1000)  # exactly the stock: A 5 -> 0, total 5,000 + 1,000 = 6,000
+    
+        with raises_without_change(shop, ValueError):
+            shop.place('O2', 'A', 1, 1000)
+    
+        assert shop.stock == {'A': 0, 'B': 3, 'Z': 0}
+>       assert shop.orders == {
+            'O1': {'sku': 'A', 'quantity': 5, 'total': 6000, 'status': 'PLACED'},
+        }
+E       AssertionError: assert {'O1': {'quan...total': 5500}} == {'O1': {'quan...total': 6000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 5, 'sku': 'A', 'status': 'PLACED', 'total': 5500}} != {'O1': {'quantity': 5, 'sku': 'A', 'status': 'PLACED', 'total': 6000}}
+E         Use -v to get more diff
+
+tests\test_orders.py:108: AssertionError
+____________ test_discount_rate_boundaries[BV-P-02_zero_no_flags] _____________
+
+subtotal = 0, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(0, F, F, 0, id="BV-P-02_zero_no_flags"),
+        pytest.param(0, T, F, 10, id="BV-P-03_zero_premium"),
+        pytest.param(9999, T, F, 10, id="BV-P-04_premium_9999"),
+        pytest.param(10000, T, F, 15, id="BV-P-05_premium_10000_at_threshold"),
+        pytest.param(10001, T, F, 15, id="BV-P-06_premium_10001"),
+        pytest.param(9999, F, T, 5, id="BV-P-07_coupon_9999"),
+        pytest.param(10000, F, T, 5, id="BV-P-08_coupon_10000"),
+    ])
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+        """REQ-P1, REQ-P2, REQ-P3, BV-P-02, BV-P-03, BV-P-04, BV-P-05, BV-P-06, BV-P-07, BV-P-08: discount rate at 0 and around 10,000 ("at least" 10,000 gets 15%)."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(0, False, False)
+
+tests\test_pricing.py:69: AssertionError
+_____________ test_discount_rate_boundaries[BV-P-03_zero_premium] _____________
+
+subtotal = 0, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(0, F, F, 0, id="BV-P-02_zero_no_flags"),
+        pytest.param(0, T, F, 10, id="BV-P-03_zero_premium"),
+        pytest.param(9999, T, F, 10, id="BV-P-04_premium_9999"),
+        pytest.param(10000, T, F, 15, id="BV-P-05_premium_10000_at_threshold"),
+        pytest.param(10001, T, F, 15, id="BV-P-06_premium_10001"),
+        pytest.param(9999, F, T, 5, id="BV-P-07_coupon_9999"),
+        pytest.param(10000, F, T, 5, id="BV-P-08_coupon_10000"),
+    ])
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+        """REQ-P1, REQ-P2, REQ-P3, BV-P-02, BV-P-03, BV-P-04, BV-P-05, BV-P-06, BV-P-07, BV-P-08: discount rate at 0 and around 10,000 ("at least" 10,000 gets 15%)."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(0, True, False)
+
+tests\test_pricing.py:69: AssertionError
+_____________ test_discount_rate_boundaries[BV-P-04_premium_9999] _____________
+
+subtotal = 9999, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(0, F, F, 0, id="BV-P-02_zero_no_flags"),
+        pytest.param(0, T, F, 10, id="BV-P-03_zero_premium"),
+        pytest.param(9999, T, F, 10, id="BV-P-04_premium_9999"),
+        pytest.param(10000, T, F, 15, id="BV-P-05_premium_10000_at_threshold"),
+        pytest.param(10001, T, F, 15, id="BV-P-06_premium_10001"),
+        pytest.param(9999, F, T, 5, id="BV-P-07_coupon_9999"),
+        pytest.param(10000, F, T, 5, id="BV-P-08_coupon_10000"),
+    ])
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+        """REQ-P1, REQ-P2, REQ-P3, BV-P-02, BV-P-03, BV-P-04, BV-P-05, BV-P-06, BV-P-07, BV-P-08: discount rate at 0 and around 10,000 ("at least" 10,000 gets 15%)."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(9999, True, False)
+
+tests\test_pricing.py:69: AssertionError
+_____________ test_discount_rate_boundaries[BV-P-07_coupon_9999] ______________
+
+subtotal = 9999, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(0, F, F, 0, id="BV-P-02_zero_no_flags"),
+        pytest.param(0, T, F, 10, id="BV-P-03_zero_premium"),
+        pytest.param(9999, T, F, 10, id="BV-P-04_premium_9999"),
+        pytest.param(10000, T, F, 15, id="BV-P-05_premium_10000_at_threshold"),
+        pytest.param(10001, T, F, 15, id="BV-P-06_premium_10001"),
+        pytest.param(9999, F, T, 5, id="BV-P-07_coupon_9999"),
+        pytest.param(10000, F, T, 5, id="BV-P-08_coupon_10000"),
+    ])
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+        """REQ-P1, REQ-P2, REQ-P3, BV-P-02, BV-P-03, BV-P-04, BV-P-05, BV-P-06, BV-P-07, BV-P-08: discount rate at 0 and around 10,000 ("at least" 10,000 gets 15%)."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(9999, False, True)
+
+tests\test_pricing.py:69: AssertionError
+_____________ test_discount_rate_boundaries[BV-P-08_coupon_10000] _____________
+
+subtotal = 10000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(0, F, F, 0, id="BV-P-02_zero_no_flags"),
+        pytest.param(0, T, F, 10, id="BV-P-03_zero_premium"),
+        pytest.param(9999, T, F, 10, id="BV-P-04_premium_9999"),
+        pytest.param(10000, T, F, 15, id="BV-P-05_premium_10000_at_threshold"),
+        pytest.param(10001, T, F, 15, id="BV-P-06_premium_10001"),
+        pytest.param(9999, F, T, 5, id="BV-P-07_coupon_9999"),
+        pytest.param(10000, F, T, 5, id="BV-P-08_coupon_10000"),
+    ])
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+        """REQ-P1, REQ-P2, REQ-P3, BV-P-02, BV-P-03, BV-P-04, BV-P-05, BV-P-06, BV-P-07, BV-P-08: discount rate at 0 and around 10,000 ("at least" 10,000 gets 15%)."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(10000, False, True)
+
+tests\test_pricing.py:69: AssertionError
+___________ test_discount_decision_table[DT-D-C3_R3_EP-P-03_coupon] ___________
+
+subtotal = 12000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        # C1 = subtotal >= 10,000 (12,000 is EP-P-03), C2 = premium, C3 = coupon
+        pytest.param(12000, T, T, 15, id="DT-D-C1_R1_EP-P-03_premium_coupon"),
+        pytest.param(12000, T, F, 15, id="DT-D-C2_R1_EP-P-03_premium"),
+        pytest.param(12000, F, T, 5, id="DT-D-C3_R3_EP-P-03_coupon"),
+        pytest.param(12000, F, F, 0, id="DT-D-C4_R4_EP-P-03_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 10, id="DT-D-C5_R2_EP-P-02_premium_coupon"),
+        pytest.param(5000, T, F, 10, id="DT-D-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 5, id="DT-D-C7_R3_EP-P-02_coupon"),
+        pytest.param(5000, F, F, 0, id="DT-D-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, REQ-P4, A-03, DT-D-C1, DT-D-C2, DT-D-C3, DT-D-C4, DT-D-C5, DT-D-C6, DT-D-C7, DT-D-C8, DT-D-R1, DT-D-R2, DT-D-R3, DT-D-R4, EP-P-02, EP-P-03, EP-P-05, EP-P-06: complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(12000, False, True)
+
+tests\test_pricing.py:105: AssertionError
+__________ test_discount_decision_table[DT-D-C4_R4_EP-P-03_no_flags] __________
+
+subtotal = 12000, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        # C1 = subtotal >= 10,000 (12,000 is EP-P-03), C2 = premium, C3 = coupon
+        pytest.param(12000, T, T, 15, id="DT-D-C1_R1_EP-P-03_premium_coupon"),
+        pytest.param(12000, T, F, 15, id="DT-D-C2_R1_EP-P-03_premium"),
+        pytest.param(12000, F, T, 5, id="DT-D-C3_R3_EP-P-03_coupon"),
+        pytest.param(12000, F, F, 0, id="DT-D-C4_R4_EP-P-03_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 10, id="DT-D-C5_R2_EP-P-02_premium_coupon"),
+        pytest.param(5000, T, F, 10, id="DT-D-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 5, id="DT-D-C7_R3_EP-P-02_coupon"),
+        pytest.param(5000, F, F, 0, id="DT-D-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, REQ-P4, A-03, DT-D-C1, DT-D-C2, DT-D-C3, DT-D-C4, DT-D-C5, DT-D-C6, DT-D-C7, DT-D-C8, DT-D-R1, DT-D-R2, DT-D-R3, DT-D-R4, EP-P-02, EP-P-03, EP-P-05, EP-P-06: complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(12000, False, False)
+
+tests\test_pricing.py:105: AssertionError
+_______ test_discount_decision_table[DT-D-C5_R2_EP-P-02_premium_coupon] _______
+
+subtotal = 5000, premium = True, coupon = True, expected = 10
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        # C1 = subtotal >= 10,000 (12,000 is EP-P-03), C2 = premium, C3 = coupon
+        pytest.param(12000, T, T, 15, id="DT-D-C1_R1_EP-P-03_premium_coupon"),
+        pytest.param(12000, T, F, 15, id="DT-D-C2_R1_EP-P-03_premium"),
+        pytest.param(12000, F, T, 5, id="DT-D-C3_R3_EP-P-03_coupon"),
+        pytest.param(12000, F, F, 0, id="DT-D-C4_R4_EP-P-03_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 10, id="DT-D-C5_R2_EP-P-02_premium_coupon"),
+        pytest.param(5000, T, F, 10, id="DT-D-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 5, id="DT-D-C7_R3_EP-P-02_coupon"),
+        pytest.param(5000, F, F, 0, id="DT-D-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, REQ-P4, A-03, DT-D-C1, DT-D-C2, DT-D-C3, DT-D-C4, DT-D-C5, DT-D-C6, DT-D-C7, DT-D-C8, DT-D-R1, DT-D-R2, DT-D-R3, DT-D-R4, EP-P-02, EP-P-03, EP-P-05, EP-P-06: complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 5 == 10
+E        +  where 5 = discount_rate(5000, True, True)
+
+tests\test_pricing.py:105: AssertionError
+__________ test_discount_decision_table[DT-D-C6_R2_EP-P-02_premium] ___________
+
+subtotal = 5000, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        # C1 = subtotal >= 10,000 (12,000 is EP-P-03), C2 = premium, C3 = coupon
+        pytest.param(12000, T, T, 15, id="DT-D-C1_R1_EP-P-03_premium_coupon"),
+        pytest.param(12000, T, F, 15, id="DT-D-C2_R1_EP-P-03_premium"),
+        pytest.param(12000, F, T, 5, id="DT-D-C3_R3_EP-P-03_coupon"),
+        pytest.param(12000, F, F, 0, id="DT-D-C4_R4_EP-P-03_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 10, id="DT-D-C5_R2_EP-P-02_premium_coupon"),
+        pytest.param(5000, T, F, 10, id="DT-D-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 5, id="DT-D-C7_R3_EP-P-02_coupon"),
+        pytest.param(5000, F, F, 0, id="DT-D-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, REQ-P4, A-03, DT-D-C1, DT-D-C2, DT-D-C3, DT-D-C4, DT-D-C5, DT-D-C6, DT-D-C7, DT-D-C8, DT-D-R1, DT-D-R2, DT-D-R3, DT-D-R4, EP-P-02, EP-P-03, EP-P-05, EP-P-06: complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(5000, True, False)
+
+tests\test_pricing.py:105: AssertionError
+___________ test_discount_decision_table[DT-D-C7_R3_EP-P-02_coupon] ___________
+
+subtotal = 5000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        # C1 = subtotal >= 10,000 (12,000 is EP-P-03), C2 = premium, C3 = coupon
+        pytest.param(12000, T, T, 15, id="DT-D-C1_R1_EP-P-03_premium_coupon"),
+        pytest.param(12000, T, F, 15, id="DT-D-C2_R1_EP-P-03_premium"),
+        pytest.param(12000, F, T, 5, id="DT-D-C3_R3_EP-P-03_coupon"),
+        pytest.param(12000, F, F, 0, id="DT-D-C4_R4_EP-P-03_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 10, id="DT-D-C5_R2_EP-P-02_premium_coupon"),
+        pytest.param(5000, T, F, 10, id="DT-D-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 5, id="DT-D-C7_R3_EP-P-02_coupon"),
+        pytest.param(5000, F, F, 0, id="DT-D-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, REQ-P4, A-03, DT-D-C1, DT-D-C2, DT-D-C3, DT-D-C4, DT-D-C5, DT-D-C6, DT-D-C7, DT-D-C8, DT-D-R1, DT-D-R2, DT-D-R3, DT-D-R4, EP-P-02, EP-P-03, EP-P-05, EP-P-06: complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(5000, False, True)
+
+tests\test_pricing.py:105: AssertionError
+__________ test_discount_decision_table[DT-D-C8_R4_EP-P-02_no_flags] __________
+
+subtotal = 5000, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        # C1 = subtotal >= 10,000 (12,000 is EP-P-03), C2 = premium, C3 = coupon
+        pytest.param(12000, T, T, 15, id="DT-D-C1_R1_EP-P-03_premium_coupon"),
+        pytest.param(12000, T, F, 15, id="DT-D-C2_R1_EP-P-03_premium"),
+        pytest.param(12000, F, T, 5, id="DT-D-C3_R3_EP-P-03_coupon"),
+        pytest.param(12000, F, F, 0, id="DT-D-C4_R4_EP-P-03_no_flags"),
+        # C1 false (5,000 is EP-P-02)
+        pytest.param(5000, T, T, 10, id="DT-D-C5_R2_EP-P-02_premium_coupon"),
+        pytest.param(5000, T, F, 10, id="DT-D-C6_R2_EP-P-02_premium"),
+        pytest.param(5000, F, T, 5, id="DT-D-C7_R3_EP-P-02_coupon"),
+        pytest.param(5000, F, F, 0, id="DT-D-C8_R4_EP-P-02_no_flags"),
+    ])
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, REQ-P4, A-03, DT-D-C1, DT-D-C2, DT-D-C3, DT-D-C4, DT-D-C5, DT-D-C6, DT-D-C7, DT-D-C8, DT-D-R1, DT-D-R2, DT-D-R3, DT-D-R4, EP-P-02, EP-P-03, EP-P-05, EP-P-06: complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(5000, False, False)
+
+tests\test_pricing.py:105: AssertionError
+_____ test_discount_rate_partition_above_both_thresholds[EP-P-04_coupon] ______
+
+subtotal = 20000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(20000, T, F, 15, id="EP-P-04_premium"),
+        pytest.param(20000, F, T, 5, id="EP-P-04_coupon"),
+        pytest.param(20000, F, F, 0, id="EP-P-04_no_flags"),
+    ])
+    def test_discount_rate_partition_above_both_thresholds(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, EP-P-04: discount rates for a subtotal above both thresholds."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(20000, False, True)
+
+tests\test_pricing.py:137: AssertionError
+____ test_discount_rate_partition_above_both_thresholds[EP-P-04_no_flags] _____
+
+subtotal = 20000, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+        pytest.param(20000, T, F, 15, id="EP-P-04_premium"),
+        pytest.param(20000, F, T, 5, id="EP-P-04_coupon"),
+        pytest.param(20000, F, F, 0, id="EP-P-04_no_flags"),
+    ])
+    def test_discount_rate_partition_above_both_thresholds(subtotal, premium, coupon, expected):
+        """REQ-P2, REQ-P3, EP-P-04: discount rates for a subtotal above both thresholds."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(20000, False, False)
+
+tests\test_pricing.py:137: AssertionError
+_______________ test_order_total[OT-02_premium_9999_round_down] _______________
+
+subtotal = 9999, premium = True, coupon = False, express = False
+expected = 9500
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 10499 == 9500
+E        +  where 10499 = order_total(9999, True, False, False)
+
+tests\test_pricing.py:185: AssertionError
+_______________ test_order_total[OT-04_coupon_1999_round_down] ________________
+
+subtotal = 1999, premium = False, coupon = True, express = False
+expected = 2900
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 2800 == 2900
+E        +  where 2800 = order_total(1999, False, True, False)
+
+tests\test_pricing.py:185: AssertionError
+___________ test_order_total[OT-05_coupon_19_discount_rounds_to_0] ____________
+
+subtotal = 19, premium = False, coupon = True, express = False, expected = 1019
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 1018 == 1019
+E        +  where 1018 = order_total(19, False, True, False)
+
+tests\test_pricing.py:185: AssertionError
+________ test_order_total[OT-08_coupon_express_15000_free_on_original] ________
+
+subtotal = 15000, premium = False, coupon = True, express = True
+expected = 14250
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 13500 == 14250
+E        +  where 13500 = order_total(15000, False, True, True)
+
+tests\test_pricing.py:185: AssertionError
+_____________ test_order_total[OT-10_premium_coupon_express_5000] _____________
+
+subtotal = 5000, premium = True, coupon = True, express = True, expected = 5000
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 5250 == 5000
+E        +  where 5250 = order_total(5000, True, True, True)
+
+tests\test_pricing.py:185: AssertionError
+_________________ test_order_total[OT-11_coupon_express_5000] _________________
+
+subtotal = 5000, premium = False, coupon = True, express = True, expected = 6250
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # 10,000 - 1,500 (15% exact) + 500
+        pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+        # 9,999 - floor(999.90)=999 + 500
+        pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+        # 10,001 - floor(1,500.15)=1,500 + 500
+        pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+        # 1,999 - floor(99.95)=99 + 1,000
+        pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+        # 19 - floor(0.95)=0 + 1,000
+        pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+        # 14,999 - floor(2,249.85)=2,249 + 500
+        pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+        # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+        pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+        # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+        pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+        # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+        pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+        # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+        pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+        # 5,000 - 250 (5%) + 1,500 (non-premium express)
+        pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+        # 0 - 0 + 500: zero is a valid subtotal
+        pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+        # 0 - 0 + 1,000
+        pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 6000 == 6250
+E        +  where 6000 = order_total(5000, False, True, True)
+
+tests\test_pricing.py:185: AssertionError
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1_batch2\raw\M18_expanded.junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_lifecycle.py::test_place_moves_unknown_id_to_placed - Asser...
+FAILED tests/test_lifecycle.py::test_ship_moves_placed_to_shipped_without_changing_stock
+FAILED tests/test_lifecycle.py::test_cancel_moves_placed_to_cancelled_and_restores_stock
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-04_placed_place_same_id]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel]
+FAILED tests/test_lifecycle.py::test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_ship_unknown]
+FAILED tests/test_lifecycle.py::test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_cancel_unknown]
+FAILED tests/test_lifecycle.py::test_cancel_twice_restores_stock_exactly_once
+FAILED tests/test_lifecycle.py::test_cancel_restores_only_its_own_quantity - ...
+FAILED tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled - Asse...
+FAILED tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again - As...
+FAILED tests/test_orders.py::test_place_valid_order_updates_stock_and_stores_order
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-O-02_qty_1] - Ass...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-O-03_qty_stock_minus_1]
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-O-04_qty_equals_stock]
+FAILED tests/test_orders.py::test_place_stores_calculated_total[OI-03_coupon_express_15000]
+FAILED tests/test_orders.py::test_place_stores_calculated_total[OI-04_coupon_express_round_down]
+FAILED tests/test_orders.py::test_place_duplicate_order_id_is_rejected_without_change
+FAILED tests/test_orders.py::test_place_after_stock_is_exhausted_is_rejected_without_change
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-P-02_zero_no_flags]
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-P-03_zero_premium]
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-P-04_premium_9999]
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-P-07_coupon_9999]
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-P-08_coupon_10000]
+FAILED tests/test_pricing.py::test_discount_decision_table[DT-D-C3_R3_EP-P-03_coupon]
+FAILED tests/test_pricing.py::test_discount_decision_table[DT-D-C4_R4_EP-P-03_no_flags]
+FAILED tests/test_pricing.py::test_discount_decision_table[DT-D-C5_R2_EP-P-02_premium_coupon]
+FAILED tests/test_pricing.py::test_discount_decision_table[DT-D-C6_R2_EP-P-02_premium]
+FAILED tests/test_pricing.py::test_discount_decision_table[DT-D-C7_R3_EP-P-02_coupon]
+FAILED tests/test_pricing.py::test_discount_decision_table[DT-D-C8_R4_EP-P-02_no_flags]
+FAILED tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_coupon]
+FAILED tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_no_flags]
+FAILED tests/test_pricing.py::test_order_total[OT-02_premium_9999_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-04_coupon_1999_round_down]
+FAILED tests/test_pricing.py::test_order_total[OT-05_coupon_19_discount_rounds_to_0]
+FAILED tests/test_pricing.py::test_order_total[OT-08_coupon_express_15000_free_on_original]
+FAILED tests/test_pricing.py::test_order_total[OT-10_premium_coupon_express_5000]
+FAILED tests/test_pricing.py::test_order_total[OT-11_coupon_express_5000] - a...
+43 failed, 56 passed in 0.44s

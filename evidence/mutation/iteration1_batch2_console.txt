@@ -1,0 +1,61 @@
+# ============================================================================
+# command     : python tools/mutation/run_mutants.py --batch 2 --out evidence/mutation/iteration1_batch2
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T02:04:07+03:00
+# finished    : 2026-12-25T02:04:39+03:00  (31.86 s)
+# git HEAD    : 559143f
+# git describe: fixed-5-g559143f
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+Baseline (no mutant):
+  starter  exit 0 (0.90 s) -> passing
+  expanded exit 0 (0.76 s) -> passing
+M18  bookstore/pricing.py:6   BOOL  starter: survived expanded: killed   (43 killing tests)   restored, clean
+M19  bookstore/pricing.py:8   BOOL  starter: survived expanded: killed   (36 killing tests)   restored, clean
+M20  bookstore/pricing.py:18  BOOL  starter: killed   expanded: killed   (47 killing tests)   restored, clean
+M21  bookstore/pricing.py:14  ROR   starter: survived expanded: killed   (3 killing tests)   restored, clean
+M22  bookstore/orders.py:10   BOOL  starter: survived expanded: killed   (4 killing tests)   restored, clean
+M23  bookstore/orders.py:12   BOOL  starter: survived expanded: killed   (1 killing tests)   restored, clean
+M24  bookstore/orders.py:24   BOOL  starter: survived expanded: killed   (2 killing tests)   restored, clean
+M25  bookstore/pricing.py:4   CRP   starter: survived expanded: killed   (3 killing tests)   restored, clean
+M26  bookstore/pricing.py:5   CRP   starter: survived expanded: killed   (11 killing tests)   restored, clean
+M27  bookstore/pricing.py:7   CRP   starter: survived expanded: killed   (6 killing tests)   restored, clean
+M28  bookstore/pricing.py:9   CRP   starter: survived expanded: killed   (10 killing tests)   restored, clean
+M29  bookstore/pricing.py:10  CRP   starter: survived expanded: killed   (26 killing tests)   restored, clean
+M30  bookstore/pricing.py:17  CRP   starter: survived expanded: killed   (12 killing tests)   restored, clean
+M31  bookstore/pricing.py:21  CRP   starter: survived expanded: killed   (5 killing tests)   restored, clean
+M32  bookstore/pricing.py:22  CRP   starter: killed   expanded: killed   (31 killing tests)   restored, clean
+M33  bookstore/pricing.py:26  CRP   starter: survived expanded: killed   (14 killing tests)   restored, clean
+M34  bookstore/orders.py:26   CRP   starter: survived expanded: killed   (5 killing tests)   restored, clean
+M35  bookstore/orders.py:33   CRP   starter: survived expanded: killed   (7 killing tests)   restored, clean
+M36  bookstore/pricing.py:26  AOR   starter: survived expanded: killed   (37 killing tests)   restored, clean
+M37  bookstore/pricing.py:27  AOR   starter: survived expanded: killed   (35 killing tests)   restored, clean
+
+date        : 2026-12-25T02:04:08+0300
+git HEAD    : 559143f
+git describe: fixed-5-g559143f
+tracked changes vs HEAD: none
+python      : 3.12.14
+batch       : 2 (20 mutants: M18..M37)
+suites      : starter = tests/test_starter.py; expanded = tests
+
+mutants: 20
+
+starter suite:
+  killed 2, survived (non-equivalent) 18, equivalent 0, invalid 0, timeout 0
+  mutation score = 2 / (2 + 18) x 100 = 10.00%
+
+expanded suite:
+  killed 20, survived (non-equivalent) 0, equivalent 0, invalid 0, timeout 0
+  mutation score = 20 / (20 + 0) x 100 = 100.00%
+
+bookstore/ verified clean after every mutant (SHA-256 + git diff).
+
+results: C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch2/results.csv
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

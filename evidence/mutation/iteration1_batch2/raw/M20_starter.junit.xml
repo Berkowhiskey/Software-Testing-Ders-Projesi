@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.093" timestamp="2026-12-25T02:04:14.136030+03:00" hostname="Berko"><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.001"><failure message="assert 500 == 1000&#10; +  where 500 = shipping_fee(5000, False, False)">def test_standard_shipping():
+&gt;       assert shipping_fee(5000, False, False) == 1000
+E       assert 500 == 1000
+E        +  where 500 = shipping_fee(5000, False, False)
+
+tests\test_starter.py:6: AssertionError</failure></testcase><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.001" /></testsuite></testsuites>

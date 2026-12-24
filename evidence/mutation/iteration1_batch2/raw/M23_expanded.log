@@ -1,0 +1,50 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch2/raw/M23_expanded.junit.xml
+# exit code: 1
+# seconds : 0.65
+
+..........................F............................................. [ 72%]
+...........................                                              [100%]
+================================== FAILURES ===================================
+__ test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000024A7E549F10>
+raises_without_change = <function _raises_without_change at 0x0000024A7CC26C00>
+sku = 'X', quantity = 1, unit_price = 1000
+
+    @pytest.mark.parametrize("sku, quantity, unit_price", [
+        pytest.param('X', 1, 1000, id="EP-O-03_unknown_sku"),
+        pytest.param('A', -1, 1000, id="EP-O-04_qty_negative"),
+        pytest.param('A', 0, 1000, id="BV-O-01_EP-O-04_qty_0"),
+        pytest.param('A', 6, 1000, id="BV-O-05_EP-O-05_qty_stock_plus_1"),
+        pytest.param('A', 1, -1, id="EP-O-06_price_negative"),
+        pytest.param('A', 1, 0, id="BV-O-06_EP-O-06_price_0"),
+        pytest.param('Z', 1, 1000, id="BV-O-08_EP-O-07_sku_with_zero_stock"),
+    ])
+    def test_place_invalid_order_is_rejected_without_change(shop, raises_without_change,
+                                                            sku, quantity, unit_price):
+        """REQ-O1, REQ-O3, A-08, EP-O-03, EP-O-04, EP-O-05, EP-O-06, EP-O-07, BV-O-01, BV-O-05, BV-O-06, BV-O-08: an invalid order raises ValueError and changes neither inventory nor orders."""
+        with raises_without_change(shop, ValueError):
+>           shop.place('O1', sku, quantity, unit_price)
+
+tests\test_orders.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000024A7E549F10>
+order_id = 'O1', sku = 'X', quantity = 1, unit_price = 1000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if False or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+>       if quantity > self.stock[sku]:
+                      ^^^^^^^^^^^^^^^
+E       KeyError: 'X'
+
+bookstore\orders.py:14: KeyError
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1_batch2\raw\M23_expanded.junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku]
+1 failed, 98 passed in 0.19s

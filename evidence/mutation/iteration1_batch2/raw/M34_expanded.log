@@ -1,0 +1,191 @@
+# command : C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider --junitxml=C:/Projects/Software-Testing-Ders-Projesi/evidence/mutation/iteration1_batch2/raw/M34_expanded.junit.xml
+# exit code: 1
+# seconds : 0.63
+
+.F..FFF.........F....................................................... [ 72%]
+...........................                                              [100%]
+================================== FAILURES ===================================
+__________ test_ship_moves_placed_to_shipped_without_changing_stock ___________
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B3DF470>
+
+    def test_ship_moves_placed_to_shipped_without_changing_stock(shop):
+        """REQ-L1, REQ-L2, ST-05: PLACED --ship--> SHIPPED; stock stays at 3, the rest of the record is unchanged."""
+        bring_o1_to(shop, 'PLACED')
+    
+        shop.ship('O1')
+    
+>       assert shop.orders == {'O1': o1_record('SHIPPED')}
+E       AssertionError: assert {'O1': {'quan...total': 3000}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:53: AssertionError
+_ test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B73BC50>
+raises_without_change = <function _raises_without_change at 0x0000025B8B436C00>
+from_state = 'SHIPPED', event = 'place', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+>       bring_o1_to(shop, from_state)
+
+tests\test_lifecycle.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B73BC50>
+state = 'SHIPPED'
+
+    def bring_o1_to(shop, state):
+        """Place O1 (stock A 5 -> 3) and drive it to `state` with valid transitions only.
+    
+        The final assertion is a precondition guard: if the setup itself does not reach the
+        intended state, the test fails here, clearly separated from the transition under test.
+        """
+        shop.place('O1', 'A', 2, 1000)
+        if state == 'SHIPPED':
+            shop.ship('O1')
+        elif state == 'CANCELLED':
+            shop.cancel('O1')
+>       assert shop.orders['O1']['status'] == state, f"precondition: O1 should be {state}"
+E       AssertionError: precondition: O1 should be SHIPPED
+E       assert 'CANCELLED' == 'SHIPPED'
+E         
+E         - SHIPPED
+E         + CANCELLED
+
+tests\test_lifecycle.py:26: AssertionError
+___ test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship] ____
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B73AC90>
+raises_without_change = <function _raises_without_change at 0x0000025B8B436C00>
+from_state = 'SHIPPED', event = 'ship', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+>       bring_o1_to(shop, from_state)
+
+tests\test_lifecycle.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B73AC90>
+state = 'SHIPPED'
+
+    def bring_o1_to(shop, state):
+        """Place O1 (stock A 5 -> 3) and drive it to `state` with valid transitions only.
+    
+        The final assertion is a precondition guard: if the setup itself does not reach the
+        intended state, the test fails here, clearly separated from the transition under test.
+        """
+        shop.place('O1', 'A', 2, 1000)
+        if state == 'SHIPPED':
+            shop.ship('O1')
+        elif state == 'CANCELLED':
+            shop.cancel('O1')
+>       assert shop.orders['O1']['status'] == state, f"precondition: O1 should be {state}"
+E       AssertionError: precondition: O1 should be SHIPPED
+E       assert 'CANCELLED' == 'SHIPPED'
+E         
+E         - SHIPPED
+E         + CANCELLED
+
+tests\test_lifecycle.py:26: AssertionError
+__ test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B73B4D0>
+raises_without_change = <function _raises_without_change at 0x0000025B8B436C00>
+from_state = 'SHIPPED', event = 'cancel', stock_a = 3
+
+    @pytest.mark.parametrize("from_state, event, stock_a", [
+        pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+        pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+        pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+        pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+        pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+        pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+        pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+    ])
+    def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+                                                           from_state, event, stock_a):
+        """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+>       bring_o1_to(shop, from_state)
+
+tests\test_lifecycle.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B73B4D0>
+state = 'SHIPPED'
+
+    def bring_o1_to(shop, state):
+        """Place O1 (stock A 5 -> 3) and drive it to `state` with valid transitions only.
+    
+        The final assertion is a precondition guard: if the setup itself does not reach the
+        intended state, the test fails here, clearly separated from the transition under test.
+        """
+        shop.place('O1', 'A', 2, 1000)
+        if state == 'SHIPPED':
+            shop.ship('O1')
+        elif state == 'CANCELLED':
+            shop.cancel('O1')
+>       assert shop.orders['O1']['status'] == state, f"precondition: O1 should be {state}"
+E       AssertionError: precondition: O1 should be SHIPPED
+E       assert 'CANCELLED' == 'SHIPPED'
+E         
+E         - SHIPPED
+E         + CANCELLED
+
+tests\test_lifecycle.py:26: AssertionError
+___________________ test_shipped_order_cannot_be_cancelled ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000025B8B761430>
+raises_without_change = <function _raises_without_change at 0x0000025B8B436C00>
+
+    def test_shipped_order_cannot_be_cancelled(shop, raises_without_change):
+        """REQ-L2, REQ-L4, ST-S3: place -> ship -> cancel; shipping keeps the stock at 3, the later cancel raises ValueError and returns nothing."""
+        shop.place('O1', 'A', 2, 1000)
+        shop.ship('O1')
+        assert shop.stock['A'] == 3          # shipping does not change stock (REQ-L2)
+    
+        with raises_without_change(shop, ValueError):
+            shop.cancel('O1')
+    
+        assert shop.stock == {'A': 3, 'B': 3, 'Z': 0}
+>       assert shop.orders == {'O1': o1_record('SHIPPED')}
+E       AssertionError: assert {'O1': {'quan...total': 3000}} == {'O1': {'quan...total': 3000}}
+E         
+E         Differing items:
+E         {'O1': {'quantity': 2, 'sku': 'A', 'status': 'CANCELLED', 'total': 3000}} != {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 3000}}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:177: AssertionError
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\mutation\iteration1_batch2\raw\M34_expanded.junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_lifecycle.py::test_ship_moves_placed_to_shipped_without_changing_stock
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship]
+FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel]
+FAILED tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled - Asse...
+5 failed, 94 passed in 0.20s
