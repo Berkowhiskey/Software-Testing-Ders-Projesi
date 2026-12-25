@@ -1,0 +1,27 @@
+# ============================================================================
+# command     : gh run list -L 30
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T12:06:10+03:00
+# finished    : 2026-12-25T12:06:12+03:00  (1.62 s)
+# git HEAD    : 59482a6
+# git describe: fixed-11-g59482a6
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+completed	success	ci-demo: revert temporary fault, free shipping again starts at 15000	Bookstore tests	main	push	51757676554	18s	2026-12-25T08:46:35Z
+completed	failure	ci-demo: temporary fault, free shipping starts above 15000 instead of…	Bookstore tests	main	push	51752284317	20s	2026-12-25T08:05:06Z
+completed	success	tools: add CI run evidence fetcher (metadata, logs, coverage artifact)	Bookstore tests	main	push	51751897234	20s	2026-12-25T08:02:12Z
+completed	success	docs: mutation experiment results and analysis (starter 4/41, expande…	Bookstore tests	main	push	51690058406	38s	2026-12-24T23:57:17Z
+completed	success	docs: coverage before/after with arithmetic and gap analysis	Bookstore tests	main	push	51601844770	35s	2026-12-24T14:11:13Z
+completed	success	docs: record verification after each defect fix (99 passed)	Bookstore tests	fixed	push	51600343889	30s	2026-12-24T14:02:20Z
+completed	success	docs: record verification after each defect fix (99 passed)	Bookstore tests	main	push	51600324810	22s	2026-12-24T14:02:14Z
+completed	failure	docs: record expanded suite on original code (8 failed) and defect re…	Bookstore tests	main	push	51490253644	19s	2026-12-24T02:18:43Z
+completed	failure	docs: complete requirement mapping and add generated traceability matrix	Bookstore tests	tests-v1	push	51488606640	20s	2026-12-24T02:07:47Z
+completed	failure	docs: complete requirement mapping and add generated traceability matrix	Bookstore tests	main	push	51488599705	19s	2026-12-24T02:07:45Z
+completed	success	Bookstore tests	Bookstore tests	baseline-original	push	51477496059	18s	2026-12-24T00:55:11Z
+completed	success	docs: record Phase 0 baseline evidence (starter suite on original code)	Bookstore tests	main	push	51471262609	17s	2026-12-24T00:15:40Z
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

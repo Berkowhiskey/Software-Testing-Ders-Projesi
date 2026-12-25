@@ -1,0 +1,51 @@
+# ============================================================================
+# command     : python tools/ci_evidence.py 51751897234 (summary of the files in this directory)
+# fetched     : 2026-12-25T11:02:37+03:00
+# local HEAD  : 629ab6e (fixed-9-g629ab6e)
+# gh          : gh version 2.97.0 (2026-07-31)
+# note        : output below is exactly what the command printed
+# ============================================================================
+## Run metadata (source: run.json)
+run id      : 51751897234
+url         : https://github.com/Berkowhiskey/Software-Testing-Ders-Projesi/actions/runs/51751897234
+workflow    : Bookstore tests
+title       : tools: add CI run evidence fetcher (metadata, logs, coverage artifact)
+event       : push
+ref         : main
+commit      : 629ab6e7a165180d1656448c79ad0b6f92f61a49
+attempt     : 1
+created     : 2026-12-25T08:02:12Z
+updated     : 2026-12-25T08:02:32Z
+status      : completed
+conclusion  : success
+
+## Steps (source: run.json)
+job 'test': success  (https://github.com/Berkowhiskey/Software-Testing-Ders-Projesi/actions/runs/51751897234/job/159986488814)
+   1. success   Set up job
+   2. success   Run actions/checkout@v4
+   3. success   Run actions/setup-python@v5
+   4. success   Run python -m pip install -r requirements.txt
+   5. success   Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+   6. success   Run actions/upload-artifact@v4
+  11. success   Post Run actions/setup-python@v5
+  12. success   Post Run actions/checkout@v4
+  13. success   Complete job
+
+## Environment reported in the log (source: log.txt)
+  Image: ubuntu-26.04
+  Successfully set up CPython (3.12.16)
+  Successfully installed coverage-7.18.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-8.4.2 pytest-cov-7.1.0
+  platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+  configfile: pytest.ini
+  testpaths: tests
+  plugins: cov-7.1.0
+  collecting ... collected 99 items
+
+## Test outcome (source: log.txt)
+  ============================== 99 passed in 0.27s ==============================
+  FAILED lines: 0
+  term-missing TOTAL                      50      0     26      0   100%
+
+## Coverage artifact (source: artifact/coverage.xml)
+  statement coverage = 50/50 = 100.00%
+  branch coverage    = 26/26 = 100.00%

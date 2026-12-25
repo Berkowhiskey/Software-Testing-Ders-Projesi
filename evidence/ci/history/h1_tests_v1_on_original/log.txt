@@ -1,0 +1,655 @@
+# ============================================================================
+# command     : gh run view 51488599705 --log
+# fetched     : 2026-12-25T12:06:33+03:00
+# local HEAD  : 59482a6 (fixed-11-g59482a6)
+# gh          : gh version 2.97.0 (2026-07-31)
+# note        : output below is exactly what the command printed
+# ============================================================================
+test	UNKNOWN STEP	﻿2026-12-24T02:07:53.2633040Z Current runner version: '2.338.2'
+test	UNKNOWN STEP	2026-12-24T02:07:53.2655554Z ##[group]Runner Image Provisioner
+test	UNKNOWN STEP	2026-12-24T02:07:53.2656203Z Hosted Compute Agent
+test	UNKNOWN STEP	2026-12-24T02:07:53.2656765Z Version: 20261207.648
+test	UNKNOWN STEP	2026-12-24T02:07:53.2657261Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+test	UNKNOWN STEP	2026-12-24T02:07:53.2657900Z Build Date: 2026-12-07T12:11:09Z
+test	UNKNOWN STEP	2026-12-24T02:07:53.2658410Z Worker ID: {1bcf1fce-f94d-4187-beb2-3e3a9aa3b3bd}
+test	UNKNOWN STEP	2026-12-24T02:07:53.2659088Z Region: centralus
+test	UNKNOWN STEP	2026-12-24T02:07:53.2659551Z Cloud: Azure
+test	UNKNOWN STEP	2026-12-24T02:07:53.2659954Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:53.2660961Z ##[group]Operating System
+test	UNKNOWN STEP	2026-12-24T02:07:53.2661486Z Ubuntu
+test	UNKNOWN STEP	2026-12-24T02:07:53.2661879Z 26.04.1
+test	UNKNOWN STEP	2026-12-24T02:07:53.2662345Z LTS
+test	UNKNOWN STEP	2026-12-24T02:07:53.2662726Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:53.2663605Z ##[group]Runner Image
+test	UNKNOWN STEP	2026-12-24T02:07:53.2664054Z Image: ubuntu-26.04
+test	UNKNOWN STEP	2026-12-24T02:07:53.2664467Z Version: 20261214.36.1
+test	UNKNOWN STEP	2026-12-24T02:07:53.2665463Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+test	UNKNOWN STEP	2026-12-24T02:07:53.2666598Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+test	UNKNOWN STEP	2026-12-24T02:07:53.2667330Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:53.2668280Z ##[group]GITHUB_TOKEN Permissions
+test	UNKNOWN STEP	2026-12-24T02:07:53.2670534Z Contents: read
+test	UNKNOWN STEP	2026-12-24T02:07:53.2670953Z Metadata: read
+test	UNKNOWN STEP	2026-12-24T02:07:53.2671509Z Packages: read
+test	UNKNOWN STEP	2026-12-24T02:07:53.2671924Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:53.2673625Z Secret source: Actions
+test	UNKNOWN STEP	2026-12-24T02:07:53.2674316Z Cache mode: write
+test	UNKNOWN STEP	2026-12-24T02:07:53.2674903Z Prepare workflow directory
+test	UNKNOWN STEP	2026-12-24T02:07:53.2979967Z Prepare all required actions
+test	UNKNOWN STEP	2026-12-24T02:07:53.3038445Z Getting action download info
+test	UNKNOWN STEP	2026-12-24T02:07:53.6707598Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	UNKNOWN STEP	2026-12-24T02:07:53.7929669Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test	UNKNOWN STEP	2026-12-24T02:07:53.8881226Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+test	UNKNOWN STEP	2026-12-24T02:07:54.0796147Z Complete job name: test
+test	UNKNOWN STEP	2026-12-24T02:07:54.1561159Z ##[group]Run actions/checkout@v4
+test	UNKNOWN STEP	2026-12-24T02:07:54.1561722Z with:
+test	UNKNOWN STEP	2026-12-24T02:07:54.1562129Z   repository: Berkowhiskey/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:07:54.1565099Z   token: ***
+test	UNKNOWN STEP	2026-12-24T02:07:54.1565420Z   ssh-strict: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.1565751Z   ssh-user: git
+test	UNKNOWN STEP	2026-12-24T02:07:54.1566086Z   persist-credentials: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.1566446Z   clean: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.1566791Z   sparse-checkout-cone-mode: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.1567175Z   fetch-depth: 1
+test	UNKNOWN STEP	2026-12-24T02:07:54.1567499Z   fetch-tags: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.1567841Z   show-progress: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.1568175Z   lfs: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.1568492Z   submodules: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.1569302Z   set-safe-directory: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.1569684Z   allow-unsafe-pr-checkout: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.1570197Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.2469923Z Syncing repository: Berkowhiskey/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:07:54.2472203Z ##[group]Getting Git version info
+test	UNKNOWN STEP	2026-12-24T02:07:54.2473365Z Working directory is '/home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi'
+test	UNKNOWN STEP	2026-12-24T02:07:54.2474960Z [command]/usr/bin/git version
+test	UNKNOWN STEP	2026-12-24T02:07:54.2475567Z git version 2.56.1
+test	UNKNOWN STEP	2026-12-24T02:07:54.2510117Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.2522602Z Temporarily overriding HOME='/home/runner/work/_temp/c63cbeb4-3cce-4aa1-89ad-e9d172d6013b' before making global git config changes
+test	UNKNOWN STEP	2026-12-24T02:07:54.2524432Z Adding repository directory to the temporary git global config as a safe directory
+test	UNKNOWN STEP	2026-12-24T02:07:54.2526505Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:07:54.2594909Z Deleting the contents of '/home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi'
+test	UNKNOWN STEP	2026-12-24T02:07:54.2596038Z ##[group]Initializing the repository
+test	UNKNOWN STEP	2026-12-24T02:07:54.2598455Z [command]/usr/bin/git init /home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:07:54.2724609Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	UNKNOWN STEP	2026-12-24T02:07:54.2725950Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	UNKNOWN STEP	2026-12-24T02:07:54.2727069Z hint: to use in all of your new repositories, which will suppress this warning,
+test	UNKNOWN STEP	2026-12-24T02:07:54.2727990Z hint: call:
+test	UNKNOWN STEP	2026-12-24T02:07:54.2728478Z hint:
+test	UNKNOWN STEP	2026-12-24T02:07:54.2729388Z hint: 	git config --global init.defaultBranch <name>
+test	UNKNOWN STEP	2026-12-24T02:07:54.2730302Z hint:
+test	UNKNOWN STEP	2026-12-24T02:07:54.2731213Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	UNKNOWN STEP	2026-12-24T02:07:54.2732376Z hint: 'development'. The just-created branch can be renamed via this command:
+test	UNKNOWN STEP	2026-12-24T02:07:54.2733264Z hint:
+test	UNKNOWN STEP	2026-12-24T02:07:54.2733839Z hint: 	git branch -m <name>
+test	UNKNOWN STEP	2026-12-24T02:07:54.2734605Z hint:
+test	UNKNOWN STEP	2026-12-24T02:07:54.2735740Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	UNKNOWN STEP	2026-12-24T02:07:54.2746739Z Initialized empty Git repository in /home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi/.git/
+test	UNKNOWN STEP	2026-12-24T02:07:54.2760790Z [command]/usr/bin/git remote add origin https://github.com/Berkowhiskey/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:07:54.2835679Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.2836836Z ##[group]Disabling automatic garbage collection
+test	UNKNOWN STEP	2026-12-24T02:07:54.2851800Z [command]/usr/bin/git config --local gc.auto 0
+test	UNKNOWN STEP	2026-12-24T02:07:54.2927262Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.2928091Z ##[group]Setting up auth
+test	UNKNOWN STEP	2026-12-24T02:07:54.2929582Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	UNKNOWN STEP	2026-12-24T02:07:54.2971810Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	UNKNOWN STEP	2026-12-24T02:07:54.3454137Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	UNKNOWN STEP	2026-12-24T02:07:54.3491342Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	UNKNOWN STEP	2026-12-24T02:07:54.3770117Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	UNKNOWN STEP	2026-12-24T02:07:54.3805547Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	UNKNOWN STEP	2026-12-24T02:07:54.4078809Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	UNKNOWN STEP	2026-12-24T02:07:54.4235366Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.4236628Z ##[group]Fetching the repository
+test	UNKNOWN STEP	2026-12-24T02:07:54.4245209Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1293611d0a6fd16b5652f9ed0bb896f1b91cdec0:refs/remotes/origin/main
+test	UNKNOWN STEP	2026-12-24T02:07:54.7434471Z From https://github.com/Berkowhiskey/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:07:54.7435374Z  * [new ref]         1293611d0a6fd16b5652f9ed0bb896f1b91cdec0 -> origin/main
+test	UNKNOWN STEP	2026-12-24T02:07:54.7439447Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.7440265Z ##[group]Determining the checkout info
+test	UNKNOWN STEP	2026-12-24T02:07:54.7441733Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.7446990Z [command]/usr/bin/git sparse-checkout disable
+test	UNKNOWN STEP	2026-12-24T02:07:54.7500132Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	UNKNOWN STEP	2026-12-24T02:07:54.7531039Z ##[group]Checking out the ref
+test	UNKNOWN STEP	2026-12-24T02:07:54.7535253Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test	UNKNOWN STEP	2026-12-24T02:07:54.7651292Z Switched to a new branch 'main'
+test	UNKNOWN STEP	2026-12-24T02:07:54.7655532Z branch 'main' set up to track 'origin/main'.
+test	UNKNOWN STEP	2026-12-24T02:07:54.7662081Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.7708764Z [command]/usr/bin/git log -1 --format=%H
+test	UNKNOWN STEP	2026-12-24T02:07:54.7736045Z 1293611d0a6fd16b5652f9ed0bb896f1b91cdec0
+test	UNKNOWN STEP	2026-12-24T02:07:54.8029221Z ##[group]Run actions/setup-python@v5
+test	UNKNOWN STEP	2026-12-24T02:07:54.8029832Z with:
+test	UNKNOWN STEP	2026-12-24T02:07:54.8030219Z   python-version: 3.12
+test	UNKNOWN STEP	2026-12-24T02:07:54.8030699Z   check-latest: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.8037541Z   token: ***
+test	UNKNOWN STEP	2026-12-24T02:07:54.8037958Z   update-environment: true
+test	UNKNOWN STEP	2026-12-24T02:07:54.8038486Z   allow-prereleases: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.8039258Z   freethreaded: false
+test	UNKNOWN STEP	2026-12-24T02:07:54.8039717Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.9241517Z ##[group]Installed versions
+test	UNKNOWN STEP	2026-12-24T02:07:54.9334431Z (node:2110) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	UNKNOWN STEP	2026-12-24T02:07:54.9336495Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	UNKNOWN STEP	2026-12-24T02:07:54.9338015Z Successfully set up CPython (3.12.16)
+test	UNKNOWN STEP	2026-12-24T02:07:54.9339541Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:54.9535134Z ##[group]Run python -m pip install -r requirements.txt
+test	UNKNOWN STEP	2026-12-24T02:07:54.9536072Z ^[[36;1mpython -m pip install -r requirements.txt^[[0m
+test	UNKNOWN STEP	2026-12-24T02:07:54.9604454Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-12-24T02:07:54.9605379Z env:
+test	UNKNOWN STEP	2026-12-24T02:07:54.9606232Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:54.9607879Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-12-24T02:07:54.9609678Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:54.9611011Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:54.9612224Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:54.9613410Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-12-24T02:07:54.9614266Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:07:57.4902920Z Collecting pytest<9,>=8 (from -r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-24T02:07:57.5435033Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:57.6057441Z Collecting pytest-cov<8,>=5 (from -r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-12-24T02:07:57.6186377Z   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:57.6532790Z Collecting iniconfig>=1 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-24T02:07:57.6661110Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:57.6913868Z Collecting packaging>=20 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-24T02:07:57.7049900Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:57.7285877Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-24T02:07:57.7415347Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:57.7683481Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-24T02:07:57.7813164Z   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.1274462Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov<8,>=5->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-12-24T02:07:58.1409037Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.1605836Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.2020495Z Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.2170349Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.2318724Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.2564694Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.2719523Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.2874873Z Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+test	UNKNOWN STEP	2026-12-24T02:07:58.3143633Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 55.8 MB/s  0:00:00
+test	UNKNOWN STEP	2026-12-24T02:07:58.5036006Z Installing collected packages: pygments, pluggy, packaging, iniconfig, coverage, pytest, pytest-cov
+test	UNKNOWN STEP	2026-12-24T02:07:59.4440566Z 
+test	UNKNOWN STEP	2026-12-24T02:07:59.4452404Z Successfully installed coverage-7.18.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-8.4.2 pytest-cov-7.1.0
+test	UNKNOWN STEP	2026-12-24T02:07:59.5206610Z ##[group]Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+test	UNKNOWN STEP	2026-12-24T02:07:59.5207170Z ^[[36;1mpython -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml^[[0m
+test	UNKNOWN STEP	2026-12-24T02:07:59.5247100Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-12-24T02:07:59.5247295Z env:
+test	UNKNOWN STEP	2026-12-24T02:07:59.5247540Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:59.5247854Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-12-24T02:07:59.5248194Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:59.5248466Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:59.5248739Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:07:59.5249231Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-12-24T02:07:59.5249495Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:08:00.1084060Z ============================= test session starts ==============================
+test	UNKNOWN STEP	2026-12-24T02:08:00.1084753Z platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+test	UNKNOWN STEP	2026-12-24T02:08:00.1085301Z cachedir: .pytest_cache
+test	UNKNOWN STEP	2026-12-24T02:08:00.1085751Z rootdir: /home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:08:00.1086278Z configfile: pytest.ini
+test	UNKNOWN STEP	2026-12-24T02:08:00.1086672Z testpaths: tests
+test	UNKNOWN STEP	2026-12-24T02:08:00.1086836Z plugins: cov-7.1.0
+test	UNKNOWN STEP	2026-12-24T02:08:00.1844333Z collecting ... collected 99 items
+test	UNKNOWN STEP	2026-12-24T02:08:00.1844574Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.1861502Z tests/test_lifecycle.py::test_place_moves_unknown_id_to_placed PASSED    [  1%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.1870504Z tests/test_lifecycle.py::test_ship_moves_placed_to_shipped_without_changing_stock PASSED [  2%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.1878279Z tests/test_lifecycle.py::test_cancel_moves_placed_to_cancelled_and_restores_stock PASSED [  3%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.1891618Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-04_placed_place_same_id] PASSED [  4%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.1901296Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-07_shipped_place_same_id] PASSED [  5%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.1910462Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-08_shipped_ship] PASSED [  6%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2143696Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] FAILED [  7%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2153780Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-10_cancelled_place_same_id] PASSED [  8%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2163164Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-11_cancelled_ship] PASSED [  9%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2172720Z tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-12_cancelled_cancel] PASSED [ 10%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2181083Z tests/test_lifecycle.py::test_unknown_id_in_empty_shop_raises_key_error[ST-02_none_ship] PASSED [ 11%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2189214Z tests/test_lifecycle.py::test_unknown_id_in_empty_shop_raises_key_error[ST-03_none_cancel] PASSED [ 12%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2197534Z tests/test_lifecycle.py::test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_ship_unknown] PASSED [ 13%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2205801Z tests/test_lifecycle.py::test_unknown_id_in_non_empty_shop_raises_key_error[ST-S5_cancel_unknown] PASSED [ 14%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2213775Z tests/test_lifecycle.py::test_cancel_twice_restores_stock_exactly_once PASSED [ 15%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2221105Z tests/test_lifecycle.py::test_cancel_restores_only_its_own_quantity PASSED [ 16%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2343258Z tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled FAILED   [ 17%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2403349Z tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again FAILED [ 18%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2411382Z tests/test_orders.py::test_place_valid_order_updates_stock_and_stores_order PASSED [ 19%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2420650Z tests/test_orders.py::test_place_valid_boundaries[BV-O-02_qty_1] PASSED  [ 20%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2429003Z tests/test_orders.py::test_place_valid_boundaries[BV-O-03_qty_stock_minus_1] PASSED [ 21%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2479238Z tests/test_orders.py::test_place_valid_boundaries[BV-O-04_qty_equals_stock] FAILED [ 22%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2488278Z tests/test_orders.py::test_place_valid_boundaries[BV-O-07_price_1] PASSED [ 23%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2548800Z tests/test_orders.py::test_place_stores_calculated_total[OI-02_premium_at_10000] FAILED [ 24%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2559310Z tests/test_orders.py::test_place_stores_calculated_total[OI-03_coupon_express_15000] PASSED [ 25%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2569296Z tests/test_orders.py::test_place_stores_calculated_total[OI-04_coupon_express_round_down] PASSED [ 26%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2578589Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-03_unknown_sku] PASSED [ 27%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2587524Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-04_qty_negative] PASSED [ 28%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2596886Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-01_EP-O-04_qty_0] PASSED [ 29%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2605720Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-05_EP-O-05_qty_stock_plus_1] PASSED [ 30%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2614464Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[EP-O-06_price_negative] PASSED [ 31%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2623199Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-06_EP-O-06_price_0] PASSED [ 32%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2631976Z tests/test_orders.py::test_place_invalid_order_is_rejected_without_change[BV-O-08_EP-O-07_sku_with_zero_stock] PASSED [ 33%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2639746Z tests/test_orders.py::test_place_duplicate_order_id_is_rejected_without_change PASSED [ 34%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2688962Z tests/test_orders.py::test_place_after_stock_is_exhausted_is_rejected_without_change FAILED [ 35%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2697874Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[BV-P-01_minus1] PASSED [ 36%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2706373Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium_coupon] PASSED [ 37%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2714598Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_premium] PASSED [ 38%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2722595Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_coupon] PASSED [ 39%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2730537Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[DT-D-N_EP-P-01_no_flags] PASSED [ 40%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2738207Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[BV-P-09_minus1] PASSED [ 41%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2746150Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium_express] PASSED [ 42%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2754009Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_premium] PASSED [ 43%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2761786Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_express] PASSED [ 44%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2769729Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[DT-S-N_EP-P-01_no_flags] PASSED [ 45%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2777889Z tests/test_pricing.py::test_order_total_rejects_negative_subtotal[BV-P-18_minus1] PASSED [ 46%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2786162Z tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-P-01_all_flags] PASSED [ 47%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2794269Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-02_zero_no_flags] PASSED [ 48%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2802184Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-03_zero_premium] PASSED [ 49%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2810085Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-04_premium_9999] PASSED [ 50%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2866501Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold] FAILED [ 51%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2875661Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-06_premium_10001] PASSED [ 52%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2884090Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-07_coupon_9999] PASSED [ 53%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2892386Z tests/test_pricing.py::test_discount_rate_boundaries[BV-P-08_coupon_10000] PASSED [ 54%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2900731Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-10_zero_standard] PASSED [ 55%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2908669Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-11_standard_14999] PASSED [ 56%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2916818Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-12_standard_15000_at_threshold] PASSED [ 57%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2924871Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-13_standard_15001] PASSED [ 58%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2932935Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-14_premium_14999] PASSED [ 59%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2940972Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-15_premium_15000_at_threshold] PASSED [ 60%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2948623Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-16_express_14999] PASSED [ 61%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2956692Z tests/test_pricing.py::test_shipping_fee_boundaries[BV-P-17_express_15000_at_threshold] PASSED [ 62%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2964849Z tests/test_pricing.py::test_discount_decision_table[DT-D-C1_R1_EP-P-03_premium_coupon] PASSED [ 63%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2973914Z tests/test_pricing.py::test_discount_decision_table[DT-D-C2_R1_EP-P-03_premium] PASSED [ 64%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2982820Z tests/test_pricing.py::test_discount_decision_table[DT-D-C3_R3_EP-P-03_coupon] PASSED [ 65%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2991364Z tests/test_pricing.py::test_discount_decision_table[DT-D-C4_R4_EP-P-03_no_flags] PASSED [ 66%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.2999856Z tests/test_pricing.py::test_discount_decision_table[DT-D-C5_R2_EP-P-02_premium_coupon] PASSED [ 67%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3007760Z tests/test_pricing.py::test_discount_decision_table[DT-D-C6_R2_EP-P-02_premium] PASSED [ 68%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3016181Z tests/test_pricing.py::test_discount_decision_table[DT-D-C7_R3_EP-P-02_coupon] PASSED [ 69%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3024844Z tests/test_pricing.py::test_discount_decision_table[DT-D-C8_R4_EP-P-02_no_flags] PASSED [ 70%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3033237Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C1_R1_EP-P-04_premium_express] PASSED [ 71%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3041633Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C2_R1_EP-P-04_premium] PASSED [ 72%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3049831Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C3_R1_EP-P-04_express] PASSED [ 73%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3057971Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C4_R1_EP-P-04_no_flags] PASSED [ 74%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3066411Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C5_R2_EP-P-02_premium_express] PASSED [ 75%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3075690Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C6_R2_EP-P-02_premium] PASSED [ 76%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3084395Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C7_R3_EP-P-02_express] PASSED [ 77%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3092931Z tests/test_pricing.py::test_shipping_decision_table[DT-S-C8_R4_EP-P-02_no_flags] PASSED [ 78%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3101548Z tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_premium] PASSED [ 79%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3110343Z tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_coupon] PASSED [ 80%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3118809Z tests/test_pricing.py::test_discount_rate_partition_above_both_thresholds[EP-P-04_no_flags] PASSED [ 81%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3127461Z tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_premium] PASSED [ 82%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3136164Z tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_express] PASSED [ 83%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3150968Z tests/test_pricing.py::test_shipping_fee_partition_between_thresholds[EP-P-03_standard] PASSED [ 84%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3243445Z tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount] FAILED [ 85%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3254493Z tests/test_pricing.py::test_order_total[OT-02_premium_9999_round_down] PASSED [ 86%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3265127Z tests/test_pricing.py::test_order_total[OT-03_premium_10001_round_down] PASSED [ 87%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3275169Z tests/test_pricing.py::test_order_total[OT-04_coupon_1999_round_down] PASSED [ 88%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3284386Z tests/test_pricing.py::test_order_total[OT-05_coupon_19_discount_rounds_to_0] PASSED [ 89%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3293303Z tests/test_pricing.py::test_order_total[OT-06_premium_14999_round_down] PASSED [ 90%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3302050Z tests/test_pricing.py::test_order_total[OT-07_premium_15000_free_on_original] PASSED [ 91%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3310889Z tests/test_pricing.py::test_order_total[OT-08_coupon_express_15000_free_on_original] PASSED [ 92%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3319594Z tests/test_pricing.py::test_order_total[OT-09_premium_coupon_16000_no_stacking] PASSED [ 93%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3328073Z tests/test_pricing.py::test_order_total[OT-10_premium_coupon_express_5000] PASSED [ 94%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3336667Z tests/test_pricing.py::test_order_total[OT-11_coupon_express_5000] PASSED [ 95%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3345367Z tests/test_pricing.py::test_order_total[OT-12_premium_zero] PASSED       [ 96%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3355632Z tests/test_pricing.py::test_order_total[BV-P-19_zero_no_flags] PASSED    [ 97%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3362658Z tests/test_starter.py::test_standard_shipping PASSED                     [ 98%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3629085Z tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+test	UNKNOWN STEP	2026-12-24T02:08:00.3629550Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3629750Z =================================== FAILURES ===================================
+test	UNKNOWN STEP	2026-12-24T02:08:00.3630294Z ___ test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] ___
+test	UNKNOWN STEP	2026-12-24T02:08:00.3630640Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3630832Z shop = <bookstore.orders.Bookstore object at 0x7f88d7568800>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3631340Z raises_without_change = <function _raises_without_change at 0x7f88d75f39c0>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3631853Z from_state = 'SHIPPED', event = 'cancel', stock_a = 3
+test	UNKNOWN STEP	2026-12-24T02:08:00.3632115Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3632309Z     @pytest.mark.parametrize("from_state, event, stock_a", [
+test	UNKNOWN STEP	2026-12-24T02:08:00.3632801Z         pytest.param('PLACED', 'place', 3, id="ST-04_placed_place_same_id"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3633332Z         pytest.param('SHIPPED', 'place', 3, id="ST-07_shipped_place_same_id"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3633838Z         pytest.param('SHIPPED', 'ship', 3, id="ST-08_shipped_ship"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3634310Z         pytest.param('SHIPPED', 'cancel', 3, id="ST-09_shipped_cancel"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3634830Z         pytest.param('CANCELLED', 'place', 5, id="ST-10_cancelled_place_same_id"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3635366Z         pytest.param('CANCELLED', 'ship', 5, id="ST-11_cancelled_ship"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3635862Z         pytest.param('CANCELLED', 'cancel', 5, id="ST-12_cancelled_cancel"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3636255Z     ])
+test	UNKNOWN STEP	2026-12-24T02:08:00.3636641Z     def test_invalid_transition_is_rejected_without_change(shop, raises_without_change,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3637171Z                                                            from_state, event, stock_a):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3638024Z         """REQ-L1, REQ-L3, REQ-L4, REQ-O1, REQ-O3, A-04, ST-04, ST-07, ST-08, ST-09, ST-10, ST-11, ST-12: every invalid transition raises ValueError and changes neither the order nor the inventory."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3638801Z         bring_o1_to(shop, from_state)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3639252Z         events = {
+test	UNKNOWN STEP	2026-12-24T02:08:00.3639657Z             # re-placing O1 is valid in every other respect: existing SKU B, qty 1 <= 3, price > 0
+test	UNKNOWN STEP	2026-12-24T02:08:00.3640456Z             'place': lambda: shop.place('O1', 'B', 1, 1000),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3640969Z             'ship': lambda: shop.ship('O1'),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3641295Z             'cancel': lambda: shop.cancel('O1'),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3641601Z         }
+test	UNKNOWN STEP	2026-12-24T02:08:00.3641815Z     
+test	UNKNOWN STEP	2026-12-24T02:08:00.3642095Z >       with raises_without_change(shop, ValueError):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3642445Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3642652Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3642780Z tests/test_lifecycle.py:92: 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3643117Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3643667Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:144: in __exit__
+test	UNKNOWN STEP	2026-12-24T02:08:00.3644121Z     next(self.gen)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3644408Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3644682Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3644862Z store = <bookstore.orders.Bookstore object at 0x7f88d7568800>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3645278Z exception = <class 'ValueError'>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3645468Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3645575Z     @contextmanager
+test	UNKNOWN STEP	2026-12-24T02:08:00.3645868Z     def _raises_without_change(store, exception):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3646340Z         """Assert that the block raises `exception` and leaves stock and orders unchanged.
+test	UNKNOWN STEP	2026-12-24T02:08:00.3646767Z     
+test	UNKNOWN STEP	2026-12-24T02:08:00.3647134Z         Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+test	UNKNOWN STEP	2026-12-24T02:08:00.3647732Z         REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+test	UNKNOWN STEP	2026-12-24T02:08:00.3648185Z         after pytest.raises.
+test	UNKNOWN STEP	2026-12-24T02:08:00.3648455Z         """
+test	UNKNOWN STEP	2026-12-24T02:08:00.3648719Z         stock_before = copy.deepcopy(store.stock)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3649288Z         orders_before = copy.deepcopy(store.orders)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3649641Z >       with pytest.raises(exception):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3649943Z              ^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3650263Z E       Failed: DID NOT RAISE <class 'ValueError'>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3650503Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3650615Z tests/conftest.py:34: Failed
+test	UNKNOWN STEP	2026-12-24T02:08:00.3651004Z ____________________ test_shipped_order_cannot_be_cancelled ____________________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3651312Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3651488Z shop = <bookstore.orders.Bookstore object at 0x7f88d7569df0>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3651980Z raises_without_change = <function _raises_without_change at 0x7f88d75f39c0>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3652298Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3652521Z     def test_shipped_order_cannot_be_cancelled(shop, raises_without_change):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3653280Z         """REQ-L2, REQ-L4, ST-S3: place -> ship -> cancel; shipping keeps the stock at 3, the later cancel raises ValueError and returns nothing."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3653912Z         shop.place('O1', 'A', 2, 1000)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3654206Z         shop.ship('O1')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3654585Z         assert shop.stock['A'] == 3          # shipping does not change stock (REQ-L2)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3654986Z     
+test	UNKNOWN STEP	2026-12-24T02:08:00.3655244Z >       with raises_without_change(shop, ValueError):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3655598Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3655800Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3655924Z tests/test_lifecycle.py:173: 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3656262Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3656774Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:144: in __exit__
+test	UNKNOWN STEP	2026-12-24T02:08:00.3657216Z     next(self.gen)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3657508Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3657771Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3657953Z store = <bookstore.orders.Bookstore object at 0x7f88d7569df0>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3658341Z exception = <class 'ValueError'>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3658530Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3658636Z     @contextmanager
+test	UNKNOWN STEP	2026-12-24T02:08:00.3659380Z     def _raises_without_change(store, exception):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3659978Z         """Assert that the block raises `exception` and leaves stock and orders unchanged.
+test	UNKNOWN STEP	2026-12-24T02:08:00.3660410Z     
+test	UNKNOWN STEP	2026-12-24T02:08:00.3660764Z         Implements the "must not change inventory or orders / state" checks of REQ-O3 and
+test	UNKNOWN STEP	2026-12-24T02:08:00.3661363Z         REQ-L4 (and A-05 for KeyError): deep copies are taken before the call and compared
+test	UNKNOWN STEP	2026-12-24T02:08:00.3661808Z         after pytest.raises.
+test	UNKNOWN STEP	2026-12-24T02:08:00.3662059Z         """
+test	UNKNOWN STEP	2026-12-24T02:08:00.3662313Z         stock_before = copy.deepcopy(store.stock)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3662682Z         orders_before = copy.deepcopy(store.orders)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3663026Z >       with pytest.raises(exception):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3663320Z              ^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3663636Z E       Failed: DID NOT RAISE <class 'ValueError'>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3663862Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3663995Z tests/conftest.py:34: Failed
+test	UNKNOWN STEP	2026-12-24T02:08:00.3664373Z ___________________ test_restored_stock_can_be_ordered_again ___________________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3664685Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3664857Z shop = <bookstore.orders.Bookstore object at 0x7f88d75699a0>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3665124Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3665273Z     def test_restored_stock_can_be_ordered_again(shop):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3665866Z         """REQ-O2, REQ-L3, ST-S4: order all 5 units, cancel, then order all 5 again; the restored stock is fully usable."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3666501Z >       shop.place('O1', 'A', 5, 1000)       # A: 5 -> 0, total 5,000 + 1,000 = 6,000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3666906Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3667099Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3667223Z tests/test_lifecycle.py:182: 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3667564Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3667827Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3668051Z self = <bookstore.orders.Bookstore object at 0x7f88d75699a0>, order_id = 'O1'
+test	UNKNOWN STEP	2026-12-24T02:08:00.3668586Z sku = 'A', quantity = 5, unit_price = 1000, premium = False, coupon = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3669450Z express = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3669592Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3669800Z     def place(self, order_id, sku, quantity, unit_price, premium=False,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3670212Z               coupon=False, express=False):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3670534Z         if order_id in self.orders:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3670847Z             raise ValueError('duplicate order')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3671243Z         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3671637Z             raise ValueError('invalid order')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3671960Z         if quantity >= self.stock[sku]:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3672284Z >           raise ValueError('insufficient stock')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3672639Z E           ValueError: insufficient stock
+test	UNKNOWN STEP	2026-12-24T02:08:00.3672839Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3672966Z bookstore/orders.py:15: ValueError
+test	UNKNOWN STEP	2026-12-24T02:08:00.3673377Z ____________ test_place_valid_boundaries[BV-O-04_qty_equals_stock] _____________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3673686Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3673918Z shop = <bookstore.orders.Bookstore object at 0x7f88d756a7b0>, quantity = 5
+test	UNKNOWN STEP	2026-12-24T02:08:00.3674379Z unit_price = 1000, stock_after = 0, total = 6000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3674614Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3674837Z     @pytest.mark.parametrize("quantity, unit_price, stock_after, total", [
+test	UNKNOWN STEP	2026-12-24T02:08:00.3675410Z         # total = qty x price - 0 + 1,000 (non-premium, no coupon, standard, all < 15,000)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3675898Z         pytest.param(1, 1000, 4, 2000, id="BV-O-02_qty_1"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3676320Z         pytest.param(4, 1000, 1, 5000, id="BV-O-03_qty_stock_minus_1"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3676766Z         pytest.param(5, 1000, 0, 6000, id="BV-O-04_qty_equals_stock"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3677193Z         pytest.param(1, 1, 4, 1001, id="BV-O-07_price_1"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3677550Z     ])
+test	UNKNOWN STEP	2026-12-24T02:08:00.3677910Z     def test_place_valid_boundaries(shop, quantity, unit_price, stock_after, total):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3679338Z         """REQ-O1, REQ-O2, REQ-O4, A-01, A-07, BV-O-02, BV-O-03, BV-O-04, BV-O-07: smallest valid quantity and price, and ordering up to exactly the available stock, are accepted."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3680077Z >       shop.place('O1', 'A', quantity, unit_price)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3680315Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3680430Z tests/test_orders.py:36: 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3680753Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3681001Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3681230Z self = <bookstore.orders.Bookstore object at 0x7f88d756a7b0>, order_id = 'O1'
+test	UNKNOWN STEP	2026-12-24T02:08:00.3681793Z sku = 'A', quantity = 5, unit_price = 1000, premium = False, coupon = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3682183Z express = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3682319Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3682523Z     def place(self, order_id, sku, quantity, unit_price, premium=False,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3682933Z               coupon=False, express=False):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3683262Z         if order_id in self.orders:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3683582Z             raise ValueError('duplicate order')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3683968Z         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3684360Z             raise ValueError('invalid order')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3684679Z         if quantity >= self.stock[sku]:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3685015Z >           raise ValueError('insufficient stock')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3685350Z E           ValueError: insufficient stock
+test	UNKNOWN STEP	2026-12-24T02:08:00.3685556Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3685683Z bookstore/orders.py:15: ValueError
+test	UNKNOWN STEP	2026-12-24T02:08:00.3686092Z __________ test_place_stores_calculated_total[OI-02_premium_at_10000] __________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3686415Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3686632Z shop = <bookstore.orders.Bookstore object at 0x7f88d7569ee0>, quantity = 4
+test	UNKNOWN STEP	2026-12-24T02:08:00.3687136Z unit_price = 2500, premium = True, coupon = False, express = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3687523Z stock_after = 1, total = 9000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3687711Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3688016Z     @pytest.mark.parametrize("quantity, unit_price, premium, coupon, express, stock_after, total", [
+test	UNKNOWN STEP	2026-12-24T02:08:00.3688625Z         # subtotal 4 x 2,500 = 10,000 -> 15% = 1,500; premium shipping 500 -> 9,000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3689352Z         pytest.param(4, 2500, True, False, False, 1, 9000, id="OI-02_premium_at_10000"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3689912Z         # subtotal 3 x 5,000 = 15,000 -> 5% = 750; free shipping on original subtotal -> 14,250
+test	UNKNOWN STEP	2026-12-24T02:08:00.3690611Z         pytest.param(3, 5000, False, True, True, 2, 14250, id="OI-03_coupon_express_15000"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3691143Z         # subtotal 1 x 1,999 = 1,999 -> floor(99.95) = 99; express 1,500 -> 3,400
+test	UNKNOWN STEP	2026-12-24T02:08:00.3691687Z         pytest.param(1, 1999, False, True, True, 4, 3400, id="OI-04_coupon_express_round_down"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3692129Z     ])
+test	UNKNOWN STEP	2026-12-24T02:08:00.3692505Z     def test_place_stores_calculated_total(shop, quantity, unit_price, premium, coupon,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3693018Z                                            express, stock_after, total):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3693742Z         """REQ-O4, REQ-P2, REQ-P3, REQ-P5, REQ-P7, REQ-P8, A-01, OI-02, OI-03, OI-04: the stored total is the pricing total of quantity x unit price with the order's flags."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3694451Z         shop.place('O1', 'A', quantity, unit_price,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3694854Z                    premium=premium, coupon=coupon, express=express)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3695203Z     
+test	UNKNOWN STEP	2026-12-24T02:08:00.3695482Z         assert shop.stock == {'A': stock_after, 'B': 3, 'Z': 0}
+test	UNKNOWN STEP	2026-12-24T02:08:00.3695851Z >       assert shop.orders == {
+test	UNKNOWN STEP	2026-12-24T02:08:00.3696242Z             'O1': {'sku': 'A', 'quantity': quantity, 'total': total, 'status': 'PLACED'},
+test	UNKNOWN STEP	2026-12-24T02:08:00.3696638Z         }
+test	UNKNOWN STEP	2026-12-24T02:08:00.3697013Z E       AssertionError: assert {'O1': {'quan...total': 9500}} == {'O1': {'quan...total': 9000}}
+test	UNKNOWN STEP	2026-12-24T02:08:00.3697453Z E         
+test	UNKNOWN STEP	2026-12-24T02:08:00.3697939Z E         Differing items:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3698612Z E         {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 9500}} != {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 9000}}
+test	UNKNOWN STEP	2026-12-24T02:08:00.3699396Z E         
+test	UNKNOWN STEP	2026-12-24T02:08:00.3699611Z E         Full diff:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3699839Z E           {
+test	UNKNOWN STEP	2026-12-24T02:08:00.3700061Z E               'O1': {
+test	UNKNOWN STEP	2026-12-24T02:08:00.3700326Z E                   'quantity': 4,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3700607Z E                   'sku': 'A',
+test	UNKNOWN STEP	2026-12-24T02:08:00.3700882Z E                   'status': 'PLACED',
+test	UNKNOWN STEP	2026-12-24T02:08:00.3701187Z E         -         'total': 9000,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3701479Z E         ?                   ^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3701751Z E         +         'total': 9500,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3702028Z E         ?                   ^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3702288Z E               },
+test	UNKNOWN STEP	2026-12-24T02:08:00.3702517Z E           }
+test	UNKNOWN STEP	2026-12-24T02:08:00.3702650Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3702781Z tests/test_orders.py:59: AssertionError
+test	UNKNOWN STEP	2026-12-24T02:08:00.3703258Z ________ test_place_after_stock_is_exhausted_is_rejected_without_change ________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3703615Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3703795Z shop = <bookstore.orders.Bookstore object at 0x7f88d756be60>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3704286Z raises_without_change = <function _raises_without_change at 0x7f88d75f39c0>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3704622Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3704934Z     def test_place_after_stock_is_exhausted_is_rejected_without_change(shop, raises_without_change):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3705762Z         """REQ-O1, REQ-O2, REQ-O3, BV-O-09: after ordering exactly all stock, a further order of 1 unit raises ValueError and changes nothing."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3706520Z >       shop.place('O1', 'A', 5, 1000)  # exactly the stock: A 5 -> 0, total 5,000 + 1,000 = 6,000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3706982Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3707177Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3707291Z tests/test_orders.py:102: 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3707644Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3707944Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3708201Z self = <bookstore.orders.Bookstore object at 0x7f88d756be60>, order_id = 'O1'
+test	UNKNOWN STEP	2026-12-24T02:08:00.3708761Z sku = 'A', quantity = 5, unit_price = 1000, premium = False, coupon = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3709356Z express = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3709498Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3709708Z     def place(self, order_id, sku, quantity, unit_price, premium=False,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3710138Z               coupon=False, express=False):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3710463Z         if order_id in self.orders:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3710790Z             raise ValueError('duplicate order')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3711194Z         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3711591Z             raise ValueError('invalid order')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3711919Z         if quantity >= self.stock[sku]:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3712250Z >           raise ValueError('insufficient stock')
+test	UNKNOWN STEP	2026-12-24T02:08:00.3712600Z E           ValueError: insufficient stock
+test	UNKNOWN STEP	2026-12-24T02:08:00.3712832Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3712965Z bookstore/orders.py:15: ValueError
+test	UNKNOWN STEP	2026-12-24T02:08:00.3713450Z ______ test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold] _______
+test	UNKNOWN STEP	2026-12-24T02:08:00.3713801Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3713982Z subtotal = 10000, premium = True, coupon = False, expected = 15
+test	UNKNOWN STEP	2026-12-24T02:08:00.3714265Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3714471Z     @pytest.mark.parametrize("subtotal, premium, coupon, expected", [
+test	UNKNOWN STEP	2026-12-24T02:08:00.3714933Z         pytest.param(0, F, F, 0, id="BV-P-02_zero_no_flags"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3715353Z         pytest.param(0, T, F, 10, id="BV-P-03_zero_premium"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3715774Z         pytest.param(9999, T, F, 10, id="BV-P-04_premium_9999"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3716246Z         pytest.param(10000, T, F, 15, id="BV-P-05_premium_10000_at_threshold"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3716734Z         pytest.param(10001, T, F, 15, id="BV-P-06_premium_10001"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3717505Z         pytest.param(9999, F, T, 5, id="BV-P-07_coupon_9999"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3718071Z         pytest.param(10000, F, T, 5, id="BV-P-08_coupon_10000"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3718427Z     ])
+test	UNKNOWN STEP	2026-12-24T02:08:00.3718773Z     def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3719749Z         """REQ-P1, REQ-P2, REQ-P3, BV-P-02, BV-P-03, BV-P-04, BV-P-05, BV-P-06, BV-P-07, BV-P-08: discount rate at 0 and around 10,000 ("at least" 10,000 gets 15%)."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3720482Z >       assert discount_rate(subtotal, premium, coupon) == expected
+test	UNKNOWN STEP	2026-12-24T02:08:00.3720868Z E       assert 10 == 15
+test	UNKNOWN STEP	2026-12-24T02:08:00.3721168Z E        +  where 10 = discount_rate(10000, True, False)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3721418Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3721544Z tests/test_pricing.py:69: AssertionError
+test	UNKNOWN STEP	2026-12-24T02:08:00.3721978Z _____________ test_order_total[OT-01_premium_10000_whole_discount] _____________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3722307Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3722495Z subtotal = 10000, premium = True, coupon = False, express = False
+test	UNKNOWN STEP	2026-12-24T02:08:00.3722883Z expected = 9000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3723032Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3723296Z     @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+test	UNKNOWN STEP	2026-12-24T02:08:00.3723760Z         # 10,000 - 1,500 (15% exact) + 500
+test	UNKNOWN STEP	2026-12-24T02:08:00.3724181Z         pytest.param(10000, T, F, F, 9000, id="OT-01_premium_10000_whole_discount"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3724615Z         # 9,999 - floor(999.90)=999 + 500
+test	UNKNOWN STEP	2026-12-24T02:08:00.3725014Z         pytest.param(9999, T, F, F, 9500, id="OT-02_premium_9999_round_down"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3725432Z         # 10,001 - floor(1,500.15)=1,500 + 500
+test	UNKNOWN STEP	2026-12-24T02:08:00.3726026Z         pytest.param(10001, T, F, F, 9001, id="OT-03_premium_10001_round_down"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3726447Z         # 1,999 - floor(99.95)=99 + 1,000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3726846Z         pytest.param(1999, F, T, F, 2900, id="OT-04_coupon_1999_round_down"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3727249Z         # 19 - floor(0.95)=0 + 1,000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3727642Z         pytest.param(19, F, T, F, 1019, id="OT-05_coupon_19_discount_rounds_to_0"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3728063Z         # 14,999 - floor(2,249.85)=2,249 + 500
+test	UNKNOWN STEP	2026-12-24T02:08:00.3728474Z         pytest.param(14999, T, F, F, 13250, id="OT-06_premium_14999_round_down"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3729200Z         # 15,000 - 2,250 + 0: discounted 12,750 < 15,000 but shipping uses the original subtotal
+test	UNKNOWN STEP	2026-12-24T02:08:00.3729764Z         pytest.param(15000, T, F, F, 12750, id="OT-07_premium_15000_free_on_original"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3730266Z         # 15,000 - 750 + 0: express is irrelevant at or above the threshold
+test	UNKNOWN STEP	2026-12-24T02:08:00.3730819Z         pytest.param(15000, F, T, T, 14250, id="OT-08_coupon_express_15000_free_on_original"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3731274Z         # 16,000 - 2,400 (15%, not 15% + 5%) + 0
+test	UNKNOWN STEP	2026-12-24T02:08:00.3731707Z         pytest.param(16000, T, T, F, 13600, id="OT-09_premium_coupon_16000_no_stacking"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3732221Z         # 5,000 - 500 (10%, not 15%) + 500 (premium fee, not express 1,500)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3732724Z         pytest.param(5000, T, T, T, 5000, id="OT-10_premium_coupon_express_5000"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3733180Z         # 5,000 - 250 (5%) + 1,500 (non-premium express)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3733756Z         pytest.param(5000, F, T, T, 6250, id="OT-11_coupon_express_5000"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3734176Z         # 0 - 0 + 500: zero is a valid subtotal
+test	UNKNOWN STEP	2026-12-24T02:08:00.3734566Z         pytest.param(0, T, F, F, 500, id="OT-12_premium_zero"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3734927Z         # 0 - 0 + 1,000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3735249Z         pytest.param(0, F, F, F, 1000, id="BV-P-19_zero_no_flags"),
+test	UNKNOWN STEP	2026-12-24T02:08:00.3735615Z     ])
+test	UNKNOWN STEP	2026-12-24T02:08:00.3735944Z     def test_order_total(subtotal, premium, coupon, express, expected):
+test	UNKNOWN STEP	2026-12-24T02:08:00.3736919Z         """REQ-P1, REQ-P3, REQ-P4, REQ-P5, REQ-P6, REQ-P7, REQ-P8, A-03, OT-01, OT-02, OT-03, OT-04, OT-05, OT-06, OT-07, OT-08, OT-09, OT-10, OT-11, OT-12, BV-P-19: total = subtotal - rounded-down discount + shipping on the original subtotal."""
+test	UNKNOWN STEP	2026-12-24T02:08:00.3738298Z >       assert order_total(subtotal, premium, coupon, express) == expected
+test	UNKNOWN STEP	2026-12-24T02:08:00.3738721Z E       assert 9500 == 9000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3739242Z E        +  where 9500 = order_total(10000, True, False, False)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3739497Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3739630Z tests/test_pricing.py:185: AssertionError
+test	UNKNOWN STEP	2026-12-24T02:08:00.3739996Z ================================ tests coverage ================================
+test	UNKNOWN STEP	2026-12-24T02:08:00.3740467Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+test	UNKNOWN STEP	2026-12-24T02:08:00.3740793Z 
+test	UNKNOWN STEP	2026-12-24T02:08:00.3740959Z Name                    Stmts   Miss Branch BrPart  Cover   Missing
+test	UNKNOWN STEP	2026-12-24T02:08:00.3741400Z -------------------------------------------------------------------
+test	UNKNOWN STEP	2026-12-24T02:08:00.3741840Z bookstore/__init__.py       0      0      0      0   100%
+test	UNKNOWN STEP	2026-12-24T02:08:00.3742255Z bookstore/orders.py        27      0     10      0   100%
+test	UNKNOWN STEP	2026-12-24T02:08:00.3742673Z bookstore/pricing.py       23      0     16      0   100%
+test	UNKNOWN STEP	2026-12-24T02:08:00.3743093Z -------------------------------------------------------------------
+test	UNKNOWN STEP	2026-12-24T02:08:00.3743486Z TOTAL                      50      0     26      0   100%
+test	UNKNOWN STEP	2026-12-24T02:08:00.3743838Z Coverage XML written to file coverage.xml
+test	UNKNOWN STEP	2026-12-24T02:08:00.3744214Z =========================== short test summary info ============================
+test	UNKNOWN STEP	2026-12-24T02:08:00.3744995Z FAILED tests/test_lifecycle.py::test_invalid_transition_is_rejected_without_change[ST-09_shipped_cancel] - Failed: DID NOT RAISE <class 'ValueError'>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3745946Z FAILED tests/test_lifecycle.py::test_shipped_order_cannot_be_cancelled - Failed: DID NOT RAISE <class 'ValueError'>
+test	UNKNOWN STEP	2026-12-24T02:08:00.3746759Z FAILED tests/test_lifecycle.py::test_restored_stock_can_be_ordered_again - ValueError: insufficient stock
+test	UNKNOWN STEP	2026-12-24T02:08:00.3747590Z FAILED tests/test_orders.py::test_place_valid_boundaries[BV-O-04_qty_equals_stock] - ValueError: insufficient stock
+test	UNKNOWN STEP	2026-12-24T02:08:00.3748677Z FAILED tests/test_orders.py::test_place_stores_calculated_total[OI-02_premium_at_10000] - AssertionError: assert {'O1': {'quan...total': 9500}} == {'O1': {'quan...total': 9000}}
+test	UNKNOWN STEP	2026-12-24T02:08:00.3749639Z   
+test	UNKNOWN STEP	2026-12-24T02:08:00.3749856Z   Differing items:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3750409Z   {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 9500}} != {'O1': {'quantity': 4, 'sku': 'A', 'status': 'PLACED', 'total': 9000}}
+test	UNKNOWN STEP	2026-12-24T02:08:00.3750972Z   
+test	UNKNOWN STEP	2026-12-24T02:08:00.3751185Z   Full diff:
+test	UNKNOWN STEP	2026-12-24T02:08:00.3751412Z     {
+test	UNKNOWN STEP	2026-12-24T02:08:00.3751629Z         'O1': {
+test	UNKNOWN STEP	2026-12-24T02:08:00.3751875Z             'quantity': 4,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3752144Z             'sku': 'A',
+test	UNKNOWN STEP	2026-12-24T02:08:00.3752415Z             'status': 'PLACED',
+test	UNKNOWN STEP	2026-12-24T02:08:00.3752711Z   -         'total': 9000,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3752978Z   ?                   ^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3775840Z   +         'total': 9500,
+test	UNKNOWN STEP	2026-12-24T02:08:00.3776215Z   ?                   ^
+test	UNKNOWN STEP	2026-12-24T02:08:00.3776464Z         },
+test	UNKNOWN STEP	2026-12-24T02:08:00.3934850Z     }
+test	UNKNOWN STEP	2026-12-24T02:08:00.3935742Z FAILED tests/test_orders.py::test_place_after_stock_is_exhausted_is_rejected_without_change - ValueError: insufficient stock
+test	UNKNOWN STEP	2026-12-24T02:08:00.3936655Z FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-P-05_premium_10000_at_threshold] - assert 10 == 15
+test	UNKNOWN STEP	2026-12-24T02:08:00.3937280Z  +  where 10 = discount_rate(10000, True, False)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3937857Z FAILED tests/test_pricing.py::test_order_total[OT-01_premium_10000_whole_discount] - assert 9500 == 9000
+test	UNKNOWN STEP	2026-12-24T02:08:00.3938425Z  +  where 9500 = order_total(10000, True, False, False)
+test	UNKNOWN STEP	2026-12-24T02:08:00.3939079Z ========================= 8 failed, 91 passed in 0.26s =========================
+test	UNKNOWN STEP	2026-12-24T02:08:00.4200668Z ##[error]Process completed with exit code 1.
+test	UNKNOWN STEP	2026-12-24T02:08:00.4270558Z ##[group]Run actions/upload-artifact@v4
+test	UNKNOWN STEP	2026-12-24T02:08:00.4270785Z with:
+test	UNKNOWN STEP	2026-12-24T02:08:00.4271084Z   name: coverage
+test	UNKNOWN STEP	2026-12-24T02:08:00.4271237Z   path: coverage.xml
+test	UNKNOWN STEP	2026-12-24T02:08:00.4271400Z   if-no-files-found: warn
+test	UNKNOWN STEP	2026-12-24T02:08:00.4271571Z   compression-level: 6
+test	UNKNOWN STEP	2026-12-24T02:08:00.4271730Z   overwrite: false
+test	UNKNOWN STEP	2026-12-24T02:08:00.4271896Z   include-hidden-files: false
+test	UNKNOWN STEP	2026-12-24T02:08:00.4272070Z env:
+test	UNKNOWN STEP	2026-12-24T02:08:00.4272258Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:08:00.4272559Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-12-24T02:08:00.4272858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:08:00.4273126Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:08:00.4273401Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-24T02:08:00.4273676Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-12-24T02:08:00.4273936Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-24T02:08:00.5634683Z (node:2148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	UNKNOWN STEP	2026-12-24T02:08:00.5635233Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	UNKNOWN STEP	2026-12-24T02:08:00.5674290Z With the provided path, there will be 1 file uploaded
+test	UNKNOWN STEP	2026-12-24T02:08:00.5692767Z Artifact name is valid!
+test	UNKNOWN STEP	2026-12-24T02:08:00.5707492Z Root directory input is valid!
+test	UNKNOWN STEP	2026-12-24T02:08:00.8342729Z Beginning upload of artifact content to blob storage
+test	UNKNOWN STEP	2026-12-24T02:08:00.8522834Z (node:2148) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+test	UNKNOWN STEP	2026-12-24T02:08:00.9755438Z Uploaded bytes 739
+test	UNKNOWN STEP	2026-12-24T02:08:01.0123026Z Finished uploading artifact content to blob storage!
+test	UNKNOWN STEP	2026-12-24T02:08:01.0123628Z SHA256 digest of uploaded artifact zip is 78e0404d94ce15b322611c4cde171ef678a42fbba29946c6eeaca332736ff168
+test	UNKNOWN STEP	2026-12-24T02:08:01.0125292Z Finalizing artifact upload
+test	UNKNOWN STEP	2026-12-24T02:08:01.3393645Z Artifact coverage.zip successfully finalized. Artifact ID 17727548782
+test	UNKNOWN STEP	2026-12-24T02:08:01.3394504Z Artifact coverage has been successfully uploaded! Final size is 739 bytes. Artifact ID is 17727548782
+test	UNKNOWN STEP	2026-12-24T02:08:01.3399760Z Artifact download URL: https://github.com/Berkowhiskey/Software-Testing-Ders-Projesi/actions/runs/51488599705/artifacts/17727548782
+test	UNKNOWN STEP	2026-12-24T02:08:01.3584525Z Post job cleanup.
+test	UNKNOWN STEP	2026-12-24T02:08:01.4262758Z [command]/usr/bin/git version
+test	UNKNOWN STEP	2026-12-24T02:08:01.4303260Z git version 2.56.1
+test	UNKNOWN STEP	2026-12-24T02:08:01.4332861Z Temporarily overriding HOME='/home/runner/work/_temp/890b8886-c818-43f1-8dd9-c15cd91f3777' before making global git config changes
+test	UNKNOWN STEP	2026-12-24T02:08:01.4333855Z Adding repository directory to the temporary git global config as a safe directory
+test	UNKNOWN STEP	2026-12-24T02:08:01.4336659Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Software-Testing-Ders-Projesi/Software-Testing-Ders-Projesi
+test	UNKNOWN STEP	2026-12-24T02:08:01.4379940Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	UNKNOWN STEP	2026-12-24T02:08:01.4417643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	UNKNOWN STEP	2026-12-24T02:08:01.4748716Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	UNKNOWN STEP	2026-12-24T02:08:01.4783887Z http.https://github.com/.extraheader
+test	UNKNOWN STEP	2026-12-24T02:08:01.4797430Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	UNKNOWN STEP	2026-12-24T02:08:01.4832923Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	UNKNOWN STEP	2026-12-24T02:08:01.5157151Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	UNKNOWN STEP	2026-12-24T02:08:01.5198442Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	UNKNOWN STEP	2026-12-24T02:08:01.5673185Z Cleaning up orphan processes
+test	UNKNOWN STEP	2026-12-24T02:08:01.6017266Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
