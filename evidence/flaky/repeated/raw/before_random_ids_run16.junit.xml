@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.089" timestamp="2026-12-25T17:28:25.057851+03:00" hostname="Berko"><testcase classname="flaky_demo.before_random_ids" name="test_five_orders_each_reduce_stock" time="0.001"><failure message="ValueError: duplicate order">def test_five_orders_each_reduce_stock():
+        """REQ-O1, REQ-O4: five orders of 1 unit each reduce stock from 10 to 5."""
+        shop = Bookstore({"A": 10})
+        order_ids = [f"O{random.randint(1, 20)}" for _ in range(5)]  # uncontrolled dependency
+        print("generated order ids:", order_ids)  # shown by pytest when the test fails
+        for order_id in order_ids:
+&gt;           shop.place(order_id, "A", 1, 1000)
+
+flaky_demo\before_random_ids.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001DFD6ACE960&gt;
+order_id = 'O5', sku = 'A', quantity = 1, unit_price = 1000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+&gt;           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore\orders.py:11: ValueError</failure></testcase></testsuite></testsuites>

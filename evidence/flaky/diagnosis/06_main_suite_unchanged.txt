@@ -1,0 +1,19 @@
+# ============================================================================
+# command     : python -m pytest -q -p no:cacheprovider
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T17:28:55+03:00
+# finished    : 2026-12-25T17:28:55+03:00  (0.46 s)
+# git HEAD    : cf00f4c
+# git describe: fixed-13-gcf00f4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+........................................................................ [ 72%]
+...........................                                              [100%]
+99 passed in 0.09s
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

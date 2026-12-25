@@ -1,0 +1,40 @@
+# ============================================================================
+# command     : python tools/flaky/run_repeated.py --runs 20 --out evidence/flaky/repeated
+# started     : 2026-12-25T17:27:50+03:00
+# finished    : 2026-12-25T17:28:39+03:00
+# git HEAD    : cf00f4c
+# git describe: fixed-13-gcf00f4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+
+## before_shared_state: 2/20 runs passed, 18/20 failed (90.0% failing runs)
+   test_initial_stock_is_full: failed in 12 run(s)
+   test_ship_keeps_stock: failed in 8 run(s)
+   order -> outcome (number of runs):
+     test_initial_stock_is_full > test_place_reduces_stock > test_ship_keeps_stock  ->  passed  (2)
+     test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock  ->  failed  (5)
+     test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock  ->  failed  (4)
+     test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full  ->  failed  (6)
+     test_ship_keeps_stock > test_initial_stock_is_full > test_place_reduces_stock  ->  failed  (1)
+     test_ship_keeps_stock > test_place_reduces_stock > test_initial_stock_is_full  ->  failed  (2)
+
+## after_shared_state: 20/20 runs passed, 0/20 failed (0.0% failing runs)
+   order -> outcome (number of runs):
+     test_initial_stock_is_full > test_place_reduces_stock > test_ship_keeps_stock  ->  passed  (2)
+     test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock  ->  passed  (5)
+     test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock  ->  passed  (4)
+     test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full  ->  passed  (6)
+     test_ship_keeps_stock > test_initial_stock_is_full > test_place_reduces_stock  ->  passed  (1)
+     test_ship_keeps_stock > test_place_reduces_stock > test_initial_stock_is_full  ->  passed  (2)
+
+## before_random_ids: 11/20 runs passed, 9/20 failed (45.0% failing runs)
+   test_five_orders_each_reduce_stock: failed in 9 run(s)
+   order -> outcome (number of runs):
+     test_five_orders_each_reduce_stock  ->  failed  (9)
+     test_five_orders_each_reduce_stock  ->  passed  (11)
+
+## after_random_ids: 20/20 runs passed, 0/20 failed (0.0% failing runs)
+   order -> outcome (number of runs):
+     test_five_orders_each_reduce_stock  ->  passed  (20)

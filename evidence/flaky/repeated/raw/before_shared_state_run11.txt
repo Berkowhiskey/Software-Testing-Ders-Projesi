@@ -1,0 +1,39 @@
+# command : FLAKY_DEMO_SEED=11 python -m pytest -v -p no:cacheprovider --junitxml=before_shared_state_run11.junit.xml flaky_demo/before_shared_state.py
+# exit    : 1
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... flaky-demo order (shuffled with seed 11): test_initial_stock_is_full, test_ship_keeps_stock, test_place_reduces_stock
+collected 3 items
+
+flaky_demo/before_shared_state.py::test_initial_stock_is_full PASSED     [ 33%]
+flaky_demo/before_shared_state.py::test_ship_keeps_stock FAILED          [ 66%]
+flaky_demo/before_shared_state.py::test_place_reduces_stock PASSED       [100%]
+
+================================== FAILURES ===================================
+____________________________ test_ship_keeps_stock ____________________________
+
+    def test_ship_keeps_stock():
+        """REQ-L2: shipping O1 sets SHIPPED and leaves stock unchanged."""
+>       SHOP.ship("O1")  # relies on test_place_reduces_stock having placed O1 earlier
+        ^^^^^^^^^^^^^^^
+
+flaky_demo\before_shared_state.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000231F3299280>
+order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore\orders.py:23: KeyError
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\flaky\repeated\raw\before_shared_state_run11.junit.xml -
+=========================== short test summary info ===========================
+FAILED flaky_demo/before_shared_state.py::test_ship_keeps_stock - KeyError: 'O1'
+========================= 1 failed, 2 passed in 0.12s =========================

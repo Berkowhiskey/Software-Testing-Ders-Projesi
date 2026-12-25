@@ -1,0 +1,49 @@
+# ============================================================================
+# command     : python -m pytest -v -p no:cacheprovider flaky_demo/before_shared_state.py::test_ship_keeps_stock
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T17:28:52+03:00
+# finished    : 2026-12-25T17:28:53+03:00  (0.56 s)
+# git HEAD    : cf00f4c
+# git describe: fixed-13-gcf00f4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... flaky-demo order (file order (no seed)): test_ship_keeps_stock
+collected 1 item
+
+flaky_demo/before_shared_state.py::test_ship_keeps_stock FAILED          [100%]
+
+================================== FAILURES ===================================
+____________________________ test_ship_keeps_stock ____________________________
+
+    def test_ship_keeps_stock():
+        """REQ-L2: shipping O1 sets SHIPPED and leaves stock unchanged."""
+>       SHOP.ship("O1")  # relies on test_place_reduces_stock having placed O1 earlier
+        ^^^^^^^^^^^^^^^
+
+flaky_demo\before_shared_state.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001CCF9E7B0E0>
+order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore\orders.py:23: KeyError
+=========================== short test summary info ===========================
+FAILED flaky_demo/before_shared_state.py::test_ship_keeps_stock - KeyError: 'O1'
+============================== 1 failed in 0.08s ==============================
+
+# ============================================================================
+# exit code   : 1
+# ============================================================================

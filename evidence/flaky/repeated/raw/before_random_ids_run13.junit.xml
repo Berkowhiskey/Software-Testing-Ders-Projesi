@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.043" timestamp="2026-12-25T17:28:22.855263+03:00" hostname="Berko"><testcase classname="flaky_demo.before_random_ids" name="test_five_orders_each_reduce_stock" time="0.001" /></testsuite></testsuites>

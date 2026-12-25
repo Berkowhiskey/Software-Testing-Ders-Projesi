@@ -1,0 +1,15 @@
+# ============================================================================
+# command     : git grep -nE 'random|time|datetime|sleep|os\.environ' -- tests/
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T17:29:57+03:00
+# finished    : 2026-12-25T17:29:57+03:00  (0.03 s)
+# git HEAD    : cf00f4c
+# git describe: fixed-13-gcf00f4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+
+# ============================================================================
+# exit code   : 1
+# ============================================================================

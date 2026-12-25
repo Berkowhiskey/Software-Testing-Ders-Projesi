@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.076" timestamp="2026-12-25T17:27:57.129989+03:00" hostname="Berko"><testcase classname="flaky_demo.before_shared_state" name="test_initial_stock_is_full" time="0.000" /><testcase classname="flaky_demo.before_shared_state" name="test_ship_keeps_stock" time="0.001"><failure message="KeyError: 'O1'">def test_ship_keeps_stock():
+        """REQ-L2: shipping O1 sets SHIPPED and leaves stock unchanged."""
+&gt;       SHOP.ship("O1")  # relies on test_place_reduces_stock having placed O1 earlier
+        ^^^^^^^^^^^^^^^
+
+flaky_demo\before_shared_state.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000002A1C22E37A0&gt;
+order_id = 'O1'
+
+    def ship(self, order_id):
+&gt;       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore\orders.py:23: KeyError</failure></testcase><testcase classname="flaky_demo.before_shared_state" name="test_place_reduces_stock" time="0.000" /></testsuite></testsuites>

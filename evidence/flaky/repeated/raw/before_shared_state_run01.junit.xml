@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.069" timestamp="2026-12-25T17:27:50.863487+03:00" hostname="Berko"><testcase classname="flaky_demo.before_shared_state" name="test_place_reduces_stock" time="0.000" /><testcase classname="flaky_demo.before_shared_state" name="test_ship_keeps_stock" time="0.000" /><testcase classname="flaky_demo.before_shared_state" name="test_initial_stock_is_full" time="0.001"><failure message="AssertionError: assert {'A': 3} == {'A': 5}&#10;  &#10;  Differing items:&#10;  {'A': 3} != {'A': 5}&#10;  &#10;  Full diff:&#10;    {&#10;  -     'A': 5,...&#10;  &#10;  ...Full output truncated (4 lines hidden), use '-vv' to show">def test_initial_stock_is_full():
+        """REQ-O4 precondition: an untouched shop holds 5 units of A."""
+&gt;       assert SHOP.stock == {"A": 5}
+E       AssertionError: assert {'A': 3} == {'A': 5}
+E         
+E         Differing items:
+E         {'A': 3} != {'A': 5}
+E         
+E         Full diff:
+E           {
+E         -     'A': 5,...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+flaky_demo\before_shared_state.py:25: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,19 @@
+# ============================================================================
+# command     : python -m pytest --collect-only -q -p no:cacheprovider flaky_demo
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T17:28:54+03:00
+# finished    : 2026-12-25T17:28:54+03:00  (0.37 s)
+# git HEAD    : cf00f4c
+# git describe: fixed-13-gcf00f4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+flaky-demo order (file order (no seed)): 
+
+no tests collected in 0.00s
+
+# ============================================================================
+# exit code   : 5
+# ============================================================================

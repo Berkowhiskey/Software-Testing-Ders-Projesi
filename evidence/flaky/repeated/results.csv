@@ -1,0 +1,81 @@
+demo,run,seed,exit_code,outcome,order,failed_tests,failure_detail
+before_shared_state,1,1,1,failed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,2,2,1,failed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,3,3,1,failed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,4,4,1,failed,test_ship_keeps_stock > test_place_reduces_stock > test_initial_stock_is_full,test_ship_keeps_stock ; test_initial_stock_is_full,test_ship_keeps_stock: KeyError: 'O1' | test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,5,5,0,passed,test_initial_stock_is_full > test_place_reduces_stock > test_ship_keeps_stock,,
+before_shared_state,6,6,1,failed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,7,7,1,failed,test_ship_keeps_stock > test_initial_stock_is_full > test_place_reduces_stock,test_ship_keeps_stock,test_ship_keeps_stock: KeyError: 'O1'
+before_shared_state,8,8,1,failed,test_ship_keeps_stock > test_place_reduces_stock > test_initial_stock_is_full,test_ship_keeps_stock ; test_initial_stock_is_full,test_ship_keeps_stock: KeyError: 'O1' | test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,9,9,1,failed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,test_ship_keeps_stock,test_ship_keeps_stock: KeyError: 'O1'
+before_shared_state,10,10,1,failed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,11,11,1,failed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,test_ship_keeps_stock,test_ship_keeps_stock: KeyError: 'O1'
+before_shared_state,12,12,1,failed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,test_ship_keeps_stock,test_ship_keeps_stock: KeyError: 'O1'
+before_shared_state,13,13,1,failed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,test_ship_keeps_stock,test_ship_keeps_stock: KeyError: 'O1'
+before_shared_state,14,14,1,failed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,15,15,1,failed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,16,16,1,failed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,test_ship_keeps_stock,test_ship_keeps_stock: KeyError: 'O1'
+before_shared_state,17,17,0,passed,test_initial_stock_is_full > test_place_reduces_stock > test_ship_keeps_stock,,
+before_shared_state,18,18,1,failed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,19,19,1,failed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+before_shared_state,20,20,1,failed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,test_initial_stock_is_full,test_initial_stock_is_full: AssertionError: assert {'A': 3} == {'A': 5}
+after_shared_state,1,1,0,passed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,,
+after_shared_state,2,2,0,passed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,,
+after_shared_state,3,3,0,passed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,,
+after_shared_state,4,4,0,passed,test_ship_keeps_stock > test_place_reduces_stock > test_initial_stock_is_full,,
+after_shared_state,5,5,0,passed,test_initial_stock_is_full > test_place_reduces_stock > test_ship_keeps_stock,,
+after_shared_state,6,6,0,passed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,,
+after_shared_state,7,7,0,passed,test_ship_keeps_stock > test_initial_stock_is_full > test_place_reduces_stock,,
+after_shared_state,8,8,0,passed,test_ship_keeps_stock > test_place_reduces_stock > test_initial_stock_is_full,,
+after_shared_state,9,9,0,passed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,,
+after_shared_state,10,10,0,passed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,,
+after_shared_state,11,11,0,passed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,,
+after_shared_state,12,12,0,passed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,,
+after_shared_state,13,13,0,passed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,,
+after_shared_state,14,14,0,passed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,,
+after_shared_state,15,15,0,passed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,,
+after_shared_state,16,16,0,passed,test_initial_stock_is_full > test_ship_keeps_stock > test_place_reduces_stock,,
+after_shared_state,17,17,0,passed,test_initial_stock_is_full > test_place_reduces_stock > test_ship_keeps_stock,,
+after_shared_state,18,18,0,passed,test_place_reduces_stock > test_ship_keeps_stock > test_initial_stock_is_full,,
+after_shared_state,19,19,0,passed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,,
+after_shared_state,20,20,0,passed,test_place_reduces_stock > test_initial_stock_is_full > test_ship_keeps_stock,,
+before_random_ids,1,1,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,2,2,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,3,3,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,4,4,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,5,5,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,6,6,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,7,7,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,8,8,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,9,9,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,10,10,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,11,11,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,12,12,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,13,13,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,14,14,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,15,15,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,16,16,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,17,17,0,passed,test_five_orders_each_reduce_stock,,
+before_random_ids,18,18,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,19,19,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+before_random_ids,20,20,1,failed,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock,test_five_orders_each_reduce_stock: ValueError: duplicate order
+after_random_ids,1,1,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,2,2,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,3,3,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,4,4,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,5,5,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,6,6,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,7,7,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,8,8,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,9,9,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,10,10,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,11,11,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,12,12,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,13,13,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,14,14,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,15,15,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,16,16,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,17,17,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,18,18,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,19,19,0,passed,test_five_orders_each_reduce_stock,,
+after_random_ids,20,20,0,passed,test_five_orders_each_reduce_stock,,

@@ -1,0 +1,27 @@
+# ============================================================================
+# command     : python -m pytest -v -p no:cacheprovider flaky_demo/after_shared_state.py::test_ship_keeps_stock
+# interpreter : 'python' resolved to C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+# cwd         : C:\Projects\Software-Testing-Ders-Projesi
+# started     : 2026-12-25T17:28:53+03:00
+# finished    : 2026-12-25T17:28:54+03:00  (0.43 s)
+# git HEAD    : cf00f4c
+# git describe: fixed-13-gcf00f4c
+# tracked changes vs HEAD: none
+# python      : Python 3.12.14
+# platform    : Windows-11-10.0.26200-SP0
+# ============================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... flaky-demo order (file order (no seed)): test_ship_keeps_stock
+collected 1 item
+
+flaky_demo/after_shared_state.py::test_ship_keeps_stock PASSED           [100%]
+
+============================== 1 passed in 0.02s ==============================
+
+# ============================================================================
+# exit code   : 0
+# ============================================================================

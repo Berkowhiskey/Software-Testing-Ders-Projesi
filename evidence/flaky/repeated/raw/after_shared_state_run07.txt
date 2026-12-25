@@ -1,0 +1,17 @@
+# command : FLAKY_DEMO_SEED=7 python -m pytest -v -p no:cacheprovider --junitxml=after_shared_state_run07.junit.xml flaky_demo/after_shared_state.py
+# exit    : 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... flaky-demo order (shuffled with seed 7): test_ship_keeps_stock, test_initial_stock_is_full, test_place_reduces_stock
+collected 3 items
+
+flaky_demo/after_shared_state.py::test_ship_keeps_stock PASSED           [ 33%]
+flaky_demo/after_shared_state.py::test_initial_stock_is_full PASSED      [ 66%]
+flaky_demo/after_shared_state.py::test_place_reduces_stock PASSED        [100%]
+
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\flaky\repeated\raw\after_shared_state_run07.junit.xml -
+============================== 3 passed in 0.07s ==============================

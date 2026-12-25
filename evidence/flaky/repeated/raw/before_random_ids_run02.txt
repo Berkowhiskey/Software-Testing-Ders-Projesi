@@ -1,0 +1,44 @@
+# command : FLAKY_DEMO_SEED=2 python -m pytest -v -p no:cacheprovider --junitxml=before_random_ids_run02.junit.xml flaky_demo/before_random_ids.py
+# exit    : 1
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Projects\Software-Testing-Ders-Projesi\.venv\Scripts\python.exe
+rootdir: C:\Projects\Software-Testing-Ders-Projesi
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... flaky-demo order (shuffled with seed 2): test_five_orders_each_reduce_stock
+collected 1 item
+
+flaky_demo/before_random_ids.py::test_five_orders_each_reduce_stock FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_five_orders_each_reduce_stock ______________________
+
+    def test_five_orders_each_reduce_stock():
+        """REQ-O1, REQ-O4: five orders of 1 unit each reduce stock from 10 to 5."""
+        shop = Bookstore({"A": 10})
+        order_ids = [f"O{random.randint(1, 20)}" for _ in range(5)]  # uncontrolled dependency
+        print("generated order ids:", order_ids)  # shown by pytest when the test fails
+        for order_id in order_ids:
+>           shop.place(order_id, "A", 1, 1000)
+
+flaky_demo\before_random_ids.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000292DDDBFC20>
+order_id = 'O19', sku = 'A', quantity = 1, unit_price = 1000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore\orders.py:11: ValueError
+---------------------------- Captured stdout call -----------------------------
+generated order ids: ['O19', 'O3', 'O7', 'O19', 'O2']
+- generated xml file: C:\Projects\Software-Testing-Ders-Projesi\evidence\flaky\repeated\raw\before_random_ids_run02.junit.xml -
+=========================== short test summary info ===========================
+FAILED flaky_demo/before_random_ids.py::test_five_orders_each_reduce_stock - ...
+============================== 1 failed in 0.15s ==============================
