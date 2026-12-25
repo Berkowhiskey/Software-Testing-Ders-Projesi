@@ -13,7 +13,7 @@ def discount_rate(subtotal, premium, coupon):
 def shipping_fee(subtotal, premium, express):
     if subtotal < 0:
         raise ValueError('negative subtotal')
-    if subtotal > 15000:
+    if subtotal >= 15000:
         return 0
     if premium:
         return 500
